@@ -335,6 +335,9 @@ input.inp::-webkit-date-and-time-value{text-align:left;margin:0}
 .b3ox-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 .b3ox-hd .klbl{display:block;margin-bottom:2px}
 .b3empty{padding:4px 18px 18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--mut);font-size:14px}
+.st39{flex-basis:100%;margin-top:-2px;font-size:13px}
+.lama39{display:inline-flex;align-items:center;color:var(--y);background:var(--ys);border-radius:999px;padding:3px 10px;font-weight:600;font-size:13px}
+.masa39{border:0;background:none;padding:2px 0;color:var(--mut);font:inherit;font-size:12px;text-decoration:underline dotted;cursor:pointer}
 </style>
 </head>
 <body>
@@ -442,7 +445,7 @@ const ICON = {
 };
 const PAGES_OWNER = [['modul','Tetapan Modul'],['utama','Utama'],['tunai','Aliran Tunai'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['templat','Jawapan Pantas'],['laporan','Laporan'],['cukai','Laporan Cukai'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['gaji','Gaji & Slip'],['pekerja','Pekerja'],['imp','Import Wasep.me'],['agihan','Agihan'],['opex','Pantau OPEX'],['analisis','Analisis Bulanan'],['padan','Padanan Bank'],['pulang','Pulang Modal'],['katalog','Katalog'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['diri','Pembangunan Diri']];
 const BNAV_OWNER = [['utama'],['tunai'],['rekod'],['laporan'],['lagi']];
-const APP_VERSI='3.9';
+const APP_VERSI='3.9.2';
 const PAGES_STAF = [['utama','Utama'],['rekod','Rekod'],['hajat','Hajat'],['templat','Jawapan Pantas']];
 const PAGES_OPS = [['utama','Utama'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['templat','Jawapan Pantas'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['imp','Import Wasep.me'],['katalog','Katalog & Harga'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp']];
 const BNAV_OPS = [['utama'],['rekod'],['kalendar'],['lagi']];
@@ -542,7 +545,7 @@ function rm(n){ return 'RM ' + Number(n||0).toLocaleString('en-MY',{minimumFract
 function ico(k,s){ return '<svg aria-hidden="true" width="'+(s||20)+'" height="'+(s||20)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+ICON[k]+'</svg>'; }
 const API_URL = 'https://script.google.com/macros/s/AKfycbwOBeQMRdSMX9kBeqL89tLiGqi5xMBs4xA8TsAON_1j6TkRwpo1mSSwKJ96oUSCc47emQ/exec';
 let NET_=0, PREF_=false; function netOn(n){ NET_=Math.max(0,NET_+n); document.documentElement.classList.toggle('net',NET_>0); }
-function call(){ const q=PREF_; if(!q) netOn(1); return call0.apply(null,arguments).finally(()=>{ if(!q) netOn(-1); }); }
+function call(){ const q=PREF_, fn=arguments[0], t0=Date.now(); if(!q) netOn(1); return call0.apply(null,arguments).then(r=>{ const ms=Date.now()-t0; log392(fn,ms); if(fn==='api_login'||fn==='api_dashboard') masa39(r,ms); return r; }).finally(()=>{ if(!q) netOn(-1); }); }
 function call0(fn){
   const args=[].slice.call(arguments,1);
   if(window.google&&google.script&&google.script.run){
@@ -3589,12 +3592,13 @@ function kargoDetail(k,ps,d){
   let h='<div class="li" style="flex-direction:column;align-items:stretch;gap:12px;background:#FAFCFE">'
    +'<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;font-size:14px">'+kv('Pembawa','<b>'+esc(k.pembawa)+'</b>'+(k.telefon?' · '+esc(k.telefon):''))+kv('Pembawa ('+k.berat+' kg × '+rm(k.kosKg)+')',rm(k.kosPembawa))+kv('Lalamove + J&amp;T',rm(k.lalamove+k.jt))+kv('Kos sebenar sekilo','<b>'+rm(k.kosSebenarKg)+'</b>'+(k.kosSebenarKg>20?' <span class="tag t-a">lebih RM20</span>':''))+'</div>'
    +'<div>'+ps.map(b=>'<div class="sub" style="font-size:13px">• '+esc(b.pembekal)+' — '+b.items.map(i=>i.q+'× '+esc(i.judul)).join(', ')+'</div>').join('')+'</div>';
+  if(S.user&&S.user.role!=='staf') h+='<div class="row" style="gap:8px"><button class="btn sm" data-act="blKUbah" data-id="'+esc(k.id)+'">Ubah kargo</button></div>';
   const txOk=k.tx.pembawa||!(k.kosPembawa>0);
   const KB=[['pembawa','Pembawa ('+k.berat+' kg)',k.kosPembawa],['lalamove','Lalamove',k.lalamove],['jt','J&amp;T',k.jt]].filter(x=>x[2]>0);
   if(KB.length) h+='<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">Bayaran kargo</b><div class="sub" style="font-size:12px">Tekan pada hari tuan betul-betul bayar — direkod sebagai Duit Keluar Maybank (duit stok) bertarikh hari itu.</div>'
-   +KB.map(x=>{ const dah=!!k.tx[x[0]], sure=S.bl.sureB===k.id+x[0];
+   +KB.map(x=>{ const dah=!!k.tx[x[0]], sure=S.bl.sureB===k.id+x[0], by=k.bayar&&k.bayar[x[0]]!=null?k.bayar[x[0]]:null, lain=dah&&by!=null&&Math.abs(by-x[2])>=0.01;
      return '<div class="row between" style="gap:8px;flex-wrap:nowrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff"><span style="min-width:0"><b style="font-size:13.5px">'+x[1]+'</b><span class="sub" style="display:block;font-size:12px">'+rm(x[2])+'</span></span>'
-      +(dah?'<span class="tag t-g">✓ Dah dibayar</span>':(isOwner()?'<button class="btn sm '+(sure?'p':'g')+'" data-act="blKBayar" data-id="'+esc(k.id)+'" data-a="'+x[0]+'">'+(sure?'Pasti? Tekan lagi':'Bayar '+rm(x[2]))+'</button>':'<span class="tag t-a">Belum dibayar</span>'))+'</div>'; }).join('')+'</div>';
+      +(dah?(lain?'<span class="tag t-a">Dibayar '+rm(by)+' · tekan Ubah kargo</span>':'<span class="tag t-g">✓ Dah dibayar</span>'):(isOwner()?'<button class="btn sm '+(sure?'p':'g')+'" data-act="blKBayar" data-id="'+esc(k.id)+'" data-a="'+x[0]+'">'+(sure?'Pasti? Tekan lagi':'Bayar '+rm(x[2]))+'</button>':'<span class="tag t-a">Belum dibayar</span>'))+'</div>'; }).join('')+'</div>';
   if(k.status==='Dah sampai'){ h+='<div class="note n-g">Sampai '+esc(tglTxt(k.sampai))+' · '+k.semak.filter(x=>x.ok).length+'/'+k.semak.length+' senarai semak siap</div>'; return h+'</div>'; }
   const S2=B.sampai&&B.sampai.id===k.id?B.sampai:(B.sampai={id:k.id,tarikh:d.today,semak:d.semakSampai.map(t=>({t,ok:false})),rosak:{},katalog:true});
   h+='<div class="card" style="gap:10px;background:#fff"><b>Kitab dah sampai di Machang?</b><div class="sub" style="font-size:13px">Pengurus Operasi</div>'
@@ -3631,11 +3635,23 @@ function beliForm(e,d){
    +(isOwner()&&!e.dibayar?'<label class="chk"><input type="checkbox" data-in="blBy" '+(e.rekodBayar?'checked':'')+'><span>Rekod bayaran ejen sebagai Duit Keluar dari Maybank</span></label>':'')
    +'<div class="row"><button class="btn p" style="flex:1" data-act="blSave">Simpan pesanan</button><button class="btn" data-act="blCancel">Batal</button></div></section>';
 }
+/* ---------- v3.9.2 ubah kargo + harga pukal ---------- */
+function kargoBaru(e){ const b=Number(e.berat)||0, pb=e.cara==='pukal'?(Number(e.pukal)||0):Math.round(b*(Number(e.kosKg)||0)*100)/100; return {pembawa:pb, lalamove:Number(e.lalamove)||0, jt:Number(e.jt)||0, kg:b?pb/b:0}; }
+function kargoInfo(e){ const n=kargoBaru(e); if(!(n.pembawa>0)) return ''; return e.cara==='pukal'?'Kos sekilo: <b>'+rm(n.kg)+'</b> ('+esc(e.berat||0)+' kg)':'Bayar pembawa: <b>'+rm(n.pembawa)+'</b>'; }
+function kargoBezaHtml(e){ const dah=e.bayar||{}, n=kargoBaru(e), NM={pembawa:'Pembawa',lalamove:'Lalamove',jt:'J&amp;T'};
+  const L=Object.keys(NM).filter(c=>dah[c]!=null).map(c=>({c, dah:dah[c], baru:n[c], b:Math.round((n[c]-dah[c])*100)/100})).filter(x=>Math.abs(x.b)>=0.01);
+  if(!Object.keys(dah).length) return '';
+  if(!L.length) return '<div class="note n-g" style="font-size:13px">Jumlah sama dengan yang dah dibayar.</div>';
+  if(!isOwner()) return '<div class="note n-r" style="font-size:13px">Kargo ini dah dibayar. Hanya Pengurus Utama boleh ubah jumlah bayarannya.</div>';
+  return '<div class="note n-y" style="display:flex;flex-direction:column;gap:6px;font-size:13px">'+L.map(x=>'<span>'+NM[x.c]+': dah bayar <b>'+rm(x.dah)+'</b> → baru <b>'+rm(x.baru)+'</b> · beza <b>'+(x.b>0?'+':'−')+rm(Math.abs(x.b))+'</b></span>').join('')
+   +'<label class="chk"><input type="checkbox" data-in="blKBz" '+(e.rekodBeza!==false?'checked':'')+'><span>Rekod beza ini dalam SAFINAH (tambah = Duit Keluar Maybank, kurang = Duit Masuk Maybank). Buang tanda kalau tuan dah rekod beza ini sendiri.</span></label></div>'; }
 function kargoForm(e,d){
   const boleh=d.beli.filter(b=>b.status==='Dah bayar'||b.kargo===e.id);
   return '<section class="card" style="border:2px solid var(--b);gap:14px"><h2>'+(e.id?'Ubah kargo':'Kargo baru')+'</h2><div class="sub ket" style="font-size:13px">Pelajar pulang (beli kilo) · bayar selepas berlepas dari Kaherah</div>'
    +'<div class="row"><label class="f" style="flex:2 1 200px">Nama pembawa<input class="inp" data-in="blK" data-k="pembawa" value="'+esc(e.pembawa)+'"></label><label class="f" style="flex:1 1 150px">Telefon<input class="inp" type="tel" data-in="blK" data-k="telefon" value="'+esc(e.telefon)+'"></label><label class="f" style="flex:1 1 150px">Tarikh berlepas<input class="inp" type="date" data-in="blK" data-k="berlepas" value="'+esc(e.berlepas)+'"></label></div>'
-   +'<div class="row"><label class="f" style="flex:1 1 110px">Berat (kg)<input class="inp" type="number" inputmode="decimal" step="0.1" data-in="blK" data-k="berat" value="'+esc(e.berat)+'"></label><label class="f" style="flex:1 1 110px">Kos sekilo (RM)<input class="inp" type="number" inputmode="decimal" data-in="blK" data-k="kosKg" value="'+esc(e.kosKg)+'"></label><label class="f" style="flex:1 1 110px">Lalamove (RM)<input class="inp" type="number" inputmode="decimal" data-in="blK" data-k="lalamove" value="'+esc(e.lalamove)+'"></label><label class="f" style="flex:1 1 110px">J&amp;T (RM)<input class="inp" type="number" inputmode="decimal" data-in="blK" data-k="jt" value="'+esc(e.jt)+'"></label></div>'
+   +'<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">Cara kira bayaran pembawa</b><div class="row" style="gap:8px">'+[['kg','Ikut sekilo'],['pukal','Harga pukal']].map(c=>'<button class="btn sm'+((e.cara||'kg')===c[0]?' p':'')+'" data-act="blKCara" data-v="'+c[0]+'" aria-pressed="'+((e.cara||'kg')===c[0])+'">'+c[1]+'</button>').join('')+'</div></div>'
+   +'<div class="row"><label class="f" style="flex:1 1 110px">Berat (kg)<input class="inp" type="number" inputmode="decimal" step="0.1" data-in="blK" data-k="berat" value="'+esc(e.berat)+'"></label>'+(e.cara==='pukal'?'<label class="f" style="flex:1 1 110px">Jumlah pukal (RM)<input class="inp" type="number" inputmode="decimal" data-in="blK" data-k="pukal" value="'+esc(e.pukal)+'"></label>':'<label class="f" style="flex:1 1 110px">Kos sekilo (RM)<input class="inp" type="number" inputmode="decimal" data-in="blK" data-k="kosKg" value="'+esc(e.kosKg)+'"></label>')+'<label class="f" style="flex:1 1 110px">Lalamove (RM)<input class="inp" type="number" inputmode="decimal" data-in="blK" data-k="lalamove" value="'+esc(e.lalamove)+'"></label><label class="f" style="flex:1 1 110px">J&amp;T (RM)<input class="inp" type="number" inputmode="decimal" data-in="blK" data-k="jt" value="'+esc(e.jt)+'"></label></div>'
+   +'<div id="blKInfo" class="sub" style="font-size:13px">'+kargoInfo(e)+'</div>'+(e.id?'<div id="blKBz">'+kargoBezaHtml(e)+'</div>':'')
    +'<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">Pesanan dalam kargo ini</b>'+(boleh.length?boleh.map(b=>'<label class="chk"><input type="checkbox" data-in="blKB" data-id="'+esc(b.id)+'" '+(e.beliIds.indexOf(b.id)>-1?'checked':'')+'><span>'+esc(b.pembekal)+' · '+esc(tglTxt(b.tarikh))+' · '+blQ(b.items)+' naskhah</span></label>').join(''):'<div class="sub">Tiada pesanan berstatus "Dah bayar".</div>')+'</div>'
    +'<label class="f">Catatan<input class="inp" data-in="blK" data-k="catatan" value="'+esc(e.catatan||'')+'"></label>'
    +(isOwner()?'<label class="chk"><input type="checkbox" data-in="blKBy" '+(e.rekodBayar?'checked':'')+'><span>Rekod bayaran pembawa, Lalamove &amp; J&amp;T sebagai Duit Keluar dari Maybank</span></label>':'')
@@ -3646,14 +3662,17 @@ const ACT_BL = {
   blOpen(el){ S.bl.open=S.bl.open===el.dataset.id?null:el.dataset.id; rp(); },
   blNew(){ const d=S.data.bl; S.bl.edit={pembekal:'',tarikh:d.today,kadar:d.kadar,items:[{judul:'',q:1,le:''}],catatan:'',rekodBayar:true}; repaint(); window.scrollTo(0,0); },
   blEdit(el){ const b=S.data.bl.beli.find(x=>x.id===el.dataset.id); S.bl.edit=Object.assign({},b,{items:b.items.map(i=>Object.assign({},i)),rekodBayar:false}); repaint(); window.scrollTo(0,0); },
-  blKNew(){ const d=S.data.bl; S.bl.kedit={pembawa:'',telefon:'',berlepas:d.today,berat:'',kosKg:d.kosKg,lalamove:'',jt:'',catatan:'',beliIds:d.beli.filter(b=>b.status==='Dah bayar').map(b=>b.id),rekodBayar:true}; repaint(); window.scrollTo(0,0); },
+  blKUbah(el){ const d=S.data.bl, k=d.kargo.find(x=>x.id===el.dataset.id); if(!k) return; const pk=Math.abs(k.kosKg*100-Math.round(k.kosKg*100))>1e-6;
+    S.bl.kedit={id:k.id,pembawa:k.pembawa,telefon:k.telefon,berlepas:k.berlepas,berat:k.berat,kosKg:k.kosKg,lalamove:k.lalamove||'',jt:k.jt||'',catatan:k.catatan||'',beliIds:d.beli.filter(b=>b.kargo===k.id).map(b=>b.id),rekodBayar:false,cara:pk?'pukal':'kg',pukal:pk?k.kosPembawa:'',rekodBeza:true,bayar:k.bayar||{}}; repaint(); window.scrollTo(0,0); },
+  blKCara(el){ const e=S.bl.kedit; if(!e) return; e.cara=el.dataset.v; if(e.cara==='pukal'&&!(Number(e.pukal)>0)){ const p=Math.round((Number(e.berat)||0)*(Number(e.kosKg)||0)*100)/100; e.pukal=p>0?p:''; } if(e.cara==='kg'&&Number(e.pukal)>0&&Number(e.berat)>0) e.kosKg=Math.round(e.pukal/e.berat*100)/100; rp(); },
+  blKNew(){ const d=S.data.bl; S.bl.kedit={cara:'kg',pukal:'',rekodBeza:true,pembawa:'',telefon:'',berlepas:d.today,berat:'',kosKg:d.kosKg,lalamove:'',jt:'',catatan:'',beliIds:d.beli.filter(b=>b.status==='Dah bayar').map(b=>b.id),rekodBayar:true}; repaint(); window.scrollTo(0,0); },
   blCancel(){ S.bl.edit=null; S.bl.kedit=null; repaint(); },
   blAddI(){ S.bl.edit.items.push({judul:'',q:1,le:''}); rp(); },
   blGuna(el){ S.bl.edit.items[+el.dataset.i].judul=el.dataset.v; rp(); },
   blDelI(el){ S.bl.edit.items.splice(+el.dataset.i,1); if(!S.bl.edit.items.length) S.bl.edit.items.push({judul:'',q:1,le:''}); rp(); },
   async blSave(){ const e=S.bl.edit; try{ const r=await run(call('api_saveBeli',S.pin,{id:e.id,pembekal:e.pembekal,tarikh:e.tarikh,kadar:e.kadar,items:e.items,catatan:e.catatan,rekodBayar:!!e.rekodBayar&&isOwner()})); S.data.bl=r; S.bl.edit=null; S.bl.tab='pesanan'; S.bl.open=r.savedId; toast('Pesanan disimpan ✓'); repaint(); }catch(er){} },
   async blBayar(el){ const b=S.data.bl.beli.find(x=>x.id===el.dataset.id); try{ const r=await run(call('api_saveBeli',S.pin,Object.assign({},b,{rekodBayar:true}))); S.data.bl=r; toast('Bayaran ejen direkod'); rp(); }catch(er){} },
-  async blKSave(){ const e=S.bl.kedit; try{ const r=await run(call('api_saveKargo',S.pin,e)); S.data.bl=r; S.bl.kedit=null; S.bl.tab='kargo'; S.bl.open=r.savedId; toast('Kargo disimpan ✓'); repaint(); }catch(er){} },
+  async blKSave(){ const e=Object.assign({},S.bl.kedit); if(e.cara==='pukal'){ if(!(Number(e.pukal)>0)||!(Number(e.berat)>0)){ toast('Isi berat dan jumlah bayar pembawa.'); return; } } else e.pukal=''; delete e.bayar; try{ const r=await run(call('api_saveKargo',S.pin,e)); S.data.bl=r; S.bl.kedit=null; S.bl.tab='kargo'; S.bl.open=r.savedId; toast('Kargo disimpan ✓'); repaint(); }catch(er){} },
   async blKBayar(el){ const k=S.data.bl.kargo.find(x=>x.id===el.dataset.id), a=el.dataset.a||'', key=k.id+a; if(a&&S.bl.sureB!==key){ S.bl.sureB=key; rp(); return; } S.bl.sureB=null; try{ const r=await run(call('api_saveKargo',S.pin,Object.assign({},k,{beliIds:[],rekodBayar:true,bayarApa:a}))); S.data.bl=r; toast('Bayaran '+({pembawa:'pembawa',lalamove:'Lalamove',jt:'J&T'}[a]||'kargo')+' direkod ✓'); rp(); }catch(er){} },
   async blSampai(el){ const s2=S.bl.sampai; try{ const r=await run(call('api_sampaiKargo',S.pin,el.dataset.id,{tarikh:s2.tarikh,semak:s2.semak,rosak:s2.rosak,katalog:s2.katalog})); S.data.bl=r; S.bl.res=r.sampai; S.bl.sampai=null; toast('Kitab dah sampai ✓'); repaint(); window.scrollTo(0,0); try{ const b=await call('api_login',S.pin); S.boot.katalog=b.katalog; }catch(e){} }catch(er){} },
   blResX(){ S.bl.res=null; repaint(); }
@@ -4746,7 +4765,12 @@ function sheet35(){
 
 /* ---- v3.5 Utama pemilik: 5 saat pertama ---- */
 function nama35(){ if(!S.user) return ''; if(S.user.role==='pemilik') return (S.boot&&S.boot.syarikat&&S.boot.syarikat.pemilik)||'Yusran'; return S.user.name||roleNama(); }
-function hh35(){ const t=(S.boot&&S.boot.today)||''; return '<div class="ux-hh"><h1>Selamat datang, '+esc(nama35())+'</h1><span class="sub">'+esc(t?KD_HARI[kdTgl(t).getDay()]+', '+tglPenuh(t):roleNama())+'</span></div>'; }
+function hh35(){ const n=new Date(), tc=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2), t=(S.boot&&S.boot.today)||'', d=S.data.dash; let st='';
+  // v3.9.1: tarikh ikut telefon (hari ini), dan beritahu bila skrin masih papar data lama
+  if(S.gagal39) st='<span class="lama39">Tiada sambungan · papar data '+esc(t&&t!==tc?tglPenuh(t):'tersimpan')+'</span>';
+  else if(d&&d._lama) st='<span class="lama39">'+(t&&t!==tc?'Data '+esc(tglPenuh(t))+' · ':'')+'Memuat data terkini…</span>';
+  else if(isOwner()&&S.masa39) st='<button class="masa39" data-act="masa39">Dimuat '+(S.masa39.rt/1000).toFixed(1)+' s'+(S.masa39.srv&&S.masa39.srv.cache?' · cache':'')+'</button>';
+  return '<div class="ux-hh"><h1>Selamat datang, '+esc(nama35())+'</h1><span class="sub">'+esc(KD_HARI[kdTgl(tc).getDay()]+', '+tglPenuh(tc))+'</span>'+(st?'<div class="st39">'+st+'</div>':'')+'</div>'; }
 function fold35(id,ic,tajuk,meta,isi){ if(!isi) return ''; return '<details class="ux-fold" data-fold="'+id+'"'+(S.ux.fold[id]?' open':'')+'><summary>'+ic35(ic,18)+tajuk+'<span class="m">'+meta+'</span></summary><div class="fb">'+isi+'</div></details>'; }
 function utamaOwner35(){
   const U=uData(), d=U.d, aksi=uAksi(d), ev=evKini35();
@@ -5388,6 +5412,16 @@ const ACT_361={
       toast(r&&r.tahunan?'Dibatalkan ✓ Tarikh bayar kini '+tglTxt(r.tahunan.tarikh):'Rekod dibatalkan ✓'); rp(); }catch(e){} }
 };
 Object.assign(ACT, ACT_361, ACT_383, ACT_39, ACT_39K, ACT_36, ACT_35, ACT_MUH, ACT_34, ACT_PO, ACT_NT, ACT13, ACT_SR, ACT_RS, ACT_HJ, ACT_BL, ACT_TT, ACT_TP, ACT_ST, ACT_WA, ACT_DR, ACT_DG, ACT_PM, ACT_TRIP, ACT_AGB);
+/* ---------- v3.9.1 masa muat Utama ---------- */
+function masa39(r,ms){ const d=r&&(r.dash||(r.role?r:null)); S.gagal39=0; S.masa39={rt:ms, srv:d&&d._masa?d._masa:null}; }
+function log392(fn,ms){ (S.log392=S.log392||[]).push(ms); if(S.log392.length>10) S.log392.shift(); }
+ACT.masa39=function(){ const m=S.masa39; if(!m) return; const s=m.srv, f=x=>(x/1000).toFixed(1);
+  if(!s){ toast('Dimuat '+f(m.rt)+' s.'); return; }
+  const NM={baca:'baca Sheet',asas:'kira asas',nota:'nota',program:'program',preorder:'pre-order',tunai:'keadaan tunai',angka7:'7 angka',kesihatan:'kesihatan bisnes'};
+  const b=s.b||{}, L=Object.keys(b).sort((x,y)=>b[y]-b[x]).slice(0,3).map(k=>(NM[k]||k)+' '+f(b[k])+' s');
+  const P=S.log392&&S.log392.length>1?' Purata '+S.log392.length+' panggilan terakhir: '+f(S.log392.reduce((a,b)=>a+b,0)/S.log392.length)+' s.':'';
+  toast((s.cache?('Dari cache: server '+f(s.ms)+' s (tanpa cache '+f(s.asal||0)+' s). Internet & telefon '+f(Math.max(0,m.rt-s.ms))+' s.')
+    :('Server '+f(s.ms)+' s'+(L.length?' — paling lama: '+L.join(', '):'')+'. Internet & telefon '+f(Math.max(0,m.rt-s.ms))+' s.'))+P); };
 document.addEventListener('click',e=>{ const el=e.target.closest('[data-act]'); if(!el) return; const f=ACT[el.dataset.act]; if(f){ e.preventDefault(); f(el,e); } });
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='pin') login(); });
 
@@ -5454,7 +5488,7 @@ const IN = {
   iv(el){ S.iv.edit[el.dataset.k]=el.value; ivRefresh(); },
   blE(el){ S.bl.edit[el.dataset.k]=el.value; if(el.dataset.k==='kadar'){ const t=$('blTot'); if(t) t.innerHTML=blTotHtml(S.bl.edit); } },
   blI(el){ S.bl.edit.items[+el.dataset.i][el.dataset.k]=el.value; const t=$('blTot'); if(t) t.innerHTML=blTotHtml(S.bl.edit); if(el.dataset.k==='judul'){ const b=$('blS'+el.dataset.i); if(b) b.innerHTML=blSamaHtml(el.value,+el.dataset.i); } },
-  blK(el){ S.bl.kedit[el.dataset.k]=el.value; },
+  blK(el){ const e=S.bl.kedit; e[el.dataset.k]=el.value; const i=$('blKInfo'); if(i) i.innerHTML=kargoInfo(e); const z=$('blKBz'); if(z) z.innerHTML=kargoBezaHtml(e); },
   blR(el){ const s2=S.bl.sampai; (s2.rosak[el.dataset.b]=s2.rosak[el.dataset.b]||{})[el.dataset.j]=Number(el.value)||0; },
   kalT(el){ S.kal.tutup[el.dataset.k]=el.value; },
   kalTS(el){ S.kal.tutup[el.dataset.k]=el.value; },
@@ -5499,6 +5533,7 @@ document.addEventListener('change',async e=>{
   if(k==='blSK'){ S.bl.sampai.katalog=el.checked; }
   if(k==='blBy'){ S.bl.edit.rekodBayar=el.checked; }
   if(k==='blKBy'){ S.bl.kedit.rekodBayar=el.checked; }
+  if(k==='blKBz'){ S.bl.kedit.rekodBeza=el.checked; }
   if(k==='blKB'){ const L=S.bl.kedit.beliIds, i=L.indexOf(el.dataset.id); if(el.checked&&i<0) L.push(el.dataset.id); if(!el.checked&&i>-1) L.splice(i,1); }
   if(k==='blE'&&el.type==='date'){ S.bl.edit[el.dataset.k]=el.value; }
   if(k==='blK'&&el.type==='date'){ S.bl.kedit[el.dataset.k]=el.value; }
@@ -5563,7 +5598,7 @@ async function loginSenyap(){
     flushOutbox(); setTimeout(prefetch,1500);
   }catch(e){
     if(/PIN|kunci/i.test(e.message||'')){ S.user=null; S.pin=''; try{ localStorage.removeItem('hpr_pin'); localStorage.removeItem('safinah:c:boot'); }catch(x){} render(); toast(e.message); }
-    else toast('Papar data tersimpan — '+(e.message||'tiada sambungan internet'));
+    else { S.gagal39=1; if(S.page==='utama') rp(); toast('Papar data tersimpan — '+(e.message||'tiada sambungan internet')); }
   }
 }
 /* ---------- v3.7 PAPARAN SERAGAM: wang tak terbelah, kad penuh sebaris, tarikh bulan di Safari Mac ---------- */
