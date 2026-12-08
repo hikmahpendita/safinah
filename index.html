@@ -427,6 +427,8 @@ const ICON = {
   pulang:'<path d="M3 20h18"/><path d="M5 16l5-5 4 3 6-7"/><path d="M15 7h5v5"/>',
   diri:'<circle cx="12" cy="7" r="4"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/><path d="M17 3l3 3-3 3"/>',
   blast:'<path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/>',
+  gambar:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5L5 20"/>',
+  posting:'<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 9a4 4 0 0 1 0 6"/><path d="M20 6a8 8 0 0 1 0 12"/>',
   stok:'<path d="M4 19V5a1 1 0 0 1 1-1h3v15H5a1 1 0 0 1-1-1z"/><path d="M8 4h4v15H8z"/><path d="M13.5 5.5l3.4-.9 3.6 13.5-3.4.9z"/><path d="M3 21h18"/>',
   pelanggan:'<circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1"/><path d="M17 11l2 2 4-4"/>',
   opex:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/><path d="M3 12h2M19 12h2"/>',
@@ -443,14 +445,14 @@ const ICON = {
   templat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   sop:'<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>'
 };
-const PAGES_OWNER = [['modul','Tetapan Modul'],['utama','Utama'],['tunai','Aliran Tunai'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['templat','Jawapan Pantas'],['laporan','Laporan'],['cukai','Laporan Cukai'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['gaji','Gaji & Slip'],['pekerja','Pekerja'],['imp','Import Wasep.me'],['agihan','Agihan'],['opex','Pantau OPEX'],['analisis','Analisis Bulanan'],['padan','Padanan Bank'],['pulang','Pulang Modal'],['katalog','Katalog'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['diri','Pembangunan Diri']];
+const PAGES_OWNER = [['modul','Tetapan Modul'],['utama','Utama'],['tunai','Aliran Tunai'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['templat','Jawapan Pantas'],['laporan','Laporan'],['cukai','Laporan Cukai'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['gaji','Gaji & Slip'],['pekerja','Pekerja'],['imp','Import Wasep.me'],['agihan','Agihan'],['opex','Pantau OPEX'],['analisis','Analisis Bulanan'],['padan','Padanan Bank'],['pulang','Pulang Modal'],['katalog','Katalog'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['posting','Posting Medsos'],['diri','Pembangunan Diri']];
 const BNAV_OWNER = [['utama'],['tunai'],['rekod'],['laporan'],['lagi']];
-const APP_VERSI='3.9.2';
+const APP_VERSI='4.0';
 const PAGES_STAF = [['utama','Utama'],['rekod','Rekod'],['hajat','Hajat'],['templat','Jawapan Pantas']];
-const PAGES_OPS = [['utama','Utama'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['templat','Jawapan Pantas'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['imp','Import Wasep.me'],['katalog','Katalog & Harga'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp']];
+const PAGES_OPS = [['utama','Utama'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['templat','Jawapan Pantas'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['imp','Import Wasep.me'],['katalog','Katalog & Harga'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['posting','Posting Medsos']];
 const BNAV_OPS = [['utama'],['rekod'],['kalendar'],['lagi']];
 /* ---------- v2.7 CARI PANTAS (Ctrl+K / ikon kanta) & tindakan pantas ---------- */
-const CARI_KATA={modul:'tetapan modul hidup mati sorok menu ringkas',padan:'padanan penyata bank pdf maybank tercicir reconcile bocor ambilan',analisis:'analisis bulanan laporan ai profit first skor cashflow aliran tunai nasihat langkah',tunai:'baki bank transaksi aliran duit masuk keluar maybank hong leong ocbc bank islam semak',agihan:'profit first agihan bahagi 10hb 25hb bonus',opex:'opex belanja bajet bil tetap kos tahunan insurans raya hong leong',pulang:'breakeven pulang modal sasaran event seminar',laporan:'untung rugi p&l laporan graf ringkasan pengasas',cukai:'cukai lhdn borang b tahunan',rekod:'rekod jualan belanja resit',imp:'import wasep salesreport',pelanggan:'pelanggan crm customer whatsapp',blast:'blast whatsapp mesej pukal',invois:'invois hutang sebut harga zakat majlis agama institusi',hajat:'hajat pre-order tempahan',po:'pre-order po kaherah maarad pesta buku pbakl musim tempahan deposit baki refund bagasi kargo senarai beli',templat:'jawapan pantas templat whatsapp',katalog:'katalog harga kos kitab',stok:'stok kitab laris mati',beli:'beli kargo mesir pembelian',kalendar:'kalendar program event pameran kuliah',gaji:'gaji slip payroll',pekerja:'pekerja staf',surat:'surat rasmi',diri:'peribadi diri resume galeri jadual hutang'};
+const CARI_KATA={modul:'tetapan modul hidup mati sorok menu ringkas',padan:'padanan penyata bank pdf maybank tercicir reconcile bocor ambilan',analisis:'analisis bulanan laporan ai profit first skor cashflow aliran tunai nasihat langkah',tunai:'baki bank transaksi aliran duit masuk keluar maybank hong leong ocbc bank islam semak',agihan:'profit first agihan bahagi 10hb 25hb bonus',opex:'opex belanja bajet bil tetap kos tahunan insurans raya hong leong',pulang:'breakeven pulang modal sasaran event seminar',laporan:'untung rugi p&l laporan graf ringkasan pengasas',cukai:'cukai lhdn borang b tahunan',rekod:'rekod jualan belanja resit',imp:'import wasep salesreport',pelanggan:'pelanggan crm customer whatsapp',blast:'blast whatsapp mesej pukal',posting:'posting medsos media sosial threads facebook konten ai gemini tontonan muqaddimah',invois:'invois hutang sebut harga zakat majlis agama institusi',hajat:'hajat pre-order tempahan',po:'pre-order po kaherah maarad pesta buku pbakl musim tempahan deposit baki refund bagasi kargo senarai beli',templat:'jawapan pantas templat whatsapp',katalog:'katalog harga kos kitab',stok:'stok kitab laris mati',beli:'beli kargo mesir pembelian',kalendar:'kalendar program event pameran kuliah',gaji:'gaji slip payroll',pekerja:'pekerja staf',surat:'surat rasmi',diri:'peribadi diri resume galeri jadual hutang'};
 function qaRekod(t){ S.R=newRekod(t); go('rekod'); }
 function cariItems(){
   const ok=rolePages().map(p=>p[0]), own=S.user.role==='pemilik', L=[];
@@ -500,13 +502,13 @@ function navBuka(g,cur){ const v=S.navOpen[g.id]; return v===undefined?!!(cur&&c
 function isOwner(){ return S.user&&S.user.role==='pemilik'; }
 /* Menu digabung ikut kumpulan (v1.4): 5 menu utama, sub-feature dalam tab */
 const GROUPS=[{id:'g-utama',nama:'Utama',icon:'utama',subs:['utama']},{id:'g-jual',nama:'Jualan & Pelanggan',short:'Jualan',icon:'pelanggan',subs:['rekod','imp','pelanggan','invois']},{id:'g-wang',nama:'Duit',icon:'tunai',subs:['tunai','agihan','opex','laporan']},{id:'g-kitab',nama:'Kitab & Stok',short:'Kitab',icon:'katalog',subs:['katalog','stok','beli']},{id:'g-pejabat',nama:'Pejabat',icon:'kalendar',subs:['kalendar','gaji','surat']},{id:'g-diri',nama:'Peribadi',icon:'diri',subs:['diri']}];
-const SUBNAMA={utama:'Utama',rekod:'Rekod Baru',imp:'Import Wasep.me',tunai:'Aliran Tunai',agihan:'Bahagi Duit',opex:'Belanja Bisnes',analisis:'Analisis Bulanan',padan:'Padanan Bank',modul:'Tetapan Modul',pulang:'Pulang Modal',laporan:'Laporan',cukai:'Laporan Cukai',pelanggan:'Pelanggan',katalog:'Katalog & Harga',stok:'Stok Kitab',blast:'Blast WhatsApp',diri:'Peribadi (Diri)',beli:'Pembelian & Kargo',templat:'Jawapan Pantas',hajat:'Senarai Hajat',po:'Pre-order Musim',invois:'Invois & Hutang',kalendar:'Kalendar Program',surat:'Surat Rasmi',pekerja:'Pekerja',gaji:'Gaji & Slip'};
+const SUBNAMA={utama:'Utama',rekod:'Rekod Baru',imp:'Import Wasep.me',tunai:'Aliran Tunai',agihan:'Bahagi Duit',opex:'Belanja Bisnes',analisis:'Analisis Bulanan',padan:'Padanan Bank',modul:'Tetapan Modul',pulang:'Pulang Modal',laporan:'Laporan',cukai:'Laporan Cukai',pelanggan:'Pelanggan',katalog:'Katalog & Harga',stok:'Stok Kitab',blast:'Blast WhatsApp',posting:'Posting Medsos',diri:'Peribadi (Diri)',beli:'Pembelian & Kargo',templat:'Jawapan Pantas',hajat:'Senarai Hajat',po:'Pre-order Musim',invois:'Invois & Hutang',kalendar:'Kalendar Program',surat:'Surat Rasmi',pekerja:'Pekerja',gaji:'Gaji & Slip'};
 function myGroups(){ const ok=rolePages().map(p=>p[0]); return GROUPS.map(g=>Object.assign({},g,{subs:g.subs.filter(x=>ok.indexOf(x)>-1||(TABS[x]||[]).some(c=>ok.indexOf(c)>-1))})).filter(g=>g.subs.length); }
 function groupOf(pg){ const c=TABPARENT[pg]||pg; return myGroups().find(g=>g.subs.indexOf(c)>-1)||null; }
 function gLabel(g,pendek){ if(g.subs.length===1&&g.id!=='g-utama') return pendek?(SHORT[g.subs[0]]||SUBNAMA[g.subs[0]]):SUBNAMA[g.subs[0]]; return pendek?(g.short||g.nama):g.nama; }
 function gIcon(g){ return g.subs.length===1?g.subs[0]:g.icon; }
 function subTabs(){ const g=groupOf(S.page); if(!g||g.subs.length<2) return ''; return '<div class="subtabs" role="tablist" aria-label="'+esc(g.nama)+'">'+g.subs.map(x=>'<button class="chip '+(S.page===x?'on':'')+'" role="tab" aria-selected="'+(S.page===x)+'" data-act="go" data-p="'+x+'">'+esc(SUBNAMA[x])+'</button>').join('')+'</div>'; }
-const SUBDESC={rekod:'Jualan, duit masuk & duit keluar',imp:'Muat naik SalesReport Wasep.me',tunai:'Semua transaksi & baki bank',agihan:'Profit First 10hb & 25hb',opex:'Bajet bulanan, bil tetap & kos tahunan',analisis:'Skor Profit First, huraian & langkah praktikal',padan:'Penyata PDF Maybank vs SAFINAH',pulang:'Breakeven bulanan, event & seminar',laporan:'Untung rugi & graf bulanan',cukai:'P&L tahunan untuk Borang B',pelanggan:'Profil, sejarah belian & WhatsApp',katalog:'Kos, berat & kalkulator harga',stok:'Beli semula, stok mati & kitab laris',blast:'Mesej ramai pelanggan — percuma',diri:'Kewangan, jadual & resume peribadi',beli:'Pesanan Mesir & kargo',templat:'Templat WhatsApp pelanggan',hajat:'Kitab tiada stok & pre-order',po:'Tempahan Kaherah & pesta buku',invois:'Sebut harga, invois & susulan',kalendar:'Program, event & senarai semak',surat:'Surat rasmi berkepala HPR',pekerja:'Profil, bank & dokumen staf',gaji:'Kira gaji & slip PDF'};
+const SUBDESC={rekod:'Jualan, duit masuk & duit keluar',imp:'Muat naik SalesReport Wasep.me',tunai:'Semua transaksi & baki bank',agihan:'Profit First 10hb & 25hb',opex:'Bajet bulanan, bil tetap & kos tahunan',analisis:'Skor Profit First, huraian & langkah praktikal',padan:'Penyata PDF Maybank vs SAFINAH',pulang:'Breakeven bulanan, event & seminar',laporan:'Untung rugi & graf bulanan',cukai:'P&L tahunan untuk Borang B',pelanggan:'Profil, sejarah belian & WhatsApp',katalog:'Kos, berat & kalkulator harga',stok:'Beli semula, stok mati & kitab laris',blast:'Mesej ramai pelanggan — percuma',posting:'Gambar kitab → posting Threads & Facebook',diri:'Kewangan, jadual & resume peribadi',beli:'Pesanan Mesir & kargo',templat:'Templat WhatsApp pelanggan',hajat:'Kitab tiada stok & pre-order',po:'Tempahan Kaherah & pesta buku',invois:'Sebut harga, invois & susulan',kalendar:'Program, event & senarai semak',surat:'Surat rasmi berkepala HPR',pekerja:'Profil, bank & dokumen staf',gaji:'Kira gaji & slip PDF'};
 let NAVMODE='B'; // Susunan dipilih: B · Menu bertajuk
 function navBtn(p,sz){ const T=tabsOf(p), on=S.page===p||T.indexOf(S.page)>-1; return '<button class="'+(on?'on':'')+'" data-act="go" data-p="'+(T[0]||p)+'">'+ico(p,sz)+'<span>'+esc(T.length===1&&T[0]!==p?SUBNAMA[T[0]]:(NAVNAMA[p]||SUBNAMA[p]))+'</span></button>'; }
 function menuHtml(){
@@ -528,9 +530,9 @@ function hubHtml(){
 }
 function rolePages(){ const L=S.user.role==='pemilik'?PAGES_OWNER:(S.user.role==='operasi'?PAGES_OPS:PAGES_STAF), off=modulOff(); return off.length?L.filter(p=>off.indexOf(p[0])<0):L; }
 function roleNama(){ return S.user.role==='pemilik'?'Pengurus Utama':(S.user.role==='operasi'?'Pengurus Operasi':'Staf'); }
-const SHORT = {utama:'Utama',tunai:'Tunai',rekod:'Rekod',imp:'Import',agihan:'Bahagi',opex:'Belanja',analisis:'Analisis',padan:'Padanan',pulang:'Modal',pelanggan:'Pelanggan',katalog:'Katalog',stok:'Stok',blast:'Blast',diri:'Diri',laporan:'Laporan',cukai:'Cukai',lagi:'Lagi',gaji:'Gaji',pekerja:'Pekerja',kalendar:'Kalendar',invois:'Invois',surat:'Surat',hajat:'Hajat',po:'Pre-order',beli:'Beli',templat:'Templat'};
+const SHORT = {utama:'Utama',tunai:'Tunai',rekod:'Rekod',imp:'Import',agihan:'Bahagi',opex:'Belanja',analisis:'Analisis',padan:'Padanan',pulang:'Modal',pelanggan:'Pelanggan',katalog:'Katalog',stok:'Stok',blast:'Blast',posting:'Posting',diri:'Diri',laporan:'Laporan',cukai:'Cukai',lagi:'Lagi',gaji:'Gaji',pekerja:'Pekerja',kalendar:'Kalendar',invois:'Invois',surat:'Surat',hajat:'Hajat',po:'Pre-order',beli:'Beli',templat:'Templat'};
 
-const S = { pin:'', user:null, boot:null, page:'utama', data:{}, R:null, tx:{filter:'semua', open:null, month:''}, imp:null, ag:null, kat:{q:'', edit:null, pos:null}, lap:{month:''}, ox:{month:'', edit:false, f:null, bc:null, tab:'bulan'}, an:{ym:''}, pb:{hasil:null,f:'belum',open:null,form:null,kata:'',kataPerlu:false,fail:null,lim:60}, dr:{tab:'ringkas', ym:'', gAlbum:'', gQ:'', gLim:24, up:null, lihat:null, gEdit:null, gPc:false, thumbs:{}, full:{}, f:null, hf:null, bayar:null, jf:null, bj:null, ty:null, pf:null, rs:{bahasa:'BM',tujuan:'kerja',sasaran:'',iklan:'',ai:true,hasil:null,pdf:null}, kunci:'', km:''}, bs:{open:null, baru:null, seg:null, stopC:null}, st:{tab:'beli', q:'', sort:'laris', lim:40, liputan:12, imp:null}, pl:{q:'', f:'semua', sort:'belanja', lim:50, open:null, det:null, edit:null, imp:null, pc:false, pilih:false, sel:{}, pk:null}, ck:{tahun:'', f:{}, p:{}, a:null, stokRes:null, delId:null}, pk:{filter:'semua', edit:null}, gj:{month:'', rows:null, slip:null, payDate:''}, kal:{month:'', sel:'', edit:null, open:null}, iv:{filter:'belum', open:null, edit:null, q:'', pay:''}, sr:{q:'', f:'Semua', open:null, edit:null, del:null}, bl:{tab:'pesanan', open:null, edit:null, kedit:null, sampai:null, res:null}, tp:{edit:null, q:'', del:null}, po:{f:'aktif', q:'', open:null, tab:'tempahan', musim:'', form:null, bayar:null, sure:null, kb:null, mbaru:null}, nt:{form:null, sure:null}, hj:{f:'aktif', q:'', open:null, edit:null, kitab:null, form:{kitab:'',pelanggan:'',telefon:'',q:1,catatan:''}}, yf:null, navOpen:{}, tgAll:false, slipView:null, outbox:[], lastSub:{} };
+const S = { pin:'', user:null, boot:null, page:'utama', data:{}, R:null, tx:{filter:'semua', open:null, month:''}, imp:null, ag:null, kat:{q:'', edit:null, pos:null}, lap:{month:''}, ox:{month:'', edit:false, f:null, bc:null, tab:'bulan'}, an:{ym:''}, pb:{hasil:null,f:'belum',open:null,form:null,kata:'',kataPerlu:false,fail:null,lim:60}, dr:{tab:'ringkas', ym:'', gAlbum:'', gQ:'', gLim:24, up:null, lihat:null, gEdit:null, gPc:false, thumbs:{}, full:{}, f:null, hf:null, bayar:null, jf:null, bj:null, ty:null, pf:null, rs:{bahasa:'BM',tujuan:'kerja',sasaran:'',iklan:'',ai:true,hasil:null,pdf:null}, kunci:'', km:''}, bs:{open:null, baru:null, seg:null, stopC:null}, ps:{baru:null, open:null, stat:null, padamC:null, gb:{}}, st:{tab:'beli', q:'', sort:'laris', lim:40, liputan:12, imp:null}, pl:{q:'', f:'semua', sort:'belanja', lim:50, open:null, det:null, edit:null, imp:null, pc:false, pilih:false, sel:{}, pk:null}, ck:{tahun:'', f:{}, p:{}, a:null, stokRes:null, delId:null}, pk:{filter:'semua', edit:null}, gj:{month:'', rows:null, slip:null, payDate:''}, kal:{month:'', sel:'', edit:null, open:null}, iv:{filter:'belum', open:null, edit:null, q:'', pay:''}, sr:{q:'', f:'Semua', open:null, edit:null, del:null}, bl:{tab:'pesanan', open:null, edit:null, kedit:null, sampai:null, res:null}, tp:{edit:null, q:'', del:null}, po:{f:'aktif', q:'', open:null, tab:'tempahan', musim:'', form:null, bayar:null, sure:null, kb:null, mbaru:null}, nt:{form:null, sure:null}, hj:{f:'aktif', q:'', open:null, edit:null, kitab:null, form:{kitab:'',pelanggan:'',telefon:'',q:1,catatan:''}}, yf:null, navOpen:{}, tgAll:false, slipView:null, outbox:[], lastSub:{} };
 try { S.outbox = JSON.parse(localStorage.getItem('safinah:outbox')||'[]'); } catch(e) { S.outbox=[]; }
 function cacheGet(k){ try{ const v=localStorage.getItem('safinah:c:'+k); return v?JSON.parse(v):null; }catch(e){ return null; } }
 function cacheSet(k,v){ try{ localStorage.setItem('safinah:c:'+k, JSON.stringify(v)); }catch(e){} }
@@ -690,6 +692,7 @@ function pageBody(){
     case 'pelanggan': return pelangganHtml();
     case 'stok': return stokHtml();
     case 'blast': return blastHtml();
+    case 'posting': return postingHtml();
     case 'diri': return diriHtml();
     case 'pulang': return pulangHtml();
     case 'lagi': return lagiHtml();
@@ -718,6 +721,7 @@ async function loadPage(p){
     if(p==='analisis') await anLoad();
     if(p==='stok'){ await stLoad(); cacheSet('st',S.data.st); }
     if(p==='blast') await wbLoad();
+    if(p==='posting') await psLoad();
     if(p==='diri') await drLoad();
     if(p==='pulang') await pmLoad();
     if(p==='pelanggan'){ S.data.pl=await call('api_pelanggan',S.pin); cacheSet('pl',S.data.pl); if(S.pl.open&&!S.pl.edit) S.pl.det=await call('api_pelangganDetail',S.pin,S.pl.open); }
@@ -732,7 +736,7 @@ async function loadPage(p){
     if(p==='po'){ S.data.po=await call('api_po',S.pin,S.po.musim||''); S.po.musim=S.data.po.musim; cacheSet('po',S.data.po); }
     if(p==='modul'&&isOwner()){ S.data.am=await call('api_backup',S.pin,false); }
     if(p==='surat'){ S.data.sr=await call('api_surat',S.pin); cacheSet('sr',S.data.sr); }
-    if(p==='invois'){ S.data.iv=await call('api_invois',S.pin); cacheSet('iv',S.data.iv); if(!S.data.kat){ S.data.kat=await call('api_katalog',S.pin); cacheSet('kat',S.data.kat); } }
+    if(p==='invois'){ const v=await Promise.all([call('api_invois',S.pin), call('api_katalog',S.pin)]); S.data.iv=v[0]; cacheSet('iv',S.data.iv); S.data.kat=v[1]; cacheSet('kat',S.data.kat); }
   S.synced=new Date();
 }
 function autoOk(p){
@@ -748,6 +752,7 @@ function autoOk(p){
     case 'katalog': return !S.kat.edit;
     case 'stok': return !S.st.imp;
     case 'blast': return !S.bs.baru;
+    case 'posting': return !S.ps.baru&&!S.ps.open;
     case 'diri': return !S.dr.f&&!S.dr.hf&&!S.dr.bayar&&!S.dr.jf&&!S.dr.pf&&!S.dr.bj&&!S.dr.up&&!S.dr.lihat&&!S.dr.ty&&!S.yf&&!S.dr.pg;
     case 'kalendar': return !S.kal.edit;
     case 'invois': return !S.iv.edit;
@@ -1782,12 +1787,12 @@ function aliranHtml(d){ const A=d.aliran; if(!A) return ''; const U=d.untung, P=
    +A.keluar.map(x=>'<div><div class="row between" style="font-size:13px;flex-wrap:nowrap"><span>'+(x.bocor?'<b style="color:var(--r)">⚠ '+esc(x.k)+'</b>':esc(x.k))+'</span><b>'+rm(x.v)+'</b></div><div class="bar" style="height:6px"><i style="width:'+(x.v/mx*100)+'%;background:'+(x.bocor?'var(--r)':'#94A3B8')+'"></i></div></div>').join('')+'</div>'
    +'<div class="note '+(A.bocor>0?'n-r':'n-g')+'" style="margin:8px 16px 16px;font-size:13px">'+(A.bocor>0?'<b>Kebocoran '+rm(A.bocor)+'</b> — duit Maybank yang sepatutnya modal stok tetapi keluar untuk perkara lain. Inilah sebab jualan ada tetapi akaun rasa kosong.':'<b>✓ Tiada kebocoran.</b> Maybank hanya digunakan untuk stok, pos dan agihan.')+(A.pend&&(A.pend.opex||A.pend.gaji)?' Pendahuluan belum dipotong: '+rm(A.pend.opex+A.pend.gaji)+'.':'')+'</div></section>'; }
 /* ---------- v3.0 SUSUNAN 16 HALAMAN: halaman berkaitan digabung sebagai tab ---------- */
-const TABS={tunai:['tunai','padan'],opex:['opex','pulang'],laporan:['laporan','analisis','cukai'],pelanggan:['pelanggan','blast','templat'],stok:['stok','hajat','po'],gaji:['gaji','pekerja']};
+const TABS={tunai:['tunai','padan'],opex:['opex','pulang'],laporan:['laporan','analisis','cukai'],pelanggan:['pelanggan','blast','posting','templat'],stok:['stok','hajat','po'],gaji:['gaji','pekerja']};
 const TABPARENT=(function(){ const o={}; Object.keys(TABS).forEach(c=>TABS[c].forEach(x=>{ o[x]=c; })); return o; })();
 const NAVNAMA={tunai:'Aliran Tunai',opex:'Belanja Bisnes',laporan:'Laporan',pelanggan:'Pelanggan',stok:'Perlu Dibeli',gaji:'Staf & Gaji',kalendar:'Kalendar & Event',imp:'Import Wasep.me'};
-const NAVDESC={tunai:'Transaksi, baki & padanan penyata bank',opex:'Bajet, bil tetap, kos tahunan & pulang modal',laporan:'Bulan ini, analisis Profit First & cukai tahunan',pelanggan:'Profil, blast WhatsApp & jawapan pantas',stok:'Stok rendah, kitab laris & hajat pelanggan',gaji:'Gaji, slip & profil pekerja',kalendar:'Program, booth, bajet & laporan event'};
-const TABNAMA={tunai:'Transaksi & baki',padan:'Padanan penyata',opex:'Bajet & bil',pulang:'Pulang modal',laporan:'Bulan ini',analisis:'Analisis bulanan',cukai:'Tahunan & cukai',pelanggan:'Profil pelanggan',blast:'Blast WhatsApp',templat:'Jawapan pantas',stok:'Stok & beli semula',hajat:'Hajat pelanggan',po:'Pre-order musim',gaji:'Gaji & slip',pekerja:'Pekerja'};
-const MODUL=[['diri','Peribadi (Diri)','Kewangan peribadi, gaji Profit First, jadual, galeri & resume pengasas',['diri']],['event','Kalendar & Event','Program, booth, bajet & laporan event',['kalendar']],['blast','Blast WhatsApp','Mesej pukal kepada pelanggan',['blast']],['wasep','Import Wasep.me','SalesReport jualan dari Wasep.me',['imp']],['kargo','Pembelian & Kargo','Pesanan luar negara & kargo',['beli']],['po','Pre-order Musim','Tempahan Kaherah / pesta buku, senarai beli, bagasi & kargo',['po']],['surat','Surat Rasmi','Surat berkepala syarikat',['surat']],['pulang','Kalkulator Pulang Modal','Breakeven bulanan, event & seminar',['pulang']]];
+const NAVDESC={tunai:'Transaksi, baki & padanan penyata bank',opex:'Bajet, bil tetap, kos tahunan & pulang modal',laporan:'Bulan ini, analisis Profit First & cukai tahunan',pelanggan:'Profil, blast WhatsApp, posting medsos & jawapan pantas',stok:'Stok rendah, kitab laris & hajat pelanggan',gaji:'Gaji, slip & profil pekerja',kalendar:'Program, booth, bajet & laporan event'};
+const TABNAMA={tunai:'Transaksi & baki',padan:'Padanan penyata',opex:'Bajet & bil',pulang:'Pulang modal',laporan:'Bulan ini',analisis:'Analisis bulanan',cukai:'Tahunan & cukai',pelanggan:'Profil pelanggan',blast:'Blast WhatsApp',posting:'Posting medsos',templat:'Jawapan pantas',stok:'Stok & beli semula',hajat:'Hajat pelanggan',po:'Pre-order musim',gaji:'Gaji & slip',pekerja:'Pekerja'};
+const MODUL=[['diri','Peribadi (Diri)','Kewangan peribadi, gaji Profit First, jadual, galeri & resume pengasas',['diri']],['event','Kalendar & Event','Program, booth, bajet & laporan event',['kalendar']],['blast','Blast WhatsApp','Mesej pukal kepada pelanggan',['blast']],['posting','Posting Medsos','Draf AI dari gambar kitab + prestasi posting',['posting']],['wasep','Import Wasep.me','SalesReport jualan dari Wasep.me',['imp']],['kargo','Pembelian & Kargo','Pesanan luar negara & kargo',['beli']],['po','Pre-order Musim','Tempahan Kaherah / pesta buku, senarai beli, bagasi & kargo',['po']],['surat','Surat Rasmi','Surat berkepala syarikat',['surat']],['pulang','Kalkulator Pulang Modal','Breakeven bulanan, event & seminar',['pulang']]];
 function modulOff(){ const m=(S.boot&&S.boot.modulMati)||[]; return MODUL.filter(x=>m.indexOf(x[0])>-1).reduce((a,x)=>a.concat(x[3]),[]); }
 function tabsOf(c){ const ok=rolePages().map(p=>p[0]); return (TABS[c]||[c]).filter(x=>ok.indexOf(x)>-1); }
 function tabBar(){ const c=TABPARENT[S.page]; if(!c) return ''; const T=tabsOf(c); if(T.length<2) return '';
@@ -1797,7 +1802,7 @@ function amaranHtml(d,aksi){
   const ada=(d.rutin||[]).length, done=tugasDone(), t=tugasList(d);
   const R=(d.opex&&d.opex.hlKurang>0?[arow('go','opex','<b>Hong Leong tak cukup untuk bil bulan ini</b><br><span class="sub" style="font-size:12px">Kurang '+rm(d.opex.hlKurang)+' · ambil pendahuluan atau tunggu agihan</span>','Buka','#B91C1C')]:[])
    .concat(aksi.filter(a=>!ada||(a[0]!=='semak'&&a[1]!=='invois')).map(a=>arow(a[0],a[1],a[2],a[3],a[4])))
-   .concat(ntAuto(d)).concat(t.L.filter(x=>!done[x[0]]).map(x=>arow(x[2]||'go',x[3]||'utama',esc(x[1]),'Buka','#B45309')))
+   .concat(d.postHari&&d.postHari.semak&&isOwner()?[arow('go','posting','<b>'+d.postHari.semak+' posting tunggu semakan tuan</b><br><span class="sub" style="font-size:12px">Posting medsos · lulus atau minta ubah</span>','Semak','#B45309')]:[]).concat(d.postHari&&d.postHari.balas?[arow('go','posting','<b>Balas komen posting hari ini</b><br><span class="sub" style="font-size:12px">'+d.postHari.balas+' posting · balas dalam 1 jam</span>','Buka','#1D4ED8')]:[]).concat(d.postHari&&d.postHari.hari?[arow('go','posting','<b>'+d.postHari.hari+' posting sedia untuk hari ini</b><br><span class="sub" style="font-size:12px">Bank konten · salin, pos, kemudian tanda dah posting</span>','Buka','#1D4ED8')]:[]).concat(ntAuto(d)).concat(t.L.filter(x=>!done[x[0]]).map(x=>arow(x[2]||'go',x[3]||'utama',esc(x[1]),'Buka','#B45309')))
    ;
   return '<section class="box"><div class="hd"><h2>Amaran</h2><span class="tag '+(R.length?'t-a':'t-g')+'">'+(R.length||'Tiada')+'</span></div>'+(R.length?(S.amSemua?R:R.slice(0,3)).join('')+(R.length>3?'<button class="tgmore" data-act="amSemua">'+(S.amSemua?'Sembunyi':'Lihat semua ('+R.length+')')+'</button>':''):'<div class="li sub">Tiada amaran. Ikut Rutin di atas ✓</div>')+'</section>'; }
 function modulHtml(){ const m=(S.boot&&S.boot.modulMati)||[], E=S.mdE||(S.mdE=m.slice());
@@ -3069,6 +3074,12 @@ function invWa(x,hari){
   else m=sapa+'\nInvois '+x.no+' ('+amt+') sudah '+x.umur+' hari. Mohon bantu maklumkan nombor unit kewangan yang boleh kami hubungi. Terima kasih.';
   return 'https://wa.me/'+waNo(x.telefon)+'?text='+encodeURIComponent(m);
 }
+function ivNorm(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/['’‘`ʿʾ\u02BB\u02BC-]/g,'').replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim(); }
+function ivCari(kat,q){ const w=ivNorm(q).split(' ').filter(Boolean); if(!w.length) return kat.slice(0,30);
+  const L=[]; kat.forEach(k=>{ const n=ivNorm(k.judul), nl=(k.lain||[]).map(ivNorm).join(' | '), all=n+' | '+nl; if(w.every(x=>all.indexOf(x)>-1)) L.push({k:k,s:(n.indexOf(w[0])===0?0:1)+(n.indexOf(w.join(' '))>-1?0:1)}); });
+  return L.sort((a,b)=>a.s-b.s).slice(0,40).map(x=>x.k); }
+function ivListHtml(e,list,jum){ return (list.length?list.map(k=>{ const n=Number(e.items[k.judul])||0;
+      return '<div class="li" style="justify-content:space-between;'+(n?'background:var(--bs)':'')+'"><div style="flex:1 1 160px;min-width:0"><b style="font-size:14px">'+esc(k.judul)+'</b><div class="sub">'+(k.hargaJual>0?rm(k.hargaJual):'<span class="tag t-a">tiada harga jual</span>')+'</div></div><div class="qty"><button data-act="ivQty" data-j="'+esc(k.judul)+'" data-d="-1" aria-label="Kurangkan">−</button><input class="inp" style="width:58px;min-height:44px;text-align:center;padding:0 4px" inputmode="numeric" data-in="ivQ" data-j="'+esc(k.judul)+'" value="'+n+'" aria-label="Bilangan '+esc(k.judul)+'"><button class="plus" data-act="ivQty" data-j="'+esc(k.judul)+'" data-d="1" aria-label="Tambah">+</button></div></div>'; }).join(''):(e.q?'<div class="li" style="flex-direction:column;align-items:stretch;gap:8px"><span class="sub">Tiada padanan untuk "'+esc(e.q)+'" dalam '+jum+' kitab. Semak ejaan, atau muat semula katalog.</span><button class="btn sm" data-act="ivKatSegar" style="align-self:flex-start">Muat semula katalog</button></div>':'<div class="li sub">Tiada kitab dalam katalog.</div>')); }
 function invoisHtml(){
   const d=S.data.iv, V=S.iv;
   let h='<div class="row between"><div><h1>Invois &amp; Hutang</h1><div class="sub ket">Institusi &amp; pelanggan individu · bayar penuh atau ansuran</div></div>'+(V.edit?'':'<div class="bpair" style="max-width:420px"><button class="btn" data-act="ivNew" data-j="Sebut harga">+ Sebut harga</button><button class="btn p" data-act="ivNew" data-j="Invois">+ Invois baru</button></div>')+'</div>';
@@ -3146,15 +3157,14 @@ function invForm(e,d){
   else if(sub) warn.push(['n-n','Had diskaun institusi ikut SOP: 15% ('+rm(sub*0.15)+').']);
   if(!isOwner()) warn.push(['n-y','Selepas disimpan, '+(isSH?'sebut harga':'invois')+' ini perlu diluluskan Pengurus Utama sebelum dihantar.']);
   const pel=[]; d.rows.forEach(x=>{ if(pel.indexOf(x.pelanggan)<0) pel.push(x.pelanggan); });
-  const q=String(e.q||'').toLowerCase(), list=kat.filter(k=>!q||String(k.judul).toLowerCase().indexOf(q)>-1).slice(0,30);
+  const list=ivCari(kat,e.q);
   return '<section class="card" style="border:2px solid var(--b);gap:16px"><div class="row between"><h2>'+(e.id?'Ubah '+esc(e.no):(isSH?'Sebut harga baru':'Invois baru'))+'</h2><span class="tag '+(isSH?'t-n':'t-b')+'">'+esc(e.jenis)+'</span></div>'
    +'<label class="f">Nama pelanggan / institusi<input class="inp" list="ivPel" data-in="iv" data-k="pelanggan" value="'+esc(e.pelanggan)+'" placeholder="Contoh: Pusat Zakat Kelantan"><datalist id="ivPel">'+pel.map(p=>'<option value="'+esc(p)+'">').join('')+'</datalist></label>'
    +'<div class="row"><label class="f" style="flex:1 1 200px">Nama pegawai<input class="inp" data-in="iv" data-k="pegawai" value="'+esc(e.pegawai)+'"></label><label class="f" style="flex:1 1 160px">Telefon pegawai<input class="inp" type="tel" inputmode="tel" data-in="iv" data-k="telefon" value="'+esc(e.telefon)+'" placeholder="0123456789"></label></div>'
    +'<label class="f">Alamat pelanggan<input class="inp" data-in="iv" data-k="alamat" value="'+esc(e.alamat)+'"></label>'
    +'<div class="row"><label class="f" style="flex:1 1 200px">No. LO / PO'+(isSH?' (jika ada)':'')+'<input class="inp" data-in="iv" data-k="po" value="'+esc(e.po)+'"></label><label class="f" style="flex:1 1 160px">Tarikh<input class="inp" type="date" data-in="ivD" data-k="tarikh" value="'+esc(e.tarikh)+'"></label></div>'
    +'<div><h3 style="margin-bottom:8px">Kitab</h3><input class="inp" type="search" placeholder="Cari judul kitab…" aria-label="Cari judul kitab" data-in="ivq" value="'+esc(e.q||'')+'">'
-   +'<div class="box" style="margin-top:8px;max-height:360px;overflow:auto">'+(list.length?list.map(k=>{ const n=Number(e.items[k.judul])||0;
-      return '<div class="li" style="justify-content:space-between;'+(n?'background:var(--bs)':'')+'"><div style="flex:1 1 160px;min-width:0"><b style="font-size:14px">'+esc(k.judul)+'</b><div class="sub">'+(k.hargaJual>0?rm(k.hargaJual):'<span class="tag t-a">tiada harga jual</span>')+'</div></div><div class="qty"><button data-act="ivQty" data-j="'+esc(k.judul)+'" data-d="-1" aria-label="Kurangkan">−</button><input class="inp" style="width:58px;min-height:44px;text-align:center;padding:0 4px" inputmode="numeric" data-in="ivQ" data-j="'+esc(k.judul)+'" value="'+n+'" aria-label="Bilangan '+esc(k.judul)+'"><button class="plus" data-act="ivQty" data-j="'+esc(k.judul)+'" data-d="1" aria-label="Tambah">+</button></div></div>'; }).join(''):'<div class="li sub">Tiada kitab dalam katalog.</div>')+'</div>'
+   +'<div class="box" id="ivList" style="margin-top:8px;max-height:360px;overflow:auto">'+ivListHtml(e,list,kat.length)+'</div>'
    +e.extra.map((x,i)=>'<div class="note n-n row between" style="margin-top:8px"><span>'+x.q+' × '+esc(x.judul)+' · '+rm(x.harga)+'</span><button class="btn sm" data-act="ivDelExtra" data-i="'+i+'">Buang</button></div>').join('')
    +'<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:600;font-size:14px;padding:8px 0">+ Kitab tiada dalam senarai / harga khas</summary><div class="row" style="margin-top:8px"><input class="inp" id="ivExJ" placeholder="Judul kitab" style="flex:2 1 180px"><input class="inp" id="ivExH" type="number" inputmode="decimal" placeholder="Harga RM" style="flex:1 1 100px"><input class="inp" id="ivExQ" type="number" inputmode="numeric" value="1" style="flex:0 1 70px" aria-label="Bilangan"><button class="btn" data-act="ivAddExtra">Tambah</button></div></details></div>'
    +'<div class="row"><label class="f" style="flex:1 1 160px">Diskaun (RM)<input class="inp" type="number" inputmode="decimal" step="0.01" data-in="ivD" data-k="diskaun" value="'+esc(e.diskaun||'')+'"></label><label class="f" style="flex:2 1 220px">Catatan<input class="inp" data-in="iv" data-k="catatan" value="'+esc(e.catatan)+'"></label></div>'
@@ -3509,7 +3519,7 @@ function hajatHtml(){
   h+='<section class="box"><div class="hd"><div><h2>Kitab paling dihajati</h2><div class="sub" style="font-size:13px">Rujukan untuk pembelian seterusnya</div></div></div>'
    +(d.kitab.length?d.kitab.map(k=>{ const on=V.kitab===k.kitab, waiting=d.rows.filter(x=>String(x.kitab).toUpperCase()===String(k.kitab).toUpperCase()&&['Belum beli','Dah order','Pre-order'].indexOf(x.status)>-1);
       return '<div class="li" style="justify-content:space-between"><div style="flex:1 1 200px;min-width:0"><b style="font-size:14px">'+esc(k.kitab)+'</b><div class="sub" style="font-size:13px">'+k.pelanggan+' pelanggan · '+k.naskhah+' naskhah'+(k.preorder?' · '+k.preorder+' pre-order (deposit '+rm(k.deposit)+')':'')+'</div></div><div class="row" style="gap:6px">'+(k.belumOrder?'<button class="btn sm" data-act="hjKitab" data-k="'+esc(k.kitab)+'" data-s="Dah order">Tanda dah order</button>':'')+'<button class="btn sm '+(on?'p':'g')+'" data-act="hjSampai" data-k="'+esc(k.kitab)+'">'+(on?'Tutup':'Kitab dah sampai')+'</button></div></div>'
-       +(on?'<div class="li" style="flex-direction:column;align-items:stretch;gap:8px;background:#F0FDF4"><b style="color:#14532D">Maklumkan pelanggan yang menunggu</b>'+waiting.map(x=>'<div class="row between" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"><span style="flex:1;min-width:0"><b>'+esc(x.pelanggan)+'</b> <span class="sub">'+esc(x.telefon)+(x.status==='Pre-order'?' · pre-order':'')+'</span></span><span class="hjb3">'+(x.telefon?'<a class="btn sm g" href="'+esc(hjWa(x))+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'<button class="btn sm" data-act="hjSt" data-id="'+esc(x.id)+'" data-s="Dah maklum">Dah maklum</button><button class="btn sm '+(S.hj.sel===x.id?'p':'')+'" data-act="hjSelesai" data-id="'+esc(x.id)+'">'+(S.hj.sel===x.id?'Sahkan selesai':'Selesai')+'</button></span></div>').join('')+'</div>':''); }).join('')
+       +(on?'<div class="li" style="flex-direction:column;align-items:stretch;gap:8px;background:#F0FDF4"><b style="color:#14532D">Maklumkan pelanggan yang menunggu</b>'+waiting.map(x=>'<div class="row between" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"><span style="flex:1 1 180px;min-width:0;overflow-wrap:anywhere"><b>'+esc(x.pelanggan)+'</b> <span class="sub">'+esc(x.telefon)+(x.status==='Pre-order'?' · pre-order':'')+'</span></span><span class="hjb3">'+(x.telefon?'<a class="btn sm g" href="'+esc(hjWa(x))+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'<button class="btn sm" data-act="hjSt" data-id="'+esc(x.id)+'" data-s="Dah maklum">Dah maklum</button><button class="btn sm '+(S.hj.sel===x.id?'p':'')+'" data-act="hjSelesai" data-id="'+esc(x.id)+'">'+(S.hj.sel===x.id?'Sahkan selesai':'Selesai')+'</button></span></div>').join('')+'</div>':''); }).join('')
      :'<div class="li sub">Tiada hajat aktif.</div>')+'</section>';
   const keep={aktif:x=>['Belum beli','Dah order','Pre-order'].indexOf(x.status)>-1, maklum:x=>x.status==='Dah maklum', selesai:x=>x.status==='Selesai'||x.status==='Batal'||x.status==='Dipindah', semua:()=>true};
   const cnt=k=>d.rows.filter(keep[k]).length;
@@ -3612,7 +3622,7 @@ function kargoDetail(k,ps,d){
 function sampaiRes(r){
   return '<section class="card" style="gap:10px;border-color:#86EFAC;background:#F0FDF4"><div class="row between"><b style="color:#14532D">Kitab dah sampai ✓</b><button class="btn sm" data-act="blResX">Tutup</button></div>'
    +'<div class="sub" style="font-size:13px">'+(r.katPadan?r.katPadan+' judul dipadankan dengan kitab sedia ada (ejaan lain diingat). ':'')+(r.katBaru?r.katBaru+' judul baru ditambah ke Katalog (isi berat &amp; harga jual). ':'')+(r.katKemas?r.katKemas+' harga LE dikemas kini. ':'')+'Jangan lupa masukkan stok ke Wasep.me.</div>'
-   +(r.menunggu.length?'<b style="font-size:14px">'+r.menunggu.length+' pelanggan Senarai Hajat menunggu kitab ini:</b>'+r.menunggu.map(x=>'<div class="row between" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"><span style="flex:1;min-width:0"><b>'+esc(x.pelanggan)+'</b> <span class="sub">'+esc(x.kitab)+(x.status==='Pre-order'?' · pre-order':'')+'</span></span>'+(x.telefon?'<a class="btn sm g" href="'+esc(hjWa(x))+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>').join('')+'<button class="btn sm" style="align-self:flex-start" data-act="go" data-p="hajat">Buka Senarai Hajat</button>':'<div class="sub">Tiada pelanggan Senarai Hajat untuk kitab ini.</div>')+'</section>';
+   +(r.menunggu.length?'<b style="font-size:14px">'+r.menunggu.length+' pelanggan Senarai Hajat menunggu kitab ini:</b>'+r.menunggu.map(x=>'<div class="row between" style="background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px"><span style="flex:1 1 180px;min-width:0;overflow-wrap:anywhere"><b>'+esc(x.pelanggan)+'</b> <span class="sub">'+esc(x.kitab)+(x.status==='Pre-order'?' · pre-order':'')+'</span></span>'+(x.telefon?'<a class="btn sm g" href="'+esc(hjWa(x))+'" target="_blank" rel="noopener">WhatsApp</a>':'')+'</div>').join('')+'<button class="btn sm" style="align-self:flex-start" data-act="go" data-p="hajat">Buka Senarai Hajat</button>':'<div class="sub">Tiada pelanggan Senarai Hajat untuk kitab ini.</div>')+'</section>';
 }
 /* v3.7: judul Pembelian dieja lain? cadangkan judul Katalog supaya tak jadi kitab baru */
 function blSamaHtml(judul,i){
@@ -4622,7 +4632,7 @@ const JT35=[
   ['pulang','x_pulang','Pulangan duit','Pulangan duit','Refund dari pembekal / kurier','cth: refund EasyParcel'],
   ['lain','x_tambah','Lain-lain','Lain-lain (masuk)','Duit masuk lain','cth: hibah bank']
 ];
-const LATIH_OK35=['api_login','api_dashboard','api_listTx','api_previewImport','api_agihanInfo','api_katalog','api_laporan','api_pekerja','api_gaji','api_prepareGaji','api_kalendar','api_invois','api_surat','api_hajat','api_beli','api_templat','api_cukai','api_stok','api_ringkasan','api_opex','api_pelanggan','api_pelangganDetail','api_analisis','api_padanBank','api_po','api_poLog','api_nota','api_diri','api_diriGaleri','api_diriThumbs','api_diriGambar','api_pulangModal','api_blastSegmen','api_muhasabah'];
+const LATIH_OK35=['api_posting','api_login','api_dashboard','api_listTx','api_previewImport','api_agihanInfo','api_katalog','api_laporan','api_pekerja','api_gaji','api_prepareGaji','api_kalendar','api_invois','api_surat','api_hajat','api_beli','api_templat','api_cukai','api_stok','api_ringkasan','api_opex','api_pelanggan','api_pelangganDetail','api_analisis','api_padanBank','api_po','api_poLog','api_nota','api_diri','api_diriGaleri','api_diriThumbs','api_diriGambar','api_pulangModal','api_blastSegmen','api_muhasabah'];
 function ls35(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem('safinah:ux:'+k)||'null'); localStorage.setItem('safinah:ux:'+k,JSON.stringify(v)); }catch(e){ return null; } }
 S.latih=!!ls35('latih'); S.ux={sheet:null,fold:{}};
 document.addEventListener('toggle',e=>{ const t=e.target; if(t&&t.dataset&&t.dataset.fold){ S.ux.fold[t.dataset.fold]=t.open; } },true);
@@ -5501,9 +5511,367 @@ const IN = {
   srD(el){ S.sr.edit.d[el.dataset.k]=el.value; srRefresh(); },
   srq(el){ S.sr.q=el.value; refocus('[data-in="srq"]',el); },
   ivD(el){ S.iv.edit[el.dataset.k]=el.value; ivRefresh(); },
-  ivq(el){ S.iv.edit.q=el.value; refocus('[data-in="ivq"]',el); },
+  ivq(el){ S.iv.edit.q=el.value; const b=$('ivList'), kat=(S.data.kat&&S.data.kat.rows)||[]; if(b){ b.innerHTML=ivListHtml(S.iv.edit,ivCari(kat,el.value),kat.length); b.scrollTop=0; } else refocus('[data-in="ivq"]',el); },
   rec(el){ const b=el.dataset.b, sys=S.data.tx.baki[b], tag=$('rec-'+b.replace(/\s/g,'_')); if(el.value===''){ tag.className='tag t-n'; tag.textContent='—'; return; } const diff=Math.round((Number(el.value)-sys)*100)/100; if(Math.abs(diff)<0.01){ tag.className='tag t-g'; tag.textContent='Sepadan'; } else { tag.className='tag t-r'; tag.textContent='Beza '+rm(diff); } }
 };
+
+/* ---------- v4.0 Posting Medsos ---------- */
+const PS_MAX_TH=500;
+function psRow(id){ return ((S.data.ps||{}).rows||[]).find(x=>x.id===id); }
+function psN(v){ return v==null?'—':Number(v).toLocaleString('en-MY'); }
+function psPlat(L){ return (L||[]).map(p=>'<span class="tag '+(p==='Threads'?'t-n':'t-b')+'">'+esc(p)+'</span>').join(' '); }
+function postingHtml(){
+  const d=S.data.ps, P=S.ps;
+  let h='<div class="row between" style="flex-wrap:nowrap;gap:8px"><h1 style="margin:0">Posting Medsos</h1><span style="display:flex;gap:6px;flex:none">'+(d&&!P.baru&&!P.open?'<button class="btn sm" data-act="psPanduan" aria-label="Panduan" aria-expanded="'+!!P.panduan+'" style="min-width:44px">?</button><button class="btn p" data-act="psBaru">+ Baru</button>':'')+'</span></div>';
+  if(!d) return h+'<div class="sub">Memuatkan…</div>';
+  if(P.baru) return h+psBaruHtml(d);
+  if(P.open){ const r=psRow(P.open); if(r) return h+psBukaHtml(d,r); P.open=null; }
+  if(P.panduan) h+=psPanduanHtml(d);
+  const T=[['hari','Hari ini'+(d.tugas?' ('+d.tugas+')':'')],['bank','Bank']].concat(d.owner?[['anal','Analisis']]:[]);
+  let tab=P.tab||'hari'; if(!T.some(x=>x[0]===tab)) tab='hari';
+  h+='<div role="tablist" style="display:flex;gap:4px;background:#F1F4F8;border-radius:12px;padding:4px">'+T.map(x=>'<button style="flex:1 1 0;border:0;font:inherit;font-size:14px;font-weight:600;padding:10px 6px;border-radius:9px;cursor:pointer;min-height:44px;'+(tab===x[0]?'background:#fff;color:var(--dk);box-shadow:0 1px 3px rgba(15,23,42,.12)':'background:none;color:var(--dm)')+'" data-act="psTab" data-v="'+x[0]+'" role="tab" aria-selected="'+(tab===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
+  if(tab==='bank') return h+psBankHtml(d);
+  if(tab==='anal') return h+psAnalHtml(d);
+  return h+psHariHtml(d);
+}
+function psAnalHtml(d){
+  let h='';
+  const m=d.minggu, pct=Math.min(100,Math.round(m.posting/d.sasaran*100));
+  h+='<section class="card" style="gap:10px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>7 hari lepas</b><span class="tag '+(m.posting>=d.sasaran?'t-g':'t-y')+'">'+m.posting+' / '+d.sasaran+' posting</span></div><div class="bar" style="height:8px"><i style="width:'+pct+'%"></i></div>'
+   +'<span class="sub" style="font-size:13px">'+(m.posting>=d.sasaran?'Sasaran minggu ini tercapai.':'Lagi '+(d.sasaran-m.posting)+' posting untuk capai sasaran.')+'</span></section>';
+  h+='<div class="grid"><div class="card"><span class="lbl">Tontonan</span><span class="val">'+psN(m.tontonan)+'</span></div><div class="card"><span class="lbl">Pertanyaan</span><span class="val">'+psN(m.tanya)+'</span><span class="sub">komen NAK / WhatsApp</span></div>'
+   +'<div class="card"><span class="lbl">Jualan kitab dipromosi</span><span class="val">'+rm(m.jual.rm)+'</span><span class="sub">'+m.jual.q+' naskhah · '+m.kitab+' kitab</span></div><div class="card"><span class="lbl">Libat %</span><span class="val">'+(m.kadar==null?'—':m.kadar+'%')+'</span><span class="sub">(komen + kongsi) ÷ tontonan</span></div></div>';
+  if(d.perluIsi) h+='<div class="note n-y" style="font-size:14px"><b>'+d.perluIsi+' posting belum diisi tontonan.</b> Buka Meta Business Suite, salin angka, kemudian tekan posting di bawah.</div>';
+  const mx=Math.max(d.sasaran,...d.empat.map(w=>w.n));
+  h+='<section class="card" style="gap:10px"><b>4 minggu terakhir</b><div style="display:flex;align-items:flex-end;gap:10px;height:96px">'+d.empat.map((w,i)=>'<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end"><span style="font-size:13px;font-weight:600">'+w.n+'</span><div style="width:100%;max-width:56px;border-radius:6px 6px 0 0;background:'+(w.n>=d.sasaran?'var(--g)':'var(--b)')+';opacity:'+(i===3?1:.55)+';height:'+Math.max(3,Math.round(w.n/mx*64))+'px"></div><span class="sub" style="font-size:12px">'+(i===3?'Minggu ini':(3-i)+' mg lalu')+'</span></div>').join('')+'</div><span class="sub" style="font-size:12px">Sasaran '+d.sasaran+' posting seminggu.</span></section>';
+  if(d.cadang.length) h+='<section class="card" style="gap:10px"><b>Cadangan kitab untuk posting</b><span class="sub" style="font-size:13px">Laris 60 hari lepas, masih ada stok, belum dipromosi 30 hari.</span><div class="row" style="gap:6px">'+d.cadang.map(c=>'<button class="chip" data-act="psBaru" data-k="'+esc(c.judul)+'">'+esc(c.judul)+' · '+c.q+'</button>').join('')+'</div></section>';
+  h+=psCampurHtml(d);
+  const T=d.terbaik.map(psRow).filter(Boolean);
+  if(T.length) h+='<section class="box"><div class="hd"><h2>Paling berkesan 30 hari</h2></div>'+T.map(psLi).join('')+'</section>';
+  if(d.penulis.length) h+='<section class="box"><div class="hd"><h2>Prestasi penulis</h2></div><div class="li sub" style="font-size:12px">Posting ditulis (semua) · dipos dan prestasi (90 hari)</div>'+d.penulis.map(p=>'<div class="li" style="flex-direction:column;align-items:stretch;gap:4px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b style="font-size:14px">'+esc(p.n)+'</b>'+(p.semak?'<span class="tag t-y">'+p.semak+' tunggu semakan</span>':'')+'</div><span class="sub" style="font-size:13px">'+p.tulis+' ditulis · '+p.dipos+' dipos'+(p.sampel?' · purata '+psN(p.tonton)+' tonton · '+p.kadar+'% libat · '+p.tanya+' tanya':'')+'</span></div>').join('')+'</section>';
+  h+=psSuaraHtml(d);
+  return h;
+}
+function psTugasHtml(no,tajuk,sub,L,kosong,extra){
+  const siap=!L.length;
+  return '<section class="box"><div class="hd" style="gap:10px"><span style="flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;'+(siap?'background:#DCFCE7;color:#166534':'background:var(--b);color:#fff')+'">'+(siap?'✓':no)+'</span><div style="flex:1;min-width:0"><h2 style="margin:0">'+tajuk+'</h2><span class="sub" style="font-size:12px">'+(siap?kosong:sub)+'</span></div>'+(L.length?'<span class="tag t-b">'+L.length+'</span>':'')+'</div>'+L.join('')+(extra||'')+'</section>';
+}
+function psHariHtml(d){
+  const t=d.today, m=d.minggu, pct=Math.min(100,Math.round(m.posting/d.sasaran*100));
+  let h='<section class="card" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>Sasaran minggu ini</b><span class="tag '+(m.posting>=d.sasaran?'t-g':'t-y')+'">'+m.posting+' / '+d.sasaran+' posting</span></div><div class="bar" style="height:8px"><i style="width:'+pct+'%"></i></div></section>';
+  let n=0;
+  if(d.owner){ const SM=d.semak.map(psRow).filter(Boolean); if(SM.length) h+=psTugasHtml(++n,'Semak posting staf','Lulus atau minta ubah.',SM.map(psLi),''); }
+  const U=d.perluUbah.map(psRow).filter(Boolean); if(U.length) h+=psTugasHtml(++n,'Betulkan posting','Pengurus Utama minta ubah.',U.map(psLi),'');
+  const H=d.sedia.map(psRow).filter(r=>r&&r.rancang&&r.rancang<=t);
+  h+=psTugasHtml(++n,'Pos posting hari ini','Buka → Kongsi + gambar → tampal teks → Pos → Tanda dah posting.',H.map(psLi),'Tiada posting dirancang hari ini.',H.length?'':'<div class="li" style="gap:8px;flex-wrap:wrap"><button class="btn sm" data-act="psTab" data-v="bank">Ambil dari bank</button><button class="btn sm" data-act="psBaru">Tulis baru</button></div>');
+  const B=d.balas.map(psRow).filter(Boolean);
+  h+=psTugasHtml(++n,'Balas komen','Balas dalam 1 jam selepas pos, kemudian tekan Dah balas.',B.map(r=>'<div class="li" style="gap:8px;align-items:center"><span style="flex:1;min-width:0;font-size:14px"><b>'+esc(r.kitab||r.jenis)+'</b><span class="sub" style="display:block;font-size:12px">Dipos '+esc(r.jam||'hari ini')+' · '+esc(r.platform.join(' + '))+'</span></span><button class="btn sm" data-act="psBalas" data-id="'+esc(r.id)+'">Dah balas</button></div>'),'Semua komen hari ini sudah dibalas.');
+  const I=d.perluIsiIds.map(psRow).filter(Boolean);
+  h+=psTugasHtml(++n,'Isi tontonan','Salin angka dari Meta Business Suite, 2 hari selepas pos.',I.map(psLi),'Semua angka sudah diisi.');
+  return h;
+}
+function psPanduanHtml(d){
+  const L=d.owner?[['Tulis','Tekan + Baru → pilih jenis → gambar → pilih versi.'],['Simpan','Dah posting, atau simpan ke Bank dengan tarikh.'],['Semak','Tab Hari ini → Semak posting staf → Lulus.'],['Pos','Buka posting → Kongsi + gambar → tampal → Pos.'],['Pantau','Balas komen dalam 1 jam. Isi tontonan selepas 2 hari. Lihat Analisis setiap minggu.']]
+    :[['Buka','Tab Hari ini → tekan posting dalam "Pos posting hari ini".'],['Kongsi','Tekan Kongsi + gambar → pilih Threads atau Facebook.'],['Pos','Dalam aplikasi: tekan lama → Tampal → Pos.'],['Tanda','Kembali ke SAFINAH → Tanda dah posting.'],['Balas','Balas komen dalam 1 jam → tekan Dah balas.']];
+  return '<section class="card" style="gap:10px;border-color:#93C5FD"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>Cara guna · 5 langkah</b><button class="btn sm" data-act="psPanduan">Tutup</button></div>'+L.map((x,i)=>'<div style="display:flex;gap:10px;align-items:flex-start"><span style="flex:none;width:26px;height:26px;border-radius:50%;background:var(--b);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px">'+(i+1)+'</span><span style="font-size:14px;line-height:1.5"><b>'+x[0]+'.</b> '+x[1]+'</span></div>').join('')+(d.owner?'':'<span class="sub" style="font-size:13px">Tulis posting baru? Tekan + Baru. Pengurus Utama semak dahulu sebelum dipos.</span>')+'</section>';
+}
+function psJejakHtml(r){
+  const J=[['Ditulis',r.oleh],['Diluluskan',r.lulusOleh],['Dipos',r.dipos],['Balas komen',r.balasOleh]].filter(x=>x[1]);
+  return J.length?'<div style="display:flex;flex-wrap:wrap;gap:6px">'+J.map(x=>'<span class="tag t-n" style="font-weight:400">'+x[0]+': <b>'+esc(x[1])+'</b></span>').join('')+'</div>':'';
+}
+function psLi(r){
+  const t=r.status==='Semakan'?['Tunggu semakan','t-y']:r.status==='Draf'?(r.notaSemak?['Perlu ubah','t-y']:['Draf','t-n']):(r.status==='Sedia'?['Sedia'+(r.rancang?' · '+tglTxt(r.rancang).replace(/ \d{4}$/,''):''),'t-b']:(r.tontonan==null?['Isi tontonan','t-y']:['Dah posting','t-g']));
+  const tajuk=r.kitab||(r.threads||r.facebook).split('\n')[0].slice(0,60);
+  const info=[r.oleh?'oleh '+r.oleh:'',r.jenis,r.status==='Sedia'?'dalam bank':tglTxt(r.tarikh)]; if(r.status!=='Draf'){ info.push(r.platform.join(' + ')); if(r.tontonan!=null) info.push(psN(r.tontonan)+' tontonan'); if(r.kadar!=null) info.push(r.kadar+'% libat'); if(r.tanya) info.push(r.tanya+' tanya'); if(r.jual&&r.jual.q) info.push(r.jual.q+' terjual'); }
+  return '<button class="li" data-act="psOpen" data-id="'+esc(r.id)+'" style="flex-direction:column;align-items:stretch;gap:4px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);cursor:pointer;font:inherit"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b style="flex:1;min-width:0">'+esc(tajuk)+'</b><span class="tag '+t[1]+'">'+t[0]+'</span></div><span class="sub" style="font-size:12px">'+(r.gambar.length?'<span style="white-space:nowrap" aria-label="'+r.gambar.length+' gambar"><span style="display:inline-block;vertical-align:-3px">'+ico('gambar',14)+'</span> '+r.gambar.length+'</span> · ':'')+esc(info.filter(Boolean).join(' · '))+'</span></button>';
+}
+function psCampurHtml(d){
+  const c=d.campur, pj=c.jumlah?Math.round(c.jual/c.jumlah*100):0, pn=c.jumlah?100-pj:0;
+  const msg=!c.jumlah?'Belum ada posting 30 hari lepas.':(pj>20?'Terlalu banyak posting jualan. Pembaca mudah jemu. Tambah posting ilmu dan cerita.':(c.jual===0&&c.jumlah>=4?'Pembaca sudah kenal kita. Masa sesuai untuk satu posting tawaran.':'Campuran sihat. Teruskan.'));
+  let h='<section class="card" style="gap:10px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>Campuran konten 30 hari</b><span class="tag '+(pj>20?'t-y':'t-g')+'">'+pn+'% nilai · '+pj+'% jualan</span></div>'
+   +'<div style="display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--line)"><i style="width:'+pn+'%;background:var(--g)"></i><i style="width:'+pj+'%;background:#D97706"></i></div>'
+   +'<span class="sub" style="font-size:13px">Sasaran: 8 posting nilai, 2 posting jualan. '+msg+'</span>'
+   +'<div class="row" style="gap:6px">'+d.tiang.map(t=>'<span class="tag '+(t.kat==='Jualan'?'t-y':'t-n')+'">'+esc(t.n)+' · '+t.n30+'</span>').join('')+'</div>'
+   +'<button class="btn p" data-act="psBaru" data-j="'+esc(d.saran)+'">Seterusnya: '+esc(d.saran)+'</button></section>';
+  const B=d.tiang.filter(t=>t.sampel);
+  if(B.length){ const mx=Math.max(...B.map(t=>t.tonton||0),1);
+    h+='<section class="card" style="gap:10px"><b>Apa yang pembaca suka</b><span class="sub" style="font-size:13px">Purata setiap posting, 90 hari lepas.</span>'
+     +B.sort((a,b)=>(b.tanya||0)-(a.tanya||0)||(b.tonton||0)-(a.tonton||0)).map(t=>'<div style="display:flex;flex-direction:column;gap:4px"><div class="row between" style="flex-wrap:nowrap;gap:8px;font-size:14px"><span style="min-width:0">'+esc(t.n)+' <span class="sub" style="font-size:12px">('+t.sampel+')</span></span><span style="white-space:nowrap"><b>'+psN(t.tonton)+'</b> tonton · <b>'+(t.kadar||0)+'%</b> libat · <b>'+t.tanya+'</b> tanya</span></div><div class="bar" style="height:6px"><i style="width:'+Math.round((t.tonton||0)/mx*100)+'%"></i></div></div>').join('')+(d.waktu.length?'<b style="font-size:14px;margin-top:6px">Waktu posting terbaik</b>'+d.waktu.map((w,i)=>'<div class="row between" style="flex-wrap:nowrap;gap:8px;font-size:14px"><span>'+(i===0?'<span class="tag t-g" style="font-size:11px">Terbaik</span> ':'')+esc(w.n)+' <span class="sub" style="font-size:12px">('+w.sampel+')</span></span><span style="white-space:nowrap"><b>'+psN(w.tonton)+'</b> tonton · <b>'+w.kadar+'%</b> libat</span></div>').join(''):'')+'</section>'; }
+  return h;
+}
+function psSuaraHtml(d){
+  const G=S.ps.gy;
+  let h='<details class="card" style="gap:8px"'+(S.ps.suaraBuka?' open':'')+'><summary style="cursor:pointer;font-weight:600;min-height:28px">Suara HPR <span class="sub" style="font-weight:400;font-size:13px">· gaya bahasa yang AI ikut'+(d.suaraAsal?' (asal)':'')+(d.contohGaya?' · '+d.contohGaya+' contoh tulisan tuan':'')+'</span></summary>';
+  if(!d.owner) return h+'<div class="sub" style="white-space:pre-wrap;margin-top:8px;font-size:14px">'+esc(d.suara)+'</div><span class="sub" style="font-size:12px">Hanya Pengurus Utama boleh ubah.</span></details>';
+  h+='<div class="card" style="gap:8px;background:#F8FAFC;margin-top:8px"><b style="font-size:14px">Belajar gaya saya</b><span class="sub" style="font-size:13px">Salin 5–10 posting lama tuan dari Facebook atau Threads. Tampal semuanya di sini. Pisahkan setiap posting dengan baris kosong.</span>'
+   +'<textarea class="inp" rows="6" data-in="psGy" style="font:inherit;font-weight:400;font-size:16px;line-height:1.5;resize:vertical" placeholder="Tampal posting lama tuan di sini…">'+esc(S.ps.gyTeks||'')+'</textarea>'
+   +'<button class="btn p" data-act="psGayaKaji" '+(d.ai?'':'disabled')+'>Kaji gaya saya</button></div>';
+  if(G){
+    if(G.ciri.length) h+='<div class="f">Ciri gaya tuan<div class="row" style="gap:6px;margin-top:6px">'+G.ciri.map(c=>'<span class="tag t-n">'+esc(c)+'</span>').join('')+'</div></div>';
+    if(G.contoh.length) h+='<div class="f">Contoh tulisan tuan yang AI akan rujuk<div style="display:flex;flex-direction:column;gap:6px;margin-top:6px">'+G.contoh.map((c,i)=>'<div class="note n-n" style="font-size:13px;white-space:pre-wrap;position:relative;padding-right:44px">'+esc(c)+'<button class="btn sm" data-act="psGayaBuang" data-i="'+i+'" aria-label="Buang contoh" style="position:absolute;top:6px;right:6px;min-height:28px;padding:0 8px">×</button></div>').join('')+'</div></div>';
+  }
+  h+='<label class="f">Profil Suara HPR'+(G?' <span class="tag t-g" style="font-size:11px">baru dari AI, semak dulu</span>':'')+'<textarea class="inp" rows="8" data-in="psSu" style="font:inherit;font-weight:400;font-size:16px;line-height:1.5;resize:vertical">'+esc(S.ps.suara!=null?S.ps.suara:d.suara)+'</textarea></label>'
+   +'<button class="btn'+(G?' p':'')+'" data-act="psSuara">'+(G?'Simpan suara &amp; contoh tulisan':'Simpan suara HPR')+'</button></details>';
+  return h;
+}
+function psIngatHtml(d){
+  let h='';
+  if(d.owner&&d.semak.length) h+='<button class="note n-y" data-act="psTab" data-v="bank" style="font:inherit;font-size:14px;text-align:left;border:0;cursor:pointer;width:100%"><b>'+d.semak.length+' posting tunggu semakan tuan.</b> Tekan untuk semak →</button>';
+  const B=d.balas.map(psRow).filter(Boolean);
+  if(B.length) h+='<section class="card" style="gap:8px;border-color:#93C5FD"><b>Balas komen dalam 1 jam</b><span class="sub" style="font-size:13px">Balasan pemilik naikkan jangkauan, terutama di Threads.</span>'+B.map(r=>'<div class="row between" style="flex-wrap:nowrap;gap:8px"><span style="flex:1;min-width:0;font-size:14px"><b>'+esc(r.kitab||r.jenis)+'</b><span class="sub" style="display:block;font-size:12px">Dipos '+esc(r.jam||'hari ini')+' · '+esc(r.platform.join(' + '))+'</span></span><button class="btn sm" data-act="psBalas" data-id="'+esc(r.id)+'">Dah balas</button></div>').join('')+'</section>';
+  return h;
+}
+function psBankHtml(d){
+  const t=d.today, S1=d.sedia.map(psRow).filter(Boolean), H=S1.filter(r=>r.rancang&&r.rancang<=t), L=S1.filter(r=>!(r.rancang&&r.rancang<=t));
+  let h='<div class="row"><button class="btn p" style="flex:1" data-act="psBaru">+ Tulis posting untuk bank</button></div>';
+  const SM=d.semak.map(psRow).filter(Boolean);
+  if(SM.length) h+='<section class="box"><div class="hd"><h2>Tunggu semakan</h2><span class="tag t-y">'+SM.length+'</span></div>'+SM.map(psLi).join('')+'</section>';
+  h+='<section class="box"><div class="hd"><h2>Posting hari ini</h2><span class="tag '+(H.length?'t-b':'t-g')+'">'+(H.length||'Tiada')+'</span></div>'+(H.length?H.map(psLi).join(''):'<div class="li sub">Tiada posting dirancang untuk hari ini.</div>')+'</section>';
+  h+='<section class="box"><div class="hd"><h2>Menunggu giliran</h2><span class="tag t-n">'+L.length+'</span></div>'+(L.length?L.map(psLi).join(''):'<div class="li sub">Bank kosong. Tulis beberapa posting pada hari lapang dan simpan di sini.</div>')+'</section>';
+  const K=d.kitar.map(psRow).filter(Boolean);
+  if(K.length) h+='<section class="box"><div class="hd"><h2>Boleh kitar semula</h2></div><div class="li sub" style="font-size:13px">Posting berjaya, lebih 90 hari. AI tulis semula dengan cangkuk baru.</div>'
+   +K.map(r=>'<div class="li" style="gap:10px;align-items:center"><div style="flex:1;min-width:0"><b style="font-size:14px">'+esc(r.kitab||r.jenis)+'</b><span class="sub" style="display:block;font-size:12px">'+esc(r.jenis)+' · '+esc(tglTxt(r.tarikh))+' · '+psN(r.tontonan)+' tontonan · '+(r.tanya||0)+' tanya</span></div><button class="btn sm" data-act="psKitar" data-id="'+esc(r.id)+'">Kitar semula</button></div>').join('')+'</section>';
+  const st=S.ps.cariSt||'Semua';
+  h+='<section class="box"><div class="hd"><h2>Cari dalam bank</h2></div><div class="li" style="flex-direction:column;align-items:stretch;gap:8px"><input class="inp" type="search" data-in="psCari" value="'+esc(S.ps.cari||'')+'" placeholder="Cari kitab atau perkataan…" aria-label="Cari posting">'
+   +'<div class="row" style="gap:6px">'+['Semua','Sedia','Semakan','Draf','Dah posting'].map(x=>'<button class="chip '+(st===x?'on':'')+'" data-act="psCariSt" data-v="'+x+'">'+x+'</button>').join('')+'<button class="chip '+(S.ps.cariG?'on':'')+'" data-act="psCariG" aria-pressed="'+!!S.ps.cariG+'" style="display:inline-flex;align-items:center;gap:4px">'+ico('gambar',14)+'Ada gambar</button></div>'
+   +'<select class="inp" data-in="psCariJ" aria-label="Jenis konten"><option value="">Semua jenis konten</option>'+d.tiang.map(x=>'<option'+(S.ps.cariJ===x.n?' selected':'')+'>'+esc(x.n)+'</option>').join('')+'</select>'+(d.penulis.length>1?'<select class="inp" data-in="psCariP" aria-label="Penulis"><option value="">Semua penulis</option>'+d.penulis.map(x=>'<option'+(S.ps.cariP===x.n?' selected':'')+'>'+esc(x.n)+'</option>').join('')+'</select>':'')+'</div><div id="psBankL">'+psCariList(d)+'</div></section>';
+  return h;
+}
+function psCariList(d){
+  const q=(S.ps.cari||'').trim().toLowerCase(), st=S.ps.cariSt||'Semua', j=S.ps.cariJ||'';
+  const L=d.rows.filter(r=>(st==='Semua'||r.status===st)&&(!S.ps.cariG||r.gambar.length)&&(!j||r.jenis===j)&&(!S.ps.cariP||(r.oleh||'Tidak diketahui')===S.ps.cariP)&&(!q||(r.kitab+' '+r.threads+' '+r.facebook).toLowerCase().indexOf(q)>-1));
+  return L.length?L.slice(0,40).map(psLi).join('')+(L.length>40?'<div class="li sub">'+(L.length-40)+' lagi. Perincikan carian.</div>':''):'<div class="li sub">Tiada posting yang sepadan.</div>';
+}
+function psCur(){ const F=S.ps.baru; return F.hasil?F.hasil.pilihan[F.pil]:F; }
+function psSyor(d){
+  const s=d.tiang.find(t=>t.n===d.saran), lain=d.tiang.filter(t=>t.kat==='Nilai'&&t.n!==d.saran).sort((a,b)=>a.n30-b.n30).slice(0,2);
+  return [s].concat(lain).filter(Boolean);
+}
+function psBaruHtml(d){
+  const F=S.ps.baru, T=d.tiang.find(t=>t.n===F.jenis)||d.tiang[0], st=F.step||1, R=F.hasil;
+  const nama=['Pilih jenis konten','Gambar & kitab','Pilih versi & simpan'][st-1];
+  let h='<section class="card" style="gap:14px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><h2 style="margin:0">'+(F.id?'Ubah posting':'Posting baru')+'</h2><span class="sub" style="font-size:13px;white-space:nowrap">Langkah '+st+' / 3</span></div>'
+   +'<div style="display:flex;gap:4px" aria-hidden="true">'+[1,2,3].map(n=>'<i style="flex:1;height:5px;border-radius:3px;background:'+(n<=st?'var(--b)':'#E5E7EB')+'"></i>').join('')+'</div>'
+   +'<b style="font-size:16px">'+nama+(st>1?' <span class="sub" style="font-weight:400;font-size:13px">· '+esc(F.jenis)+'</span>':'')+'</b>'
+   +(F.notaSemak?'<div class="note n-y" style="font-size:14px"><b>Pengurus Utama minta ubah:</b> '+esc(F.notaSemak)+'</div>':'');
+  if(st===1){
+    const sy=psSyor(d), kad=t=>'<button class="chip '+(F.jenis===t.n?'on':'')+'" data-act="psJenis" data-v="'+esc(t.n)+'" style="display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border-radius:12px;padding:12px;min-height:56px;width:100%;white-space:normal"><span style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-weight:600;font-size:15px">'+esc(t.n)+(t.n===d.saran?' <span class="tag t-g" style="font-size:11px">Disyorkan</span>':'')+(t.kat==='Jualan'?' <span class="tag t-y" style="font-size:11px">Jualan</span>':'')+'</span><span style="font-size:13px;font-weight:400;opacity:.85">'+esc(t.d)+'</span></button>';
+    const lain=d.tiang.filter(t=>sy.indexOf(t)<0);
+    h+='<span class="sub" style="font-size:13px">Tekan satu. Yang disyorkan ikut campuran posting 30 hari.</span><div style="display:flex;flex-direction:column;gap:8px">'+sy.map(kad).join('')+'</div>'
+     +'<details'+(lain.some(t=>t.n===F.jenis&&F.dipilih)?' open':'')+'><summary style="cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center">Jenis lain ('+lain.length+')</summary><div style="display:flex;flex-direction:column;gap:8px;margin-top:8px">'+lain.map(kad).join('')+'</div></details>'
+     +'<button class="btn" data-act="psBatal">Batal</button></section>';
+    return h;
+  }
+  if(st===2){
+    h+=psGamHtml(F,'')
+     +'<label class="f">Kitab dalam Katalog <span class="sub" style="font-weight:400">(pilihan'+(T.kat==='Jualan'?': AI guna harga &amp; stok':'')+')</span><input class="inp" list="psKat" data-in="psF" data-k="kitab" value="'+esc(F.kitab)+'" placeholder="Taip judul, contoh: Fathul Muin"><datalist id="psKat">'+d.kitab.map(k=>'<option value="'+esc(k)+'">').join('')+'</datalist></label>'
+     +'<details'+(F.nota?' open':'')+'><summary style="cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center">+ Catatan untuk AI (pilihan)</summary><div style="margin-top:8px">'+'<label class="f">Catatan untuk AI<textarea class="inp" rows="3" data-in="psF" data-k="nota" style="font:inherit;font-weight:400;font-size:16px;resize:vertical" placeholder="'+esc(PS_NOTA[F.jenis]||'')+'">'+esc(F.nota)+'</textarea></label>'+'</div></details>';
+    if(!d.ai) h+='<div class="note n-y" style="font-size:13px">Kunci Gemini belum dipasang. Pengurus Utama pasang di <b>Peribadi → Tetapan AI</b>.</div>';
+    const boleh=d.ai&&(F.gam.length||F.kitab.trim()||F.nota.trim());
+    h+='<button class="btn p" data-act="psJana" '+(boleh?'':'disabled')+' style="min-height:52px;font-size:16px">Jana 3 versi posting</button>'
+     +(boleh||!d.ai?'':'<span class="sub" style="font-size:12px;text-align:center">Tambah gambar, kitab atau catatan dahulu.</span>')
+     +'<div class="row" style="justify-content:space-between;gap:8px"><button class="btn sm" data-act="psStep" data-v="1">← Kembali</button><button class="btn sm" data-act="psTulis">Tulis sendiri tanpa AI</button></div></section>';
+    return h;
+  }
+  if(R&&R.judul) h+='<div class="note n-g" style="font-size:14px;line-height:1.6"><b>AI kenal: '+esc(R.judul)+'</b>'+(R.judulArab?' <span dir="rtl" lang="ar">'+esc(R.judulArab)+'</span>':'')+(R.pengarang?'<br>Pengarang: '+esc(R.pengarang):'')+(R.ringkas?'<br>'+esc(R.ringkas):'')+(R.kitab&&R.harga?'<br>Katalog: '+rm(R.harga)+(R.stok!=null?' · stok '+R.stok:''):'')+'</div>';
+  if(R&&R.visual) h+='<div class="note n-n" style="font-size:14px"><b>Cadangan gambar:</b> '+esc(R.visual)+'</div>';
+  if(R&&R.amaran) h+='<div class="note n-y" style="font-size:14px"><b>Semak dulu:</b> '+esc(R.amaran)+'</div>';
+  if(R&&R.pilihan.length>1) h+='<div class="f">Pilih ayat pembuka<div class="row" style="gap:6px;margin-top:6px">'+R.pilihan.map((p,i)=>'<button class="chip '+(F.pil===i?'on':'')+'" data-act="psPil" data-i="'+i+'">'+'ABC'[i]+' · '+esc(p.gaya)+'</button>').join('')+'</div><span class="sub" style="font-size:12px;font-weight:400;margin-top:4px">Suntingan tuan disimpan bagi setiap versi.</span></div>';
+  const C=psCur(), n=(C.threads||'').length;
+  h+='<label class="f">Threads <span class="sub" id="psThN" style="font-weight:400;'+(n>PS_MAX_TH?'color:var(--r)':'')+'">'+n+' / '+PS_MAX_TH+' aksara</span><textarea class="inp" rows="6" data-in="psF" data-k="threads" style="font:inherit;font-weight:400;font-size:16px;line-height:1.5;resize:vertical">'+esc(C.threads)+'</textarea></label>'
+   +psKongsiRow('psSalin','psKongsi','threads',d.owner)
+   +'<label class="f">Facebook<textarea class="inp" rows="10" data-in="psF" data-k="facebook" style="font:inherit;font-weight:400;font-size:16px;line-height:1.5;resize:vertical">'+esc(C.facebook)+'</textarea></label>'
+   +psKongsiRow('psSalin','psKongsi','facebook',d.owner)
+   +psGamHtml(F,'')
+   +psKadHtml(F)
+   +(/https?:\/\/|www\./i.test((C.threads||'')+(C.facebook||''))?'<div class="note n-y" style="font-size:13px"><b>Ada pautan dalam teks.</b> Facebook kurang sebarkan posting berpautan. Buang pautan, kemudian letak di komen pertama.</div>':'')
+   +'<div class="note n-n" style="font-size:13px">Sebelum simpan: baca sekali dengan suara. Tukar satu ayat kepada pengalaman tuan sendiri.</div>'
+   +'<div class="f">Posting di<div class="row" style="gap:6px;margin-top:6px">'+['Threads','Facebook'].map(p=>'<button class="chip '+(F.plat.indexOf(p)>-1?'on':'')+'" data-act="psPlat" data-v="'+p+'">'+p+'</button>').join('')+'</div></div>'
+   +(d.owner?'<button class="btn p" data-act="psSimpan" data-s="Dah posting" style="min-height:52px;font-size:16px">Dah posting sekarang</button>':'')
+   +'<div class="card" style="gap:8px;background:#F8FAFC"><b style="font-size:14px">'+(d.owner?'Simpan ke bank konten':'Hantar kepada Pengurus Utama')+'</b><span class="sub" style="font-size:13px">'+(d.owner?'Posting sedia, dipos kemudian. Tarikh rancang pilihan.':'Pengurus Utama semak dan luluskan dahulu. Selepas lulus, posting masuk bank konten.')+'</span><div class="row"><input class="inp" type="date" data-in="psF" data-k="rancang" value="'+esc(F.rancang||'')+'" aria-label="Tarikh rancang" style="flex:1 1 150px"><button class="btn" style="flex:1 1 180px" data-act="psSimpan" data-s="Sedia">'+(d.owner?'Masuk bank':'Hantar untuk semakan')+'</button></div></div>'
+   +'<div class="row" style="justify-content:space-between;gap:8px">'+(F.id?'<span></span>':'<button class="btn sm" data-act="psStep" data-v="2">← Kembali</button>')+'<button class="btn sm" data-act="psSimpan" data-s="Draf">Simpan draf</button></div>'
+   +'<button class="btn" data-act="psBatal">Batal</button></section>';
+  return h;
+}
+const PS_NOTA={'Faedah ilmu':'Contoh: fokus pada kata-kata pengarang tentang niat belajar','Kenal kitab':'Contoh: tekankan kitab ini sesuai selepas Safinah','Kisah di sebalik kitab':'Contoh: fokus kenapa pengarang ringkaskan kitab ini','Panduan penuntut':'Contoh: susunan kitab fiqh untuk pemula','Soal jawab':'Contoh: tanya kitab pertama yang mereka khatam','Di sebalik tabir':'Contoh: kargo 12 kotak sampai pagi tadi, ada kitab yang lama ditunggu','Bukti pelanggan':'Tampal testimoni sebenar. Tulis "ada izin guna nama" jika pelanggan setuju','Tawaran':'Contoh: diskaun 10% sampai Jumaat'};
+function psBukaHtml(d,r){
+  const pos=r.status==='Dah posting', X=S.ps.stat||{}, PB=S.ps.platB||['Threads','Facebook'];
+  let h='<button class="btn sm" data-act="psTutup" style="align-self:flex-start">← Semua posting</button>'
+   +'<section class="card" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><h2 style="margin:0;flex:1;min-width:0">'+esc(r.kitab||'Posting')+'</h2><span class="tag '+(pos?'t-g':(r.status==='Sedia'?'t-b':(r.status==='Semakan'?'t-y':'t-n')))+'">'+esc(r.status==='Semakan'?'Tunggu semakan':r.status)+'</span></div>'
+   +'<span class="sub" style="font-size:13px">'+esc(r.jenis)+(r.gaya?' · pembuka '+esc(r.gaya):'')+' · '+(r.status==='Sedia'||r.status==='Semakan'?(r.rancang?'rancang '+esc(tglTxt(r.rancang)):'tiada tarikh rancang'):esc(tglTxt(r.tarikh)))+(r.asal?' · kitar semula':'')+'</span>'+psJejakHtml(r)+(pos?'<div>'+psPlat(r.platform)+'</div>':'')+'</section>';
+  if(r.status==='Semakan') h+=d.owner?'<section class="card" style="gap:10px"><b>Semak posting ini</b><span class="sub" style="font-size:13px">Semak fakta, petikan Arab dan nada. Lulus = masuk bank konten.</span><button class="btn p" data-act="psLulus" data-v="1">Lulus</button><textarea class="inp" rows="2" data-in="psN" style="font:inherit;font-weight:400;font-size:16px;resize:vertical" placeholder="Apa yang perlu diubah?">'+esc(S.ps.notaL||'')+'</textarea><button class="btn" data-act="psLulus" data-v="0">Minta ubah</button></section>':'<div class="note n-y" style="font-size:14px">Menunggu kelulusan Pengurus Utama.</div>';
+  if(r.status==='Draf'&&r.notaSemak) h+='<div class="note n-y" style="font-size:14px"><b>Pengurus Utama minta ubah:</b> '+esc(r.notaSemak)+'</div>';
+  if(pos&&r.tarikh===d.today&&!r.balas) h+='<section class="card" style="gap:8px;border-color:#93C5FD"><b>Balas komen dalam 1 jam</b><span class="sub" style="font-size:13px">Dipos '+esc(r.jam||'hari ini')+'. Balasan pemilik naikkan jangkauan, terutama di Threads.</span><button class="btn p" data-act="psBalas" data-id="'+esc(r.id)+'">Dah balas komen</button></section>';
+  if(r.status==='Sedia') h+='<section class="card" style="gap:10px"><b>Dah pos posting ini?</b><span class="sub" style="font-size:13px">Salin teks di bawah, pos, kemudian tanda di sini.</span><div class="row" style="gap:6px">'+['Threads','Facebook'].map(p=>'<button class="chip '+(PB.indexOf(p)>-1?'on':'')+'" data-act="psPlatB" data-v="'+p+'">'+p+'</button>').join('')+'</div><button class="btn p" data-act="psTandaPos">Tanda dah posting hari ini</button></section>';
+  if(pos&&r.jual) h+='<div class="note '+(r.jual.q?'n-g':'n-n')+'" style="font-size:14px"><b>Jualan 7 hari selepas posting:</b> '+rm(r.jual.rm)+' · '+r.jual.q+' naskhah</div>';
+  if(pos) h+='<section class="card" style="gap:12px"><b>Prestasi posting</b><span class="sub ket" style="font-size:13px">Salin angka dari Meta Business Suite 2–3 hari selepas posting.</span>'
+   +'<div class="row"><label class="f" style="flex:1 1 90px">Tontonan<input class="inp" inputmode="numeric" data-in="psS" data-k="tontonan" value="'+esc(X.tontonan!=null?X.tontonan:(r.tontonan==null?'':r.tontonan))+'"></label><label class="f" style="flex:1 1 90px">Komen<input class="inp" inputmode="numeric" data-in="psS" data-k="komen" value="'+esc(X.komen!=null?X.komen:(r.komen==null?'':r.komen))+'"></label><label class="f" style="flex:1 1 90px">Pertanyaan<input class="inp" inputmode="numeric" data-in="psS" data-k="tanya" value="'+esc(X.tanya!=null?X.tanya:(r.tanya==null?'':r.tanya))+'"></label></div>'+'<span class="sub" style="font-size:12px">Pertanyaan = mesej atau WhatsApp tentang kitab.'+(r.kadar!=null?' Libat: <b>'+r.kadar+'%</b>':'')+'</span>'
+   +'<details'+(X.kongsi!=null||X.jam!=null||X.pautan!=null?' open':'')+'><summary style="cursor:pointer;font-weight:600;font-size:14px;min-height:40px;display:flex;align-items:center">Lagi: kongsi, jam, pautan</summary><div style="display:flex;flex-direction:column;gap:10px;margin-top:8px"><div class="row"><label class="f" style="flex:1 1 120px">Kongsi + simpan<input class="inp" inputmode="numeric" data-in="psS" data-k="kongsi" value="'+esc(X.kongsi!=null?X.kongsi:(r.kongsi==null?'':r.kongsi))+'"></label><label class="f" style="flex:1 1 120px">Jam posting<input class="inp" type="time" data-in="psS" data-k="jam" value="'+esc(X.jam!=null?X.jam:r.jam)+'"></label></div>'+'<label class="f">Pautan posting<input class="inp" inputmode="url" data-in="psS" data-k="pautan" value="'+esc(X.pautan!=null?X.pautan:r.pautan)+'" placeholder="https://www.threads.net/…"></label></div></details>'
+   +(r.pautan?'<a class="btn sm" href="'+esc(r.pautan)+'" target="_blank" rel="noopener" style="align-self:flex-start">Buka posting</a>':'')
+   +'<button class="btn p" data-act="psStat">Simpan prestasi</button></section>';
+  if(r.gambar.length) h+=psGbBukaHtml(r);
+  if(r.threads) h+='<section class="card" style="gap:8px"><span class="lbl">Threads</span><div style="white-space:pre-wrap;font-size:15px;line-height:1.5">'+esc(r.threads)+'</div>'+psKongsiRow('psSalinR','psKongsiR','threads',d.owner||r.status==='Sedia'||pos)+'</section>';
+  if(r.facebook) h+='<section class="card" style="gap:8px"><span class="lbl">Facebook</span><div style="white-space:pre-wrap;font-size:15px;line-height:1.5">'+esc(r.facebook)+'</div>'+psKongsiRow('psSalinR','psKongsiR','facebook',d.owner||r.status==='Sedia'||pos)+'</section>';
+  h+='<div class="row"><button class="btn" style="flex:1" data-act="psUbah">'+(pos?'Ubah teks':(r.status==='Sedia'?'Ubah':'Sambung draf'))+'</button><button class="btn" style="flex:1;color:var(--r)" data-act="psPadam">'+(S.ps.padamC===r.id?'Tekan lagi untuk padam':'Padam')+'</button></div>';
+  return h;
+}
+async function psLoad(){ S.data.ps=await call('api_posting',S.pin); }
+function psBaruObj(k,j){ return {id:null, tarikh:'', gam:[], kitab:k||'', jenis:j||(S.data.ps||{}).saran||'Kenal kitab', nota:'', hasil:null, pil:0, tulis:false, threads:'', facebook:'', gaya:'', plat:['Threads','Facebook'], rancang:'', asal:'', step:1}; }
+async function psGambar(file){ const G=await bukaGambar(file); try{ const k=kanvas(G,1280), url=k.c.toDataURL('image/jpeg',0.72); return {mime:'image/jpeg', data:url.split(',')[1], url:url}; } finally{ G.tutup(); } }
+function psGamHtml(F,no){
+  const opsyen=['Soal jawab','Di sebalik tabir','Panduan penuntut','Bukti pelanggan'].indexOf(F.jenis)>-1;
+  return '<div class="f">'+no+'Gambar posting <span class="sub" style="font-weight:400">(maksimum 4'+(no&&opsyen?', pilihan':'')+(F.jenis==='Bukti pelanggan'?' · boleh guna tangkap layar mesej pelanggan':'')+')</span>'
+   +(no?'<span class="sub" style="display:block;font-size:12px;font-weight:400;margin-top:2px">AI baca 3 gambar pertama. Semua gambar ikut semasa tuan tekan Kongsi.</span>':'')
+   +'<div class="row" style="gap:8px;margin-top:8px">'
+   +F.gam.map((g,i)=>'<div style="position:relative;width:84px;height:112px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#F3F4F6"><img src="'+g.url+'" alt="Gambar '+(i+1)+'" style="width:100%;height:100%;object-fit:cover"><button class="btn sm" data-act="psGamBuang" data-i="'+i+'" aria-label="Buang gambar" style="position:absolute;top:4px;right:4px;min-height:28px;padding:0 8px">×</button></div>').join('')
+   +(F.gam.length<4?'<label class="card" style="width:84px;height:112px;align-items:center;justify-content:center;border:2px dashed #9CA3AF;cursor:pointer;padding:6px;gap:4px;text-align:center">'+ico('imp',24)+'<span style="font-size:12px">Tambah</span><input type="file" accept="image/*" multiple data-in="psGam" hidden></label>':'')+'</div></div>';
+}
+function psKongsiRow(actS,actK,k,boleh){
+  const nm=k==='threads'?'Threads':'Facebook';
+  return '<div class="row"><button class="btn" style="flex:1 1 130px" data-act="'+actS+'" data-k="'+k+'">Salin teks</button>'+(boleh?'<button class="btn p" style="flex:1 1 170px" data-act="'+actK+'" data-k="'+k+'" aria-label="Kongsi ke '+nm+' bersama gambar">Kongsi + gambar</button>':'')+'</div>';
+}
+function psKadHtml(F){
+  const K=S.ps.kad;
+  if(!K) return F.gam.length<4?'<button class="btn" data-act="psKadBuka">+ Buat kad petikan (gambar)</button>':'';
+  return '<section class="card" style="gap:10px;background:#F8FAFC"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>Kad petikan</b><button class="btn sm" data-act="psKadTutup">Tutup</button></div>'
+   +'<span class="sub" style="font-size:13px">Saiz 1080×1350, saiz terbaik untuk Facebook dan Threads. Semak ejaan Arab sebelum tambah.</span>'
+   +'<label class="f">Petikan Arab<textarea class="inp" rows="2" dir="rtl" lang="ar" data-in="psK" data-k="arab" style="font:inherit;font-weight:400;font-size:18px;resize:vertical">'+esc(K.arab)+'</textarea></label>'
+   +'<label class="f">Maksud<textarea class="inp" rows="3" data-in="psK" data-k="maksud" style="font:inherit;font-weight:400;font-size:16px;resize:vertical">'+esc(K.maksud)+'</textarea></label>'
+   +'<div class="row"><label class="f" style="flex:1 1 180px">Sumber<input class="inp" data-in="psK" data-k="sumber" value="'+esc(K.sumber)+'" placeholder="Contoh: Muqaddimah Fathul Muin"></label><label class="f" style="flex:1 1 140px">Label atas<input class="inp" data-in="psK" data-k="label" value="'+esc(K.label)+'"></label></div>'
+   +'<img id="psKadImg" alt="Pratonton kad petikan" style="width:100%;max-width:360px;align-self:center;border-radius:8px;border:1px solid var(--line);aspect-ratio:4/5;background:#F7F2E8">'
+   +'<button class="btn p" data-act="psKadTambah">Tambah ke gambar posting</button></section>';
+}
+function psGbBukaHtml(r){
+  const G=S.ps.gb[r.id];
+  if(!G){ psMuatGb(r.id).then(x=>{ if(x&&S.ps.open===r.id) rp(); }); return '<section class="card" style="gap:8px"><span class="lbl">Gambar ('+r.gambar.length+')</span><span class="sub">Memuatkan gambar…</span></section>'; }
+  return '<section class="card" style="gap:8px"><span class="lbl">Gambar ('+G.length+')</span><div class="row" style="gap:8px">'+G.map((g,i)=>'<a href="'+g.url+'" download="'+esc(psNamaFail(r,i))+'" title="Simpan gambar" style="display:block;width:84px;height:112px;border-radius:8px;overflow:hidden;border:1px solid var(--line)"><img src="'+g.url+'" alt="Gambar '+(i+1)+'" style="width:100%;height:100%;object-fit:cover"></a>').join('')+'</div><button class="btn" data-act="psMuatTurun">'+ico('imp',18)+' Muat turun semua gambar ('+G.length+')</button><span class="sub" style="font-size:12px">Tekan satu gambar untuk simpan gambar itu sahaja.</span></section>';
+}
+async function psMuatGb(id){
+  if(S.ps.gb[id]) return S.ps.gb[id];
+  try{ const L=await call('api_postingGambar',S.pin,id); S.ps.gb[id]=L.map(g=>Object.assign(g,{url:'data:'+(g.mime||'image/jpeg')+';base64,'+g.data})); return S.ps.gb[id]; }catch(e){ toast(e.message||'Gagal muat gambar'); return null; }
+}
+function psFile(g,i){ const b=atob(g.data), u=new Uint8Array(b.length); for(let j=0;j<b.length;j++) u[j]=b.charCodeAt(j); return new File([u],'hpr-'+(i+1)+'.jpg',{type:g.mime||'image/jpeg'}); }
+async function psKongsi(k,teks,gam){
+  const nm=k==='threads'?'Threads':'Facebook';
+  if(!teks.trim()){ toast('Teks kosong'); return; }
+  const files=(gam||[]).filter(g=>g&&g.data).map(psFile);
+  const salin=copyText(teks);
+  const bolehFail=files.length&&navigator.canShare&&navigator.canShare({files:files});
+  if(bolehFail||(!files.length&&navigator.share)){
+    try{ await navigator.share(bolehFail?{files:files,text:teks}:{text:teks}); await salin; toast('Pilih '+nm+'. Jika teks kosong: tekan lama → Tampal → Pos.'); }
+    catch(e){ if(e&&e.name==='AbortError') return; await salin; toast('Teks disalin ✓ Buka '+nm+', tampal dan pos.'); }
+  } else { const ok=await salin; toast((ok?'Teks disalin ✓ ':'')+'Peranti ini tidak boleh kongsi gambar. Simpan gambar, kemudian pos di '+nm+'.'); }
+}
+function psNamaFail(r,i){ return ('HPR-'+r.tarikh+'-'+(r.kitab||r.jenis).slice(0,40)+'-'+(i+1)).replace(/[^\w\- ]+/g,'').replace(/\s+/g,' ').trim()+'.jpg'; }
+function psJudul(t){ return String(t||'').toLowerCase().replace(/(^|\s)\S/g,c=>c.toUpperCase()); }
+function psFontArab(){
+  if(!document.getElementById('psNaskh')){ const l=document.createElement('link'); l.id='psNaskh'; l.rel='stylesheet'; l.href='https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&display=swap'; document.head.appendChild(l); }
+  return Promise.race([document.fonts.load('700 60px "Noto Naskh Arabic"','بسم الله').catch(()=>{}), new Promise(r=>setTimeout(r,2500))]);
+}
+function psKadSegar(){ const im=$('psKadImg'); if(im&&S.ps.kad) im.src=psKadLukis(S.ps.kad); }
+function psBalut(ctx,teks,maks){ const out=[]; String(teks||'').split('\n').forEach(p=>{ let line=''; p.split(/\s+/).filter(Boolean).forEach(w=>{ const t=line?line+' '+w:w; if(ctx.measureText(t).width>maks&&line){ out.push(line); line=w; } else line=t; }); if(line) out.push(line); }); return out; }
+function psKadLukis(K){
+  const W=1080,H=1350,c=document.createElement('canvas'); c.width=W; c.height=H; const x=c.getContext('2d');
+  const biru=(getComputedStyle(document.documentElement).getPropertyValue('--b')||'').trim()||'#0E4C7A', emas='#B08D57', teks='#1F2937';
+  x.fillStyle='#F7F2E8'; x.fillRect(0,0,W,H);
+  x.strokeStyle=biru; x.lineWidth=6; if(x.roundRect){ x.beginPath(); x.roundRect(48,48,W-96,H-96,28); x.stroke(); } else x.strokeRect(48,48,W-96,H-96);
+  x.strokeStyle=emas; x.lineWidth=2; x.strokeRect(68,68,W-136,H-136);
+  x.textAlign='center'; x.textBaseline='alphabetic'; x.fillStyle=biru; x.font='600 30px Poppins, sans-serif';
+  const lab=String(K.label||'').toUpperCase().split('').join(String.fromCharCode(8202)); x.fillText(lab,W/2,170);
+  x.fillStyle=emas; x.fillRect(W/2-40,196,80,4);
+  // susun dahulu, kemudian lukis di tengah ruang antara label dan jalur bawah
+  const arabFont=s=>'700 '+s+'px "Noto Naskh Arabic","Amiri","Scheherazade New","Traditional Arabic",serif', top=230, bawah=H-215;
+  let fs=76, A=[]; x.direction='rtl';
+  do{ x.font=arabFont(fs); A=psBalut(x,K.arab,W-240); fs-=4; }while(A.length*fs*1.85>480&&fs>40);
+  fs+=4; const lhA=fs*1.85; x.direction='ltr';
+  let fm=40, M=[]; const ruangM=()=>bawah-top-A.length*lhA-110;
+  do{ x.font='400 '+fm+'px Poppins, sans-serif'; M=psBalut(x,K.maksud?'“'+K.maksud+'”':'',W-260); fm-=2; }while(M.length*fm*1.55>ruangM()-90&&fm>26);
+  fm+=2; x.font='600 30px Poppins, sans-serif'; const SB=K.sumber?psBalut(x,'— '+K.sumber,W-300):[];
+  const tinggi=(A.length?A.length*lhA:0)+(A.length&&M.length?110:0)+M.length*fm*1.55+(SB.length?20+SB.length*42:0);
+  let y=top+Math.max(0,(bawah-top-tinggi)/2);
+  x.direction='rtl'; x.fillStyle=teks; x.font=arabFont(fs);
+  A.forEach(l=>{ x.fillText(l,W/2,y+fs); y+=lhA; });
+  x.direction='ltr';
+  if(A.length&&M.length){ x.fillStyle=emas; x.font='400 44px serif'; x.fillText('❖',W/2,y+50); y+=110; }
+  x.fillStyle='#374151'; x.font='400 '+fm+'px Poppins, sans-serif'; M.forEach(l=>{ x.fillText(l,W/2,y+fm); y+=fm*1.55; });
+  if(SB.length){ y+=20; x.fillStyle=biru; x.font='600 30px Poppins, sans-serif'; SB.forEach(l=>{ x.fillText(l,W/2,y+30); y+=42; }); }
+  x.fillStyle=biru; x.fillRect(68,H-190,W-136,122);
+  x.fillStyle='#fff'; x.font='700 34px Poppins, sans-serif'; x.fillText('HIKMAH PENDITA',W/2,H-125);
+  x.font='400 24px Poppins, sans-serif'; x.fillStyle='rgba(255,255,255,.85)'; x.fillText('Kitab turath dari Kaherah',W/2,H-88);
+  return c.toDataURL('image/jpeg',0.9);
+}
+const ACT_PS={
+  psBaru(el){ S.ps.baru=psBaruObj(el&&el.dataset.k, el&&el.dataset.j); if(el&&el.dataset.j){ S.ps.baru.step=2; S.ps.baru.dipilih=true; } S.ps.panduan=false; S.ps.open=null; rp(); window.scrollTo(0,0); },
+  psBatal(){ S.ps.baru=null; S.ps.kad=null; rp(); },
+  psJenis(el){ const F=S.ps.baru; F.jenis=el.dataset.v; F.dipilih=true; F.step=2; rp(); window.scrollTo(0,0); },
+  psStep(el){ S.ps.baru.step=+el.dataset.v; rp(); window.scrollTo(0,0); },
+  psPanduan(){ S.ps.panduan=!S.ps.panduan; rp(); },
+  psPlat(el){ const L=S.ps.baru.plat, v=el.dataset.v, i=L.indexOf(v); if(i>-1) L.splice(i,1); else L.push(v); rp(); },
+  psGamBuang(el){ S.ps.baru.gam.splice(+el.dataset.i,1); rp(); },
+  psTulis(){ S.ps.baru.tulis=true; S.ps.baru.step=3; rp(); window.scrollTo(0,0); },
+  psPil(el){ S.ps.baru.pil=+el.dataset.i; rp(); },
+  async psJana(){ const F=S.ps.baru; if(!F.gam.length&&!F.kitab.trim()&&!F.nota.trim()){ toast('Tambah gambar, kitab atau catatan dulu'); return; }
+    try{ const r=await run(call('api_postingDraf',S.pin,{gambar:F.gam.map(g=>({mime:g.mime,data:g.data})),kitab:F.kitab,jenis:F.jenis,nota:F.nota}));
+      F.hasil=r; F.pil=0; F.step=3; if(!F.kitab&&r.kitab) F.kitab=r.kitab; window.scrollTo(0,0); toast(r.pilihan.length+' versi siap. Pilih satu, kemudian semak.'); rp(); }catch(e){} },
+  async psSalin(el){ const t=psCur()[el.dataset.k]||''; if(!t.trim()){ toast('Teks kosong'); return; } const ok=await copyText(t); toast(ok?'Disalin ✓ Tampal dalam '+(el.dataset.k==='threads'?'Threads':'Facebook'):'Tak dapat salin'); },
+  async psSalinR(el){ const r=psRow(S.ps.open); if(!r) return; const ok=await copyText(r[el.dataset.k]||''); toast(ok?'Disalin ✓':'Tak dapat salin'); },
+  async psSimpan(el){ const F=S.ps.baru, s=el.dataset.s, C=psCur();
+    if(s==='Dah posting'&&!F.plat.length){ toast('Pilih Threads atau Facebook'); return; }
+    if(F.plat.indexOf('Threads')>-1&&s==='Dah posting'&&(C.threads||'').length>PS_MAX_TH){ toast('Teks Threads melebihi '+PS_MAX_TH+' aksara'); return; }
+    try{ const r=await run(call('api_postingSimpan',S.pin,{id:F.id,tarikh:F.id&&F.tarikh?F.tarikh:'',kitab:F.kitab,gambar:F.gam.map(g=>g.id?{id:g.id}:{mime:g.mime,data:g.data}),jenis:F.jenis,gaya:F.hasil?C.gaya:F.gaya,rancang:F.rancang,asal:F.asal||(F.hasil&&F.hasil.asal)||'',threads:C.threads,facebook:C.facebook,status:s,platform:s==='Dah posting'?F.plat:[]}));
+      S.data.ps=r; if(r.savedId) delete S.ps.gb[r.savedId]; S.ps.baru=null; S.ps.kad=null; S.ps.open=r.savedId; S.ps.stat=null; toast(r.savedStatus==='Semakan'?'Dihantar untuk semakan ✓':(s==='Draf'?'Draf disimpan ✓':(s==='Sedia'?'Masuk bank konten ✓':'Ditanda dah posting ✓ Balas komen dalam 1 jam'))); rp(); window.scrollTo(0,0); }catch(e){} },
+  psOpen(el){ S.ps.open=el.dataset.id; S.ps.stat=null; S.ps.padamC=null; rp(); window.scrollTo(0,0); },
+  async psSuara(){ if(S.ps.suara==null&&!S.ps.gy){ toast('Tiada perubahan'); return; } try{ S.data.ps=await run(call('api_postingSuara',S.pin,S.ps.suara!=null?S.ps.suara:S.data.ps.suara,S.ps.gy?S.ps.gy.contoh:undefined)); S.ps.gy=null; S.ps.gyTeks=''; S.ps.suara=null; S.ps.suaraBuka=true; toast('Suara HPR disimpan ✓'); rp(); }catch(e){} },
+  async psLulus(el){ const r=psRow(S.ps.open), ok=el.dataset.v==='1'; if(!r) return; if(!ok&&!(S.ps.notaL||'').trim()){ toast('Tulis apa yang perlu diubah'); return; }
+    try{ S.data.ps=await run(call('api_postingLulus',S.pin,r.id,ok,S.ps.notaL||'')); S.ps.notaL=''; toast(ok?'Diluluskan ✓ Masuk bank konten':'Dihantar balik untuk diubah'); rp(); }catch(e){} },
+  async psBalas(el){ try{ S.data.ps=await run(call('api_postingBalas',S.pin,el.dataset.id)); toast('Bagus ✓'); rp(); }catch(e){} },
+  async psKongsi(el){ const F=S.ps.baru, k=el.dataset.k; await psKongsi(k, psCur()[k]||'', F.gam); },
+  async psKongsiR(el){ const r=psRow(S.ps.open), k=el.dataset.k; if(!r) return; const gb=r.gambar.length?(S.ps.gb[r.id]||await psMuatGb(r.id)):[]; if(gb===null) return; await psKongsi(k, r[k]||'', gb); },
+  async psKadBuka(){ const F=S.ps.baru, R=F.hasil, pk=(R&&R.petikan)||{}; S.ps.kad={arab:pk.arab||'', maksud:pk.maksud||'', sumber:F.kitab?('Muqaddimah '+psJudul(F.kitab)):'', label:(F.jenis||'Faedah ilmu').toUpperCase()}; rp(); await psFontArab(); psKadSegar(); },
+  psKadTutup(){ S.ps.kad=null; rp(); },
+  psKadTambah(){ const F=S.ps.baru; if(F.gam.length>=4){ toast('Maksimum 4 gambar'); return; } const K=S.ps.kad; if(!K.arab.trim()&&!K.maksud.trim()){ toast('Isi petikan atau maksud dulu'); return; }
+    const url=psKadLukis(K); F.gam.push({mime:'image/jpeg', data:url.split(',')[1], url:url}); S.ps.kad=null; toast('Kad petikan ditambah ✓'); rp(); },
+  async psMuatTurun(){ const r=psRow(S.ps.open); if(!r) return; const G=S.ps.gb[r.id]||await psMuatGb(r.id); if(!G||!G.length) return;
+    for(let i=0;i<G.length;i++){ const a=document.createElement('a'); a.href=G[i].url; a.download=psNamaFail(r,i); document.body.appendChild(a); a.click(); a.remove(); await new Promise(z=>setTimeout(z,400)); }
+    toast(G.length+' gambar dimuat turun ✓ Semak folder Download'); },
+  psCariG(){ S.ps.cariG=!S.ps.cariG; rp(); },
+  psTab(el){ S.ps.tab=el.dataset.v; rp(); window.scrollTo(0,0); },
+  psCariSt(el){ S.ps.cariSt=el.dataset.v; rp(); },
+  psPlatB(el){ const L=S.ps.platB=(S.ps.platB||['Threads','Facebook']).slice(), v=el.dataset.v, i=L.indexOf(v); if(i>-1) L.splice(i,1); else L.push(v); rp(); },
+  async psTandaPos(){ const r=psRow(S.ps.open), L=S.ps.platB||['Threads','Facebook']; if(!r) return; if(!L.length){ toast('Pilih Threads atau Facebook'); return; }
+    try{ const o=await run(call('api_postingSimpan',S.pin,{id:r.id,tarikh:'',kitab:r.kitab,jenis:r.jenis,gaya:r.gaya,asal:r.asal,threads:r.threads,facebook:r.facebook,status:'Dah posting',platform:L})); S.data.ps=o; S.ps.platB=null; toast('Ditanda dah posting ✓'); rp(); }catch(e){} },
+  async psKitar(el){ const r=psRow(el.dataset.id); if(!r) return;
+    try{ const o=await run(call('api_postingKitar',S.pin,r.id)); const F=psBaruObj(r.kitab,r.jenis); F.hasil=o; F.asal=r.id; F.tulis=true; F.step=3; S.ps.baru=F; S.ps.open=null; toast('3 versi baru siap. Pilih satu.'); rp(); window.scrollTo(0,0); }catch(e){} },
+  async psGayaKaji(){ const t=(S.ps.gyTeks||'').trim(); if(t.length<300){ toast('Tampal sekurang-kurangnya 3 posting lama'); return; }
+    try{ const o=await run(call('api_postingGaya',S.pin,t)); S.ps.gy=o; S.ps.suara=o.suara; S.ps.suaraBuka=true; toast('Gaya tuan sudah dikaji. Semak di bawah.'); rp(); }catch(e){} },
+  psGayaBuang(el){ S.ps.gy.contoh.splice(+el.dataset.i,1); rp(); },
+  psTutup(){ S.ps.open=null; S.ps.stat=null; rp(); },
+  async psUbah(){ const r=psRow(S.ps.open); if(!r) return; const gb=r.gambar.length?await psMuatGb(r.id):[]; if(gb===null) return; const F=psBaruObj(r.kitab); F.gam=gb.map(g=>Object.assign({},g)); Object.assign(F,{notaSemak:r.notaSemak,id:r.id,tarikh:r.status==='Dah posting'?r.tarikh:'',rancang:r.rancang,asal:r.asal,jenis:r.jenis,gaya:r.gaya,threads:r.threads,facebook:r.facebook,tulis:true,step:3,plat:r.platform.length?r.platform.slice():['Threads','Facebook']}); S.ps.baru=F; S.ps.open=null; rp(); window.scrollTo(0,0); },
+  async psStat(){ const r=psRow(S.ps.open), X=S.ps.stat||{}; if(!r) return; const v=k=>X[k]!=null?X[k]:(r[k]==null?'':r[k]);
+    try{ S.data.ps=await run(call('api_postingStat',S.pin,r.id,{tontonan:v('tontonan'),komen:v('komen'),kongsi:v('kongsi'),tanya:v('tanya'),jam:v('jam'),pautan:X.pautan!=null?X.pautan:r.pautan})); S.ps.stat=null; toast('Prestasi disimpan ✓'); rp(); }catch(e){} },
+  async psPadam(){ const id=S.ps.open; if(S.ps.padamC!==id){ S.ps.padamC=id; rp(); return; } S.ps.padamC=null;
+    try{ S.data.ps=await run(call('api_postingPadam',S.pin,id)); S.ps.open=null; toast('Posting dipadam'); rp(); }catch(e){} }
+};
+Object.assign(ACT, ACT_PS);
+Object.assign(IN, {
+  psF(el){ const F=S.ps.baru; if(!F) return; const k=el.dataset.k; ((k==='threads'||k==='facebook')?psCur():F)[k]=el.value; if((k==='nota'||k==='kitab')&&!F.hasil){ const b=document.querySelector('[data-act="psJana"]'); if(b) b.disabled=!((S.data.ps||{}).ai&&(F.gam.length||F.kitab.trim()||F.nota.trim())); } if(el.dataset.k==='threads'){ const n=$('psThN'); if(n){ n.firstChild.nodeValue=el.value.length+' / '+PS_MAX_TH+' aksara'; n.style.color=el.value.length>PS_MAX_TH?'var(--r)':''; } } },
+  psS(el){ (S.ps.stat=S.ps.stat||{})[el.dataset.k]=el.value; },
+  psSu(el){ S.ps.suara=el.value; S.ps.suaraBuka=true; },
+  psGy(el){ S.ps.gyTeks=el.value; },
+  psK(el){ if(!S.ps.kad) return; S.ps.kad[el.dataset.k]=el.value; clearTimeout(S.ps.kadT); S.ps.kadT=setTimeout(psKadSegar,150); },
+  psN(el){ S.ps.notaL=el.value; },
+  psCari(el){ S.ps.cari=el.value; const b=$('psBankL'); if(b) b.innerHTML=psCariList(S.data.ps); },
+  psCariJ(el){ S.ps.cariJ=el.value; rp(); },
+  psCariP(el){ S.ps.cariP=el.value; rp(); }
+});
+document.addEventListener('change',async e=>{ const el=e.target; if(!el.dataset||el.dataset.in!=='psG'+'am'||!S.ps.baru) return;
+  const F=S.ps.baru, L=[].slice.call(el.files||[]).slice(0,4-F.gam.length);
+  try{ busy(true); for(const f of L) F.gam.push(await psGambar(f)); }catch(er){ toast(er.message||'Gagal baca gambar'); } finally{ busy(false); }
+  rp(); });
+/* v4.0: invois — katalog sentiasa segar + carian lebih pandai */
+Object.assign(ACT,{ async ivKatSegar(){ try{ S.data.kat=await run(call('api_katalog',S.pin)); cacheSet('kat',S.data.kat); toast('Katalog dikemas kini · '+S.data.kat.rows.length+' kitab'); repaint(); }catch(e){} } });
+Object.assign(CH_PO,{ psCariJ(el){ S.ps.cariJ=el.value; rp(); }, psCariP(el){ S.ps.cariP=el.value; rp(); } });
+
 document.addEventListener('input',e=>{ const k=e.target.dataset&&e.target.dataset.in; if(k&&IN[k]&&e.target.type!=='file'&&e.target.type!=='checkbox'&&e.target.type!=='month'&&e.target.tagName!=='SELECT') IN[k](e.target); });
 document.addEventListener('change',async e=>{
   const el=e.target, k=el.dataset&&el.dataset.in; if(!k) return;
