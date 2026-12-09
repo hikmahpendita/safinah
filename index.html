@@ -447,7 +447,7 @@ const ICON = {
 };
 const PAGES_OWNER = [['modul','Tetapan Modul'],['utama','Utama'],['tunai','Aliran Tunai'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['templat','Jawapan Pantas'],['laporan','Laporan'],['cukai','Laporan Cukai'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['gaji','Gaji & Slip'],['pekerja','Pekerja'],['imp','Import Wasep.me'],['agihan','Agihan'],['opex','Pantau OPEX'],['analisis','Analisis Bulanan'],['padan','Padanan Bank'],['pulang','Pulang Modal'],['katalog','Katalog'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['posting','Posting Medsos'],['diri','Pembangunan Diri']];
 const BNAV_OWNER = [['utama'],['tunai'],['rekod'],['laporan'],['lagi']];
-const APP_VERSI='4.0.1';
+const APP_VERSI='4.0.2';
 const PAGES_STAF = [['utama','Utama'],['rekod','Rekod'],['hajat','Hajat'],['templat','Jawapan Pantas']];
 const PAGES_OPS = [['utama','Utama'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['templat','Jawapan Pantas'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['imp','Import Wasep.me'],['katalog','Katalog & Harga'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['posting','Posting Medsos']];
 const BNAV_OPS = [['utama'],['rekod'],['kalendar'],['lagi']];
@@ -842,7 +842,7 @@ async function login(){
 function outboxBanner(){ return S.outbox.length?'<div class="note n-y row between"><span><b>'+S.outbox.length+' rekod belum dihantar</b> (tiada internet tadi)</span><button class="btn sm" data-act="flush">Hantar sekarang</button></div>':''; }
 function kpi(lbl,val,sub,act,p){ const inner='<span class="klbl">'+lbl+'</span><span class="val">'+val+'</span>'+(sub?'<span class="sub" style="font-size:12px">'+sub+'</span>':''); return act?'<button class="card kpi kbtn" data-act="'+act+'"'+(p?' data-p="'+p+'"':'')+'>'+inner+'</button>':'<div class="card kpi">'+inner+'</div>'; }
 function arow(act,p,teks,meta,warna){ return '<button class="li arow" data-act="'+act+'"'+(p?' data-p="'+p+'"':'')+'><span class="dot" style="background:'+warna+'"></span><span style="flex:1;min-width:0">'+teks+'</span><span class="sub" style="font-size:13px">'+meta+'</span><span aria-hidden="true" style="color:var(--mut)">›</span></button>'; }
-const BANK_PERANAN={'Maybank':'Jualan & stok','Hong Leong':'Operasi & gaji staf','OCBC':'Profit & cukai','Bank Islam':'Gaji pemilik','Tunai':'Di tangan'};
+const BANK_PERANAN={'Maybank':'Jualan & stok','Muamalat':'Modal kitab','Hong Leong':'Operasi & gaji staf','OCBC':'Profit & cukai','Bank Islam':'Gaji pemilik','Tunai':'Di tangan'};
 
 function uData(){
   const d=S.data.dash, t=d.pelan.target||0, pct=t?Math.round(d.jualan/t*100):0, kurang=t-d.jualan;
@@ -933,14 +933,14 @@ function rekodHtml(){
        +'<label class="f">Tarikh<input class="inp" type="date" data-in="tarikh" value="'+esc(R.tarikh)+'"></label>';
     }
     if(R.step===2){
-      const cats=out?S.boot.outCats.map(c=>[c.k,c.grp==='Ambilan pemilik'?'Bukan belanja bisnes':c.grp+' · '+(c.bank||'mana-mana bank')]):S.boot.inCats.map(c=>[c,'Masuk ke Maybank']);
+      const cats=out?S.boot.outCats.map(c=>[c.k,c.grp==='Ambilan pemilik'?'Bukan belanja bisnes':c.grp+' · '+(c.bank||'mana-mana bank')]):S.boot.inCats.map(c=>[c,'Masuk ke '+(c==='Modal pemilik'&&modalOn()?'Muamalat':'Maybank')]);
       h+='<h2>'+(out?'Untuk apa?':'Dari mana?')+'</h2><div class="tiles">'+cats.map(c=>'<button class="tile '+(R.kategori===c[0]?'on':'')+'" data-act="setCat" data-v="'+esc(c[0])+'"><b>'+esc(c[0])+'</b><small>'+esc(c[1])+'</small></button>').join('')+'</div>';
     }
     if(R.step===3){
-      const want=out?((S.boot.outCats.find(c=>c.k===R.kategori)||{}).bank):'Maybank';
+      const want=out?((S.boot.outCats.find(c=>c.k===R.kategori)||{}).bank):(R.kategori==='Modal pemilik'&&modalOn()?'Muamalat':'Maybank');
       const banks=S.boot.banks.filter(b=>b!=='Tunai'||out);
       let warn='';
-      if(R.bank&&want&&R.bank!==want){ warn=R.bank.indexOf('OCBC')===0?'Jangan guna OCBC — itu duit Profit dan Cukai.':(out?(want==='Hong Leong'?'Belanja operasi mesti dibayar dari Hong Leong.':'Duit stok & pos (EasyParcel) dibayar dari Maybank sahaja.'):'Duit masuk sepatutnya ke Maybank.'); }
+      if(R.bank&&want&&R.bank!==want){ warn=R.bank.indexOf('OCBC')===0?'Jangan guna OCBC — itu duit Profit dan Cukai.':(out?(want==='Hong Leong'?'Belanja operasi mesti dibayar dari Hong Leong.':(want==='Muamalat'?'Duit stok, kilo & pos dibayar dari Muamalat (Akaun Modal).':'Duit stok & pos (EasyParcel) dibayar dari Maybank sahaja.')):'Duit masuk sepatutnya ke '+want+'.'); }
       h+='<h2>'+(out?'Dibayar dari bank mana?':'Masuk ke bank mana?')+'</h2><div class="tiles">'+banks.map(b=>'<button class="tile '+(R.bank===b?'on':'')+'" data-act="setR" data-k="bank" data-v="'+esc(b)+'"><b>'+esc(b)+'</b>'+(b===want?'<small>Dicadangkan</small>':'')+'</button>').join('')+'</div>'
        +(warn?'<div class="note n-r" role="alert">'+warn+'</div>':'')
        +'<label class="f">'+(out?'Snap resit':'Bukti bayaran')+'<input class="inp" type="file" accept="image/*,application/pdf" capture="environment" data-in="resit" style="padding-top:10px"></label>'+(R.resitName?'<div class="sub">✓ '+esc(R.resitName)+'</div>':'<div class="sub ket">Tanpa resit, rekod ditanda "perlu semak".</div>')
@@ -1073,11 +1073,39 @@ async function impPreview(){
 }
 
 /* ---------- AGIHAN ---------- */
+/* v4.0.2 Akaun Modal (Muamalat) */
+function modalOn(){ return !!(S.boot&&S.boot.modal&&S.boot.modal.aktif); }
+function bankStokF(){ return modalOn()?'Muamalat':'Maybank'; }
+function mTerimaBank(j){ return j&&j[3]==='Modal pemilik'&&modalOn()?'Muamalat':'Maybank'; }
+function agMo(d){ return d&&d.modal&&d.modal.aktif?Math.max(0,Number(d.kosModal)||0):0; }
+function agKekalV(d,u){ return Math.max(0,Math.round((d.jualan-d.refund-u-agMo(d))*100)/100); }
+function modalSync(){ const C=(S.boot&&S.boot.outCats)||[]; JB35.forEach(q=>{ const c=C.find(x=>x.k===q[3]); if(c&&c.bank) q[4]=c.bank; });
+  POT35.Maybank[2]=modalOn()?'Semua jualan masuk sini. Keluar hanya untuk agihan, refund & caj bank.':'Semua jualan masuk sini. Keluar hanya untuk beli kitab, kargo, pos & refund.'; }
+function modalHtml(d){
+  const M=d.modal; if(!M||!M.ada) return '';
+  const F=S.ag.md||(S.ag.md={j:'',arah:'masuk',ket:''});
+  let h='<section class="card" style="gap:10px;margin-top:8px"><div class="row between"><h2>Akaun Modal (Muamalat)</h2><span class="tag '+(M.aktif?'t-g':'t-n')+'">'+(M.aktif?'Aktif':(M.mula?'Mula '+esc(dateFmt(M.mula)):'Belum guna'))+'</span></div>';
+  if(!M.mula) return h+'<div class="sub" style="font-size:13px">Bila aktif: setiap agihan pindah kos kitab yang terjual ke Muamalat. Beli kitab, kilo dan pos dibayar dari Muamalat.</div>'
+    +'<button class="btn p" data-act="mdMula">'+(F.mulaPasti?'Tekan sekali lagi untuk sahkan':'Mula guna Akaun Modal hari ini')+'</button></section>';
+  h+='<div class="li" style="justify-content:space-between"><span class="sub">Baki Muamalat dalam SAFINAH</span><b>'+rm(M.baki)+'</b></div>'
+   +'<div class="sub" style="font-size:13px">Pindah modal antara Maybank dan Muamalat. Buat pindahan sebenar dalam app bank dahulu.</div>'
+   +'<div class="row" style="gap:6px"><button class="chip'+(F.arah!=='keluar'?' on':'')+'" data-act="mdArah" data-v="masuk">Maybank → Muamalat</button><button class="chip'+(F.arah==='keluar'?' on':'')+'" data-act="mdArah" data-v="keluar">Muamalat → Maybank</button></div>'
+   +'<label class="f">Jumlah (RM)<input class="inp" type="number" inputmode="decimal" step="0.01" min="0" data-in="mdF" data-k="j" value="'+esc(F.j)+'"></label>'
+   +'<label class="f">Catatan<input class="inp" data-in="mdF" data-k="ket" value="'+esc(F.ket)+'" placeholder="cth: modal dari bayaran Sarawak"></label>'
+   +'<button class="btn p" data-act="mdPindah">'+(F.pasti?'Tekan sekali lagi untuk sahkan':'Rekod pindahan modal')+'</button>'
+   +'<button class="btn sm" style="align-self:flex-start" data-act="mdHenti">'+(F.hentiPasti?'Tekan sekali lagi: berhenti guna Akaun Modal':'Berhenti guna Akaun Modal')+'</button>';
+  return h+'</section>';
+}
+async function mdReload(r){
+  if(r&&r.modal){ S.boot.modal=r.modal; if(r.outCats) S.boot.outCats=r.outCats; cacheSet('boot',bootSimpan(S.boot)); }
+  S.data.ag=await call('api_agihanInfo',S.pin); S.ag.untung=S.data.ag.untungCadangan; S.ag.confirm=false; S.data.dash=null; rp();
+}
 function agParts(d){ return [['Profit','OCBC',d.pelan.p[0]],['Cukai','OCBC',d.pelan.p[1]],['Gaji pemilik','Bank Islam',d.pelan.p[2]],['Belanja operasi','Hong Leong',d.pelan.p[3]]]; }
-function agNums(d,u){ const parts=agParts(d), P=d.pend||{opex:0,gaji:0}, pot=p=>{ const a=u*p[2]/100; return Math.round(Math.max(0,Math.min(a,p[0]==='Belanja operasi'?P.opex:p[0]==='Gaji pemilik'?P.gaji:0))*100)/100; }, jp=Math.round(parts.reduce((a,p)=>a+u*p[2]/100-pot(p),0)*100)/100, mb=Number(d.baki&&d.baki.Maybank)||0; return {parts, pot, jp, mb, ml:Math.round((mb-jp)*100)/100}; }
+function agNums(d,u){ const parts=agParts(d), P=d.pend||{opex:0,gaji:0}, pot=p=>{ const a=u*p[2]/100; return Math.round(Math.max(0,Math.min(a,p[0]==='Belanja operasi'?P.opex:p[0]==='Gaji pemilik'?P.gaji:0))*100)/100; }, mo=agMo(d), jp=Math.round((parts.reduce((a,p)=>a+u*p[2]/100-pot(p),0)+mo)*100)/100, mb=Number(d.baki&&d.baki.Maybank)||0; return {parts, pot, mo, jp, mb, ml:Math.round((mb-jp)*100)/100}; }
 function agBoxHtml(d,u){
   const n=agNums(d,u);
   return '<div class="hd"><h2>Pindahkan dari Maybank</h2><span class="sub">Peratus pelan bulan ini</span></div>'+n.parts.map(p=>'<div class="li" style="justify-content:space-between"><span><span class="tag t-b">'+p[2]+'%</span> <b>'+p[0]+'</b> → '+p[1]+'</span><span style="text-align:right"><b>'+rm(u*p[2]/100-n.pot(p))+'</b>'+(n.pot(p)?'<small class="sub" style="display:block;font-size:11px">tolak pendahuluan '+rm(n.pot(p))+' (kekal di Maybank)</small>':'')+'</span></div>').join('')
+   +(n.mo>0?'<div class="li" style="justify-content:space-between"><span><span class="tag t-b">kos</span> <b>Modal kitab</b> → Muamalat</span><span style="text-align:right"><b>'+rm(n.mo)+'</b><small class="sub" style="display:block;font-size:11px">kos kitab yang terjual</small></span></div>':'')
    +'<div class="li" style="justify-content:space-between"><span class="sub">Baki Maybank sekarang</span><span>'+rm(n.mb)+'</span></div>'
    +'<div class="li" style="justify-content:space-between"><span class="sub">Jumlah dipindah</span><span class="amt-out">− '+rm(n.jp)+'</span></div>'
    +'<div class="li" style="justify-content:space-between"><span style="font-weight:700">Baki Maybank selepas agihan</span><b style="color:'+(n.ml>=0?'var(--g)':'var(--r)')+'">'+rm(n.ml)+'</b></div>';
@@ -1088,7 +1116,7 @@ function agRefresh(){
   const bx=document.getElementById('agBox'); if(bx) bx.innerHTML=agBoxHtml(d,u);
   const w=document.getElementById('agWarn'); if(w) w.innerHTML=agWarnHtml(d,u);
   const c=document.getElementById('agU2'); if(c) c.textContent=rm(u);
-  const k=document.getElementById('agKekal'); if(k) k.textContent=rm(Math.max(0,d.jualan-d.refund-u));
+  const k=document.getElementById('agKekal'); if(k) k.textContent=rm(agKekalV(d,u));
   const b=document.querySelector('[data-act="agSave"]'); if(b){ b.disabled=!(u>0); b.textContent='Sahkan & rekod agihan'; }
 }
 function agihanHtml(){
@@ -1096,14 +1124,14 @@ function agihanHtml(){
   let h='<div><h1>Bahagi Duit (Profit First)</h1><div class="sub">Rentak 10hb &amp; 25hb · agihan seterusnya '+(d?dateFmt(d.seterusnya):'')+'</div></div>';
   if(!d) return h+'<div class="sub">Memuatkan…</div>';
   if(A.done){
-    return h+'<div class="note n-g"><b>Agihan direkod ✓</b> Sekarang buat pindahan sebenar dalam app bank:'+(A.done.keDiri?'<br><span style="font-size:13px">Gaji tuan '+rm(A.done.gaji)+' juga direkod sendiri dalam <b>Diri › Kewangan</b>.</span>':'')+'</div><section class="box">'+A.done.parts.map(p=>'<div class="li" style="justify-content:space-between"><span>Maybank → <b>'+esc(p.ke)+'</b> ('+esc(p.nama)+' '+p.pct+'%)</span><span style="text-align:right"><b>'+rm(p.pindah!=null?p.pindah:p.jumlah)+'</b>'+(p.potong?'<small class="sub" style="display:block;font-size:11px">tolak pendahuluan '+rm(p.potong)+'</small>':'')+'</span></div>').join('')
-     +'<div class="li" style="justify-content:space-between"><span class="sub">Baki Maybank selepas agihan (duit stok)</span><b style="color:'+(A.done.bakiMaybank>=0?'var(--g)':'var(--r)')+'">'+rm(A.done.bakiMaybank)+'</b></div></section><div class="note n-n ket">Bayar semua bil dari Hong Leong sahaja. Jangan pinjam dari OCBC.</div>';
+    return h+'<div class="note n-g"><b>Agihan direkod ✓</b> Sekarang buat pindahan sebenar dalam app bank:'+(A.done.keDiri?'<br><span style="font-size:13px">Gaji tuan '+rm(A.done.gaji)+' juga direkod sendiri dalam <b>Diri › Kewangan</b>.</span>':'')+'</div><section class="box">'+A.done.parts.map(p=>'<div class="li" style="justify-content:space-between"><span>Maybank → <b>'+esc(p.ke)+'</b> ('+esc(p.nama)+(p.pct!==''?' '+p.pct+'%':'')+')</span><span style="text-align:right"><b>'+rm(p.pindah!=null?p.pindah:p.jumlah)+'</b>'+(p.potong?'<small class="sub" style="display:block;font-size:11px">tolak pendahuluan '+rm(p.potong)+'</small>':'')+'</span></div>').join('')
+     +'<div class="li" style="justify-content:space-between"><span class="sub">Baki Maybank selepas agihan'+(A.done.modal>0?'':' (duit stok)')+'</span><b style="color:'+(A.done.bakiMaybank>=0?'var(--g)':'var(--r)')+'">'+rm(A.done.bakiMaybank)+'</b></div></section><div class="note n-n ket">Bayar semua bil dari Hong Leong sahaja. Jangan pinjam dari OCBC.</div>';
   }
   const u=Number(A.untung)||0, lp=d.lompatProfit||0;
   if(Math.abs(lp)>2) h+='<div class="note n-y"><b>Profit % '+(lp>0?'naik ':'turun ')+Math.abs(lp)+' mata</b> — bulan ini '+d.pelan.p[0]+'%, bulan lepas '+d.pelanLepas.p[0]+'%.<span class="ket"> Profit First sarankan naik perlahan (lebih kurang 1% setiap suku) supaya belanja operasi sempat menyesuaikan diri. Semak sheet Pelan jika ini tidak disengajakan.</span></div>';
   h+='<div class="grid"><div class="card"><span class="lbl">Jualan belum diagih</span><span class="val">'+rm(d.jualan)+'</span><span class="sub">'+d.bilangan+' rekod · bank '+rm(d.jualanBank)+(d.jualanTunai?' + tunai dah bank-in '+rm(d.jualanTunai):'')+'</span></div>'
    +(d.refund>0?'<div class="card"><span class="lbl">Refund ditolak</span><span class="val amt-out">− '+rm(d.refund)+'</span><span class="sub">Duit dipulangkan kepada pelanggan</span></div>':'')
-   +'<div class="card"><span class="lbl">Kekal di Maybank (duit stok)</span><span class="val" id="agKekal">'+rm(Math.max(0,d.jualan-d.refund-u))+'</span></div><div class="card" style="background:var(--bs)"><span class="lbl">Untung sebenar diagih</span><span class="val" id="agU2" style="color:var(--b)">'+rm(u)+'</span></div></div>'
+   +'<div class="card"><span class="lbl">'+(agMo(d)>0?'Kekal di Maybank':'Kekal di Maybank (duit stok)')+'</span><span class="val" id="agKekal">'+rm(agKekalV(d,u))+'</span></div><div class="card" style="background:var(--bs)"><span class="lbl">Untung sebenar diagih</span><span class="val" id="agU2" style="color:var(--b)">'+rm(u)+'</span></div></div>'
    +(d.tunaiBelumBank>0?'<div class="note n-y">Tunai '+rm(d.tunaiBelumBank)+' belum di-bank-in. Ia akan dikira <b>automatik</b> dalam agihan selepas bank-in ke Maybank direkod (Duit Tunai → Bank-in).</div>':'')
    +'<div class="note n-n">Untung sebenar = '+rm(d.untungKnown)+' (jualan yang ada kos)'+(d.jualanTanpaKos>0?' + anggaran '+d.pelan.margin+'% untuk '+rm(d.jualanTanpaKos)+' jualan tanpa kos':'')+(d.refund>0?' − refund '+rm(d.refund):'')+'.'+(d.jualanTanpaKos>0?' Isi kos di Katalog untuk angka tepat.':'')+'</div>'
    +'<label class="f" style="max-width:320px">Untung sebenar untuk diagih (RM)<input class="inp" type="number" inputmode="decimal" step="0.01" data-in="agU" value="'+esc(A.untung)+'" style="font-size:22px;font-weight:700"></label>'
@@ -1111,7 +1139,7 @@ function agihanHtml(){
    +'<div id="agWarn">'+agWarnHtml(d,u)+'</div>'
    +(d.ocbc&&(d.ocbc.profit||d.ocbc.cukai)?'<div class="note n-n">Dalam OCBC (dari agihan SAFINAH): Profit <b>'+rm(d.ocbc.profit)+'</b> · Cukai <b>'+rm(d.ocbc.cukai)+'</b>'+(d.ocbc.bonusDiambil?' · bonus sudah diambil '+rm(d.ocbc.bonusDiambil):'')+'</div>':'')
    +'<button class="btn p" data-act="agSave" '+(u>0?'':'disabled')+'>'+(A.confirm?'Tekan sekali lagi untuk sahkan':'Sahkan &amp; rekod agihan')+'</button>';
-  return h+bonusHtml(d)+emelAgHtml(d);
+  return h+modalHtml(d)+bonusHtml(d)+emelAgHtml(d);
 }
 function emelAgHtml(d){
   const E=d.emel; if(!E) return '';
@@ -1464,7 +1492,7 @@ function analisisHtml(){
   // risiko
   const K=d.risiko;
   h+='<section class="box"><div class="hd"><h2>Risiko &amp; perhatian</h2></div><div class="anrisk">'
-   +[['Ambilan pemilik',rm(K.ambilan||0),(K.pinjamBaki?'Pendahuluan gaji belum dipotong '+rm(K.pinjamBaki):'Terus dari akaun bisnes')+(K.pelarasan?' · pelarasan '+rm(K.pelarasan):''),(K.ambilan||0)>0||(K.pelarasan||0)>0],['Hutang institusi',rm(K.hutang.jumlah),K.hutang.bil+' invois'+(K.hutang.lewat?' · '+K.hutang.lewat+' lewat 30 hari':''),K.hutang.lewat>0],['Baki Maybank (stok)',rm(K.maybank),'Duit untuk beli kitab',K.maybank<0],['Tunai belum bank-in',rm(K.tunai),'Tidak dikira dalam agihan',K.tunai>0]]
+   +[['Ambilan pemilik',rm(K.ambilan||0),(K.pinjamBaki?'Pendahuluan gaji belum dipotong '+rm(K.pinjamBaki):'Terus dari akaun bisnes')+(K.pelarasan?' · pelarasan '+rm(K.pelarasan):''),(K.ambilan||0)>0||(K.pelarasan||0)>0],['Hutang institusi',rm(K.hutang.jumlah),K.hutang.bil+' invois'+(K.hutang.lewat?' · '+K.hutang.lewat+' lewat 30 hari':''),K.hutang.lewat>0],(K.modalOn?['Baki Muamalat (modal kitab)',rm(K.modal),'Duit untuk beli kitab',K.modal<0]:['Baki Maybank (stok)',rm(K.maybank),'Duit untuk beli kitab',K.maybank<0]),['Tunai belum bank-in',rm(K.tunai),'Tidak dikira dalam agihan',K.tunai>0]]
      .map(x=>'<div class="'+(x[3]?'wr':'')+'"><span class="klbl">'+x[0]+'</span><b>'+x[1]+'</b><span class="sub" style="font-size:12px">'+x[2]+'</span></div>').join('')+'</div></section>';
   h+='<section class="box noprint"><div class="li" style="justify-content:space-between;gap:10px"><div style="flex:1 1 220px"><b style="font-size:14px">Email automatik setiap 1hb, 8 pagi</b><div class="sub" style="font-size:12px">'+(d.emel?'Hidup':'Mati')+' · ke '+esc(d.kepada||'')+'</div></div><button class="btn sm" data-act="anEmel" data-v="uji">Hantar sekarang</button><button class="btn sm" data-act="anEmel" data-v="'+(d.emel?'mati':'hidup')+'">'+(d.emel?'Matikan':'Hidupkan')+'</button></div></section>';
   return h;
@@ -1773,7 +1801,7 @@ function rtPergi(l){ const o=l.opt||{}; if(o.ox) S.ox.tab=o.ox; if(o.txf) S.tx.f
 async function rtSegar(){ try{ S.data.dash=await call('api_dashboard',S.pin); cacheSet('dash',S.data.dash); rp(); }catch(e){} }
 /* ---------- v2.9 Pendahuluan & kebocoran ---------- */
 function bocorHtml(d){ const B=d&&d.bocor; if(!B) return ''; const P=B.pend||{opex:0,gaji:0}, ada=B.jumlah>0;
-  return '<div class="note '+(ada?'n-r':'n-g')+'" style="font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="flex:1 1 240px">'+(ada?'<b>Kebocoran Maybank bulan ini: '+rm(B.jumlah)+'</b> ('+B.bil+' transaksi bukan untuk stok, pos atau agihan)':'<b>✓ Tiada kebocoran Maybank bulan ini</b>')
+  return '<div class="note '+(ada?'n-r':'n-g')+'" style="font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="flex:1 1 240px">'+(ada?'<b>Kebocoran Maybank bulan ini: '+rm(B.jumlah)+'</b> ('+B.bil+' transaksi '+(modalOn()?'bukan untuk agihan':'bukan untuk stok, pos atau agihan')+')':'<b>✓ Tiada kebocoran Maybank bulan ini</b>')
    +(P.opex||P.gaji?'<br>Pendahuluan belum dipotong: '+(P.opex?'OPEX '+rm(P.opex):'')+(P.opex&&P.gaji?' · ':'')+(P.gaji?'gaji '+rm(P.gaji):'')+' — ditolak sendiri pada agihan seterusnya':'')+'</span>'+(ada?'<button class="btn sm" data-act="bocorLihat">Lihat</button>':'')+'</div>'; }
 function pendOpexHtml(d){ const P=d.pend||{opex:0}, F=S.ox.pd;
   let h='<section class="box"><div class="li" style="justify-content:space-between;gap:10px"><div style="flex:1 1 240px"><b style="font-size:14px">Hong Leong tak cukup?</b><div class="sub" style="font-size:12px">Ambil <b>Pendahuluan OPEX</b> dari Maybank — ia dipotong sendiri daripada bahagian OPEX pada agihan seterusnya, jadi duit stok pulih.'+(P.opex?' <b style="color:var(--r)">Belum dipotong: '+rm(P.opex)+'</b>':'')+'</div></div>'+(F?'':'<button class="btn sm" data-act="pdOx">Ambil pendahuluan</button>')+'</div>';
@@ -1785,7 +1813,7 @@ function aliranHtml(d){ const A=d.aliran; if(!A) return ''; const U=d.untung, P=
    +'<div class="li" style="flex-direction:column;align-items:stretch;gap:8px"><span class="klbl">Sepatutnya (ikut Profit First)</span><div class="alseg">'+seg.map(x=>'<i style="width:'+(x[1]/tot*100)+'%;background:'+x[2]+'" title="'+esc(x[0])+' '+rm(x[1])+'"></i>').join('')+'</div><div class="alleg">'+seg.map(x=>'<span><i style="background:'+x[2]+'"></i>'+esc(x[0])+' <b>'+rm(x[1])+'</b></span>').join('')+'</div></div>'
    +'<div class="li" style="flex-direction:column;align-items:stretch;gap:6px"><span class="klbl">Sebenar — duit keluar dari Maybank</span><div class="row between" style="font-size:13px"><span>Duit masuk Maybank</span><b class="amt-in">'+rm(A.masuk)+'</b></div>'
    +A.keluar.map(x=>'<div><div class="row between" style="font-size:13px;flex-wrap:nowrap"><span>'+(x.bocor?'<b style="color:var(--r)">⚠ '+esc(x.k)+'</b>':esc(x.k))+'</span><b>'+rm(x.v)+'</b></div><div class="bar" style="height:6px"><i style="width:'+(x.v/mx*100)+'%;background:'+(x.bocor?'var(--r)':'#94A3B8')+'"></i></div></div>').join('')+'</div>'
-   +'<div class="note '+(A.bocor>0?'n-r':'n-g')+'" style="margin:8px 16px 16px;font-size:13px">'+(A.bocor>0?'<b>Kebocoran '+rm(A.bocor)+'</b> — duit Maybank yang sepatutnya modal stok tetapi keluar untuk perkara lain. Inilah sebab jualan ada tetapi akaun rasa kosong.':'<b>✓ Tiada kebocoran.</b> Maybank hanya digunakan untuk stok, pos dan agihan.')+(A.pend&&(A.pend.opex||A.pend.gaji)?' Pendahuluan belum dipotong: '+rm(A.pend.opex+A.pend.gaji)+'.':'')+'</div></section>'; }
+   +'<div class="note '+(A.bocor>0?'n-r':'n-g')+'" style="margin:8px 16px 16px;font-size:13px">'+(A.bocor>0?'<b>Kebocoran '+rm(A.bocor)+'</b> — duit Maybank '+(modalOn()?'yang keluar bukan melalui agihan':'yang sepatutnya modal stok tetapi keluar untuk perkara lain')+'. Inilah sebab jualan ada tetapi akaun rasa kosong.':'<b>✓ Tiada kebocoran.</b> '+(modalOn()?'Maybank hanya digunakan untuk agihan, refund dan caj bank.':'Maybank hanya digunakan untuk stok, pos dan agihan.')+'')+(A.pend&&(A.pend.opex||A.pend.gaji)?' Pendahuluan belum dipotong: '+rm(A.pend.opex+A.pend.gaji)+'.':'')+'</div></section>'; }
 /* ---------- v3.0 SUSUNAN 16 HALAMAN: halaman berkaitan digabung sebagai tab ---------- */
 const TABS={tunai:['tunai','padan'],opex:['opex','pulang'],laporan:['laporan','analisis','cukai'],pelanggan:['pelanggan','blast','posting','templat'],stok:['stok','hajat','po'],gaji:['gaji','pekerja']};
 const TABPARENT=(function(){ const o={}; Object.keys(TABS).forEach(c=>TABS[c].forEach(x=>{ o[x]=c; })); return o; })();
@@ -1856,7 +1884,7 @@ function ringkasHtml(){
    +'<section class="box" style="flex:1 1 300px"><div class="hd"><h2>Ke mana kos bisnes pergi</h2></div>'+(a.belanjaKat.length?a.belanjaKat.map(x=>'<div class="li" style="flex-direction:column;align-items:stretch;gap:6px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><span>'+esc(x.k)+'</span><b style="white-space:nowrap">'+rm(x.v)+'</b></div><div class="bar" style="height:8px"><i style="width:'+Math.round(x.v/kmax*100)+'%"></i></div></div>').join(''):'<div class="li sub">Tiada belanja direkod.</div>')+'</section>';
   // ke mana duit pergi (agihan)
   const g=a.agihan;
-  const parts=[['Simpanan Profit (OCBC)',g.profit,'#064C7D'],['Duit cukai (OCBC)',g.cukai,'#6B7280'],['Gaji tuan (Bank Islam)',g.gaji,'#15803D'],['Belanja operasi (Hong Leong)',g.opex,'#B45309'],['Modal stok (kekal di Maybank)',Math.max(0,r2c(g.jualan-g.untung)),'#9CA3AF']];
+  const parts=[['Simpanan Profit (OCBC)',g.profit,'#064C7D'],['Duit cukai (OCBC)',g.cukai,'#6B7280'],['Gaji tuan (Bank Islam)',g.gaji,'#15803D'],['Belanja operasi (Hong Leong)',g.opex,'#B45309'],[modalOn()?'Modal kitab (Muamalat)':'Modal stok (kekal di Maybank)',Math.max(0,r2c(g.jualan-g.untung)),'#9CA3AF']];
   const tot=parts.reduce((s,x)=>s+x[1],0)||1;
   h+='<section class="box" style="flex:1 1 300px"><div class="hd"><div><h2>Agihan Profit First dalam tempoh ini</h2><div class="sub">Dari '+g.bil+' agihan Profit First dalam tempoh ini</div></div></div>'
    +(g.bil?'<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin:12px 16px 4px">'+parts.map(x=>'<i style="display:block;width:'+(x[1]/tot*100)+'%;background:'+x[2]+'"></i>').join('')+'</div>'+parts.map(x=>'<div class="li" style="justify-content:space-between;flex-wrap:nowrap;gap:8px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+x[2]+';margin-right:8px"></i>'+x[0]+'</span><b>'+rm(x[1])+'</b></div>').join(''):'<div class="li sub">Belum ada agihan dalam tempoh ini.</div>')+'</section></div>';
@@ -1934,7 +1962,7 @@ function cukaiHtml(){
   // C. Kunci kira-kira
   const K=d.kunci;
   h+='<section class="box"><div class="hd"><div><h2>C. Kunci kira-kira pada 31 Disember '+d.tahun+'</h2><div class="sub ket">Bank Islam (akaun peribadi) tidak dikira</div></div></div>'
-   +ckRow('Aset tetap (nilai baki)',K.asetTetap)+ckRow('Penghutang (invois belum dibayar)',K.penghutang)+ckRow('Stok dagangan',K.stok)+ckRow('Tunai di bank (Maybank, Hong Leong, OCBC)',K.bank)+ckRow('Tunai di tangan',K.tunai)
+   +ckRow('Aset tetap (nilai baki)',K.asetTetap)+ckRow('Penghutang (invois belum dibayar)',K.penghutang)+ckRow('Stok dagangan',K.stok)+ckRow('Tunai di bank (Maybank, Muamalat, Hong Leong, OCBC)',K.bank)+ckRow('Tunai di tangan',K.tunai)
    +ckRow('Jumlah aset',K.jumAset,{b:true})+ckRow('Pinjaman',K.pinjaman,{out:true})+ckRow('Modal pemilik',K.modal,{b:true})
    +'<div class="li sub" style="font-size:12px;flex-direction:column;align-items:flex-start;gap:2px"><b style="color:var(--ink)">Akaun modal</b><span>Modal awal tahun '+rm(K.modalAwal)+' + modal dimasukkan '+rm(K.modalMasuk)+' + untung '+rm(K.untung)+' − ambilan pemilik '+rm(K.ambilan)+' = '+rm(K.modal)+'</span></div></section>';
   // D. Isi maklumat
@@ -2535,7 +2563,7 @@ function stBeliHtml(L,d){
   h+=L.map(r=>'<div class="li" style="flex-direction:column;align-items:stretch;gap:4px"><div class="row between" style="flex-wrap:nowrap;gap:8px;align-items:flex-start"><b style="font-size:14px;flex:1;min-width:0">'+stNama(r)+'</b><span style="white-space:nowrap;text-align:right">'+(r.cad?'<b style="font-size:16px">'+r.cad+'</b> <span class="sub">naskhah</span>':'<span class="sub">tentukan sendiri</span>')+'</span></div>'
     +'<div class="row" style="gap:6px">'+stTagStok(r)+'<span class="tag t-b">'+esc(r.b)+'</span>'+stMintaTag(r,d)+'</div>'
     +'<span class="sub" style="font-size:12px">Terjual 6 bulan: <b>'+r.q180+'</b> · 3 bulan: '+r.q90+(r.a?' · terakhir '+esc(tglTxt(r.a)):'')+(!r.q180&&r.w?' · Wasep.me rekod '+r.w+' terjual (sebelum SAFINAH)':'')+(r.k>0?' · kos '+rm(r.k):'')+'</span></div>').join('');
-  return h+'</section><div class="note n-n ket" style="font-size:13px">Tekan <b>Salin senarai</b>, kemudian tampal dalam WhatsApp kepada pembekal di Mesir. Ubah bilangan ikut bajet Maybank (duit modal stok).</div>';
+  return h+'</section><div class="note n-n ket" style="font-size:13px">Tekan <b>Salin senarai</b>, kemudian tampal dalam WhatsApp kepada pembekal di Mesir. Ubah bilangan ikut bajet '+(modalOn()?'Muamalat (Akaun Modal)':'Maybank (duit modal stok)')+'.</div>';
 }
 function stMatiHtml(L,d){
   L=L.slice().sort((a,b)=>b.nilai-a.nilai||b.s-a.s);
@@ -3589,7 +3617,7 @@ function beliHtml(){
       return '<button class="li arow" data-act="blOpen" data-id="'+esc(b.id)+'" style="background:'+(on?'#F5F9FD':'#fff')+'"><span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:14px">'+esc(b.pembekal)+'</b><span class="sub" style="font-size:13px">'+esc(tglTxt(b.tarikh))+' · '+b.items.length+' judul · '+blQ(b.items)+' naskhah</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b>'+rm(b.rm)+'</b><span class="sub" style="font-size:12px">'+b.le.toLocaleString('en-MY')+' LE</span><span class="tag '+(BL_TAG[b.status]||'t-n')+'">'+esc(b.status)+'</span></span></button>'
        +(on?'<div class="li" style="flex-direction:column;align-items:stretch;gap:10px;background:#FAFCFE"><div class="tbl"><table style="min-width:0"><thead><tr><th>Judul</th><th style="text-align:right">Kuantiti</th><th style="text-align:right">Harga LE</th><th style="text-align:right">Jumlah LE</th></tr></thead><tbody>'+b.items.map(i=>{ const hj=d.hajat[String(i.judul).toUpperCase().replace(/[^A-Z0-9 ]/g,'').replace(/\s+/g,' ').trim()]; return '<tr><td>'+esc(i.judul)+(hj?' <span class="tag t-a">'+hj+' hajat</span>':'')+'</td><td style="text-align:right">'+i.q+'</td><td style="text-align:right">'+i.le+'</td><td style="text-align:right">'+(i.q*i.le).toLocaleString('en-MY')+'</td></tr>'; }).join('')+'</tbody></table></div>'
          +'<div class="sub" style="font-size:13px">Kadar '+b.kadar+' LE = RM1 · dicatat oleh '+esc(b.oleh)+(b.kargo?' · dalam kargo':'')+(b.sampai?' · sampai '+esc(tglTxt(b.sampai)):'')+(b.catatan?' · '+esc(b.catatan):'')+'</div>'
-         +'<div class="row" style="gap:8px">'+(b.status==='Dah bayar'?'<button class="btn sm" data-act="blEdit" data-id="'+esc(b.id)+'">Ubah</button>':'')+(!b.dibayar&&isOwner()?(S.bl.bayarB===b.id?'<div class="row" style="gap:8px;align-items:flex-end;flex:1 1 100%"><label class="f" style="flex:1 1 140px">Jumlah dibayar (RM)<input class="inp" inputmode="decimal" data-in="blByRm" value="'+esc(S.bl.bayarRm!=null?S.bl.bayarRm:b.rm)+'"></label><button class="btn sm p" data-act="blBayarSah" data-id="'+esc(b.id)+'">Sahkan bayar (Maybank)</button><button class="btn sm" data-act="blBayarBatal">Batal</button></div>':'<button class="btn sm p" data-act="blBayar" data-id="'+esc(b.id)+'">Rekod bayaran ejen (Maybank)</button>'):(b.dibayar?'<span class="tag t-g">Bayaran ejen direkod</span>':''))+'</div></div>':''); }).join(''):'<div class="li sub">Belum ada pesanan. Tekan "+ Pesanan baru".</div>')+'</section>';
+         +'<div class="row" style="gap:8px">'+(b.status==='Dah bayar'?'<button class="btn sm" data-act="blEdit" data-id="'+esc(b.id)+'">Ubah</button>':'')+(!b.dibayar&&isOwner()?(S.bl.bayarB===b.id?'<div class="row" style="gap:8px;align-items:flex-end;flex:1 1 100%"><label class="f" style="flex:1 1 140px">Jumlah dibayar (RM)<input class="inp" inputmode="decimal" data-in="blByRm" value="'+esc(S.bl.bayarRm!=null?S.bl.bayarRm:b.rm)+'"></label><button class="btn sm p" data-act="blBayarSah" data-id="'+esc(b.id)+'">Sahkan bayar (Maybank)</button><button class="btn sm" data-act="blBayarBatal">Batal</button></div>':'<button class="btn sm p" data-act="blBayar" data-id="'+esc(b.id)+'">Rekod bayaran ejen ('+bankStokF()+')</button>'):(b.dibayar?'<span class="tag t-g">Bayaran ejen direkod</span>':''))+'</div></div>':''); }).join(''):'<div class="li sub">Belum ada pesanan. Tekan "+ Pesanan baru".</div>')+'</section>';
   } else {
     h+='<section class="box">'+(d.kargo.length?d.kargo.map(k=>{ const on=B.open===k.id, ps=d.beli.filter(b=>b.kargo===k.id);
       return '<button class="li arow" data-act="blOpen" data-id="'+esc(k.id)+'" style="background:'+(on?'#F5F9FD':'#fff')+'"><span style="flex:1;min-width:0;display:flex;flex-direction:column"><b style="font-size:14px">'+esc(k.pembawa)+'</b><span class="sub" style="font-size:13px">Berlepas '+esc(tglTxt(k.berlepas))+' · '+k.berat+' kg · '+ps.length+' pesanan</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px"><b>'+rm(k.kosJumlah)+'</b><span class="tag '+(BL_TAG[k.status]||'t-n')+'">'+esc(k.status)+'</span></span></button>'
@@ -3605,7 +3633,7 @@ function kargoDetail(k,ps,d){
   if(S.user&&S.user.role!=='staf') h+='<div class="row" style="gap:8px"><button class="btn sm" data-act="blKUbah" data-id="'+esc(k.id)+'">Ubah kargo</button></div>';
   const txOk=k.tx.pembawa||!(k.kosPembawa>0);
   const KB=[['pembawa','Pembawa ('+k.berat+' kg)',k.kosPembawa],['lalamove','Lalamove',k.lalamove],['jt','J&amp;T',k.jt]].filter(x=>x[2]>0);
-  if(KB.length) h+='<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">Bayaran kargo</b><div class="sub" style="font-size:12px">Tekan pada hari tuan betul-betul bayar — direkod sebagai Duit Keluar Maybank (duit stok) bertarikh hari itu.</div>'
+  if(KB.length) h+='<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">Bayaran kargo</b><div class="sub" style="font-size:12px">Tekan pada hari tuan betul-betul bayar — direkod sebagai Duit Keluar '+bankStokF()+' (duit stok) bertarikh hari itu.</div>'
    +KB.map(x=>{ const dah=!!k.tx[x[0]], sure=S.bl.sureB===k.id+x[0], by=k.bayar&&k.bayar[x[0]]!=null?k.bayar[x[0]]:null, lain=dah&&by!=null&&Math.abs(by-x[2])>=0.01;
      return '<div class="row between" style="gap:8px;flex-wrap:nowrap;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff"><span style="min-width:0"><b style="font-size:13.5px">'+x[1]+'</b><span class="sub" style="display:block;font-size:12px">'+rm(x[2])+'</span></span>'
       +(dah?(lain?'<span class="tag t-a">Dibayar '+rm(by)+' · tekan Ubah kargo</span>':'<span class="tag t-g">✓ Dah dibayar</span>'):(isOwner()?'<button class="btn sm '+(sure?'p':'g')+'" data-act="blKBayar" data-id="'+esc(k.id)+'" data-a="'+x[0]+'">'+(sure?'Pasti? Tekan lagi':'Bayar '+rm(x[2]))+'</button>':'<span class="tag t-a">Belum dibayar</span>'))+'</div>'; }).join('')+'</div>';
@@ -3642,7 +3670,7 @@ function beliForm(e,d){
    +'<button class="btn sm" style="align-self:flex-start" data-act="blAddI">+ Tambah judul</button><div class="sub ket" style="font-size:13px">SOP: kitab laris 10 naskhah · kitab biasa / belum pasti 1–3 naskhah. Hajat pelanggan untuk judul ini akan ditanda "Dah order".</div></div>'
    +'<div class="note n-n row between" id="blTot">'+blTotHtml(e)+'</div>'
    +'<label class="f">Catatan<input class="inp" data-in="blE" data-k="catatan" value="'+esc(e.catatan||'')+'"></label>'
-   +(isOwner()&&!e.dibayar?'<label class="chk"><input type="checkbox" data-in="blBy" '+(e.rekodBayar?'checked':'')+'><span>Rekod bayaran ejen sebagai Duit Keluar dari Maybank</span></label>':'')
+   +(isOwner()&&!e.dibayar?'<label class="chk"><input type="checkbox" data-in="blBy" '+(e.rekodBayar?'checked':'')+'><span>Rekod bayaran ejen sebagai Duit Keluar dari '+bankStokF()+'</span></label>':'')
    +'<div class="row"><button class="btn p" style="flex:1" data-act="blSave">Simpan pesanan</button><button class="btn" data-act="blCancel">Batal</button></div></section>';
 }
 /* ---------- v3.9.2 ubah kargo + harga pukal ---------- */
@@ -3664,7 +3692,7 @@ function kargoForm(e,d){
    +'<div id="blKInfo" class="sub" style="font-size:13px">'+kargoInfo(e)+'</div>'+(e.id?'<div id="blKBz">'+kargoBezaHtml(e)+'</div>':'')
    +'<div style="display:flex;flex-direction:column;gap:6px"><b style="font-size:14px">Pesanan dalam kargo ini</b>'+(boleh.length?boleh.map(b=>'<label class="chk"><input type="checkbox" data-in="blKB" data-id="'+esc(b.id)+'" '+(e.beliIds.indexOf(b.id)>-1?'checked':'')+'><span>'+esc(b.pembekal)+' · '+esc(tglTxt(b.tarikh))+' · '+blQ(b.items)+' naskhah</span></label>').join(''):'<div class="sub">Tiada pesanan berstatus "Dah bayar".</div>')+'</div>'
    +'<label class="f">Catatan<input class="inp" data-in="blK" data-k="catatan" value="'+esc(e.catatan||'')+'"></label>'
-   +(isOwner()?'<label class="chk"><input type="checkbox" data-in="blKBy" '+(e.rekodBayar?'checked':'')+'><span>Rekod bayaran pembawa, Lalamove &amp; J&amp;T sebagai Duit Keluar dari Maybank</span></label>':'')
+   +(isOwner()?'<label class="chk"><input type="checkbox" data-in="blKBy" '+(e.rekodBayar?'checked':'')+'><span>Rekod bayaran pembawa, Lalamove &amp; J&amp;T sebagai Duit Keluar dari '+bankStokF()+'</span></label>':'')
    +'<div class="row"><button class="btn p" style="flex:1" data-act="blKSave">Simpan kargo</button><button class="btn" data-act="blCancel">Batal</button></div></section>';
 }
 const ACT_BL = {
@@ -3770,7 +3798,7 @@ function tugasList(d){
   if(role==='pemilik'){
     L.push(['sah','Sahkan duit pelanggan benar-benar masuk Maybank','go','tunai']);
     if(hari===10||hari===25){ L.push(['imp','Import SalesReport Wasep.me ke SAFINAH','go','imp']); L.push(['agih','Buat agihan Profit First','go','agihan']); }
-    if(hari===25) L.push(['padan','Padankan baki SAFINAH dengan 4 akaun bank','go','tunai']);
+    if(hari===25) L.push(['padan','Padankan baki SAFINAH dengan '+(modalOn()?5:4)+' akaun bank','go','tunai']);
     if(hari===25&&[3,6,9,12].indexOf(+p[1])>-1) L.push(['bonus','Akhir suku: ambil bonus 50% baki Profit (OCBC → Bank Islam)','go','agihan']);
     ((d&&d.opex&&d.opex.tetap)||[]).forEach(t=>L.push(['kt'+t.id,(t.status==='lewat'?'Lewat bayar: ':'Bayar sebelum '+t.hari+'hb: ')+t.nama+' ('+rm(t.jumlah)+')','go','opex',1]));
     if(d&&d.opex&&d.opex.amaran.length) L.push(['oxa','Belanja hampir/lebih bajet: '+d.opex.amaran.map(a=>a.k+' '+a.pct+'%').join(', '),'go','opex',1]);
@@ -3851,7 +3879,7 @@ const ACT = {
   async bankinSave(){ const v=$('bankinAmt').value; try{ await run(call('api_saveTx',S.pin,{jenis:'pindahan',jumlah:v,bank:'Tunai',bankKe:'Maybank',kategori:'Bank-in tunai',tarikh:S.boot.today})); S.bkOpen=false; toast('Bank-in direkod'); go('utama'); }catch(e){} },
   rekodTab(el){ S.R=newRekod(el.dataset.t); if(S.page!=='rekod'){ S.page='rekod'; render(); } else repaint(); },
   setR(el){ S.R[el.dataset.k]=el.dataset.v; repaint(); },
-  setCat(el){ const R=S.R; R.kategori=el.dataset.v; const c=S.boot.outCats.find(x=>x.k===R.kategori); R.bank=R.tab==='keluar'?(c?c.bank:''):'Maybank'; repaint(); },
+  setCat(el){ const R=S.R; R.kategori=el.dataset.v; const c=S.boot.outCats.find(x=>x.k===R.kategori); R.bank=R.tab==='keluar'?(c?c.bank:''):(R.kategori==='Modal pemilik'&&modalOn()?'Muamalat':'Maybank'); repaint(); },
   qty(el){ const R=S.R, j=el.dataset.j; R.items[j]=Math.max(0,(R.items[j]||0)+Number(el.dataset.d)); repaint(); },
   addExtra(){ const j=$('exJ').value.trim(), hgt=Number($('exH').value), q=Number($('exQ').value)||1; if(!j||!(hgt>0)) return toast('Isi judul dan harga'); S.R.extra.push({judul:j,harga:hgt,q}); repaint(); },
   delExtra(el){ S.R.extra.splice(+el.dataset.i,1); repaint(); },
@@ -3955,7 +3983,12 @@ const ACT = {
   async emUji(){ try{ const r=await run(call('api_emelAgihan',S.pin,'uji')); S.data.ag.emel=r; toast('Email contoh dihantar ke '+r.kepada); openView('<article class="slip">'+r.html+'</article>',''); rp(); }catch(e){} },
   async emTukar(el){ try{ S.data.ag.emel=await run(call('api_emelAgihan',S.pin,el.dataset.v)); toast(el.dataset.v==='hidup'?'Email automatik dihidupkan':'Email automatik dimatikan'); rp(); }catch(e){} },
   async agBonus(){ const A=S.ag; if(!A.bConfirm){ A.bConfirm=true; repaint(); return; } try{ A.bDone=await run(call('api_saveBonus',S.pin,A.bonus)); repaint(); }catch(e){ A.bConfirm=false; } },
-  async agSave(){ const A=S.ag; if(!A.confirm){ A.confirm=true; repaint(); return; } try{ A.done=await run(call('api_saveAgihan',S.pin,A.untung)); repaint(); }catch(e){ A.confirm=false; } },
+  mdArah(el){ const F=S.ag.md||(S.ag.md={}); F.arah=el.dataset.v; F.pasti=false; rp(); },
+  async mdMula(){ const F=S.ag.md||(S.ag.md={}); if(!F.mulaPasti){ F.mulaPasti=true; rp(); return; } F.mulaPasti=false; try{ const r=await run(call('api_modal',S.pin,{op:'mula'})); await mdReload(r); toast('Akaun Modal aktif ✓'); }catch(e){ rp(); } },
+  async mdHenti(){ const F=S.ag.md||(S.ag.md={}); if(!F.hentiPasti){ F.hentiPasti=true; rp(); return; } F.hentiPasti=false; try{ const r=await run(call('api_modal',S.pin,{op:'henti'})); await mdReload(r); toast('Akaun Modal dihentikan'); }catch(e){ rp(); } },
+  async mdPindah(){ const F=S.ag.md||(S.ag.md={}); if(!(Number(F.j)>0)){ toast('Isi jumlah pindahan.'); return; } if(!F.pasti){ F.pasti=true; rp(); return; } F.pasti=false;
+    try{ const r=await run(call('api_modal',S.pin,{op:'pindah',jumlah:F.j,arah:F.arah||'masuk',ket:F.ket||''})); S.ag.md={j:'',arah:'masuk',ket:''}; await mdReload(r); toast('Pindahan modal direkod ✓'); }catch(e){ rp(); } },
+  async agSave(){ const A=S.ag; if(!A.confirm){ A.confirm=true; repaint(); return; } try{ A.done=await run(call('api_saveAgihan',S.pin,A.untung,agMo(S.data.ag))); repaint(); }catch(e){ A.confirm=false; } },
   katNew(){ S.kat.edit={baru:true,judul:'',le:'',berat:'',hargaJual:'',kos:0,asal:S.kat.asalAkhir||'Mesir',rm:'',hantar:''}; repaint(); window.scrollTo(0,0); },
   katHampirOk(){ const e=S.kat.edit; if(!e) return; e.hampirOk=true; katSamaSegar(); },
   async katGunaSama(el){ const e=S.kat.edit, j=el.dataset.j; if(!e) return;
@@ -4516,14 +4549,14 @@ function ukTunai(d){
   return '<section class="ukt '+st[2]+'"><div class="row between" style="gap:8px"><span class="klbl">Keadaan tunai bisnes</span><span class="tag '+st[1]+'">'+st[0]+'</span></div>'
    +'<div class="big" style="color:'+(T.mula<0?'var(--r)':'var(--dk)')+'">'+rm(T.mula)+'</div>'
    +'<div class="ln"><i>'+ic35('x_trend',16)+'</i><span>'+(T.merah?'<b style="color:var(--r)">Dijangka jatuh bawah RM0 pada minggu '+T.merah.w+' ('+esc(tglTxt(T.merah.tarikh))+').</b> Tangguh belanja besar atau kutip hutang dulu.':'Paling rendah dalam 13 minggu: <b>'+rm(T.rendah.baki)+'</b> (minggu '+T.rendah.w+')')+'</span></div>'
-   +'<div class="ln"><i>'+(bocor?ic35('x_amaran',16,'var(--r)'):ic35('x_ok',16,'var(--g)'))+'</i><span>'+(bocor?'<b style="color:var(--r)">Kebocoran Maybank '+rm(B.jumlah)+'</b> — '+B.bil+' transaksi bukan stok/pos/agihan':'Tiada kebocoran Maybank bulan ini')+(P.opex||P.gaji?'<br><span class="sub">Pendahuluan belum dipotong: '+rm((P.opex||0)+(P.gaji||0))+'</span>':'')+'</span></div>'
+   +'<div class="ln"><i>'+(bocor?ic35('x_amaran',16,'var(--r)'):ic35('x_ok',16,'var(--g)'))+'</i><span>'+(bocor?'<b style="color:var(--r)">Kebocoran Maybank '+rm(B.jumlah)+'</b> — '+B.bil+' transaksi '+(modalOn()?'bukan agihan':'bukan stok/pos/agihan'):'Tiada kebocoran Maybank bulan ini')+(P.opex||P.gaji?'<br><span class="sub">Pendahuluan belum dipotong: '+rm((P.opex||0)+(P.gaji||0))+'</span>':'')+'</span></div>'
    +'<div class="bpair" style="max-width:460px">'+(bocor?'<button class="btn sm" data-act="bocorLihat">Lihat kebocoran</button>':'<button class="btn sm" data-act="go" data-p="tunai">Aliran tunai</button>')+'<button class="btn sm" data-act="ukGraf">'+(S.ukG?'Tutup ramalan':'Ramalan tunai')+'</button></div>'
    +(S.ukG?'<div style="border-top:1px solid var(--line);padding-top:10px">'+ukGrafIsi(T)+'</div>':'')+'</section>';
 }
 function ukGrafIsi(T){
   return c7Graf(T)+'<div class="c7l" style="margin-top:6px"><span>Minggu ke-13<small>'+esc(tglTxt(T.minggu[12].tarikh))+'</small></span><b style="color:'+(T.minggu[12].baki<0?'var(--r)':'var(--dk)')+'">'+rm(T.minggu[12].baki)+'</b></div>'
    +'<div class="c7d" style="margin-top:8px">'+T.minggu.map(x=>'<span>M'+x.w+'</span><span class="sub" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(tglTxt(x.tarikh))+(x.nota.length?' · '+esc(x.nota.join(', ')):'')+'</span><b style="color:'+(x.baki<0?'var(--r)':'var(--dk)')+'">'+rm(x.baki)+'</b>').join('')+'</div>'
-   +'<div class="sub" style="font-size:11.5px;line-height:1.5;margin-top:6px">Anggaran: tunai Maybank, Hong Leong, OCBC &amp; laci + purata aliran '+T.mgSejarah+' minggu lepas ('+(T.purata>=0?'+':'')+rm(T.purata)+'/minggu) + invois institusi − kos tahunan &amp; bajet event. Bank Islam (gaji tuan) tidak dikira.</div>';
+   +'<div class="sub" style="font-size:11.5px;line-height:1.5;margin-top:6px">Anggaran: tunai Maybank, Muamalat, Hong Leong, OCBC &amp; laci + purata aliran '+T.mgSejarah+' minggu lepas ('+(T.purata>=0?'+':'')+rm(T.purata)+'/minggu) + invois institusi − kos tahunan &amp; bajet event. Bank Islam (gaji tuan) tidak dikira.</div>';
 }
 
 function ukFokus(d){
@@ -4607,12 +4640,13 @@ Object.assign(ICON,IC35);
 function ic35(k,s,warna){ return '<span class="ic35" aria-hidden="true"'+(warna?' style="color:'+warna+'"':'')+'>'+ico(k,s||20)+'</span>'; }
 const POT35={
   'Maybank':['#F5B301','Duit stok','Semua jualan masuk sini. Keluar hanya untuk beli kitab, kargo, pos & refund.'],
+  'Muamalat':['#0F766E','Modal kitab','Duit beli kitab, kilo & pos. Diisi setiap agihan (kos kitab yang terjual).'],
   'Hong Leong':['#1E3A8A','Belanja operasi','Sewa, minyak, makan, upah staf, bil, cetak & iklan.'],
   'OCBC':['#DC2626','Profit & Cukai','Simpanan untung dan cukai. Jangan guna untuk belanja.'],
   'Bank Islam':['#7C2D6B','Gaji pemilik','Gaji Pengurus Utama ikut Profit First.'],
   'Tunai':['#15803D','Duit laci','Tunai di kedai / event. Bank-in ke Maybank setiap 2–3 hari.']
 };
-function pot35(b,act,on){ const p=POT35[b]||['#64748B',b,'']; const tag=act?'button':'div';
+function pot35(b,act,on){ if(b==='Maybank'&&typeof modalOn==='function'){ POT35.Maybank[1]=modalOn()?'Duit jualan':'Duit stok'; POT35.Maybank[2]=modalOn()?'Semua jualan masuk sini. Keluar hanya untuk agihan, refund & caj bank.':'Semua jualan masuk sini. Keluar hanya untuk beli kitab, kargo, pos & refund.'; } const p=POT35[b]||['#64748B',b,'']; const tag=act?'button':'div';
   return '<'+tag+' class="pot'+(on?' on':'')+'"'+(act?' '+act:'')+'><i style="background:'+p[0]+'"></i><span style="min-width:0"><b>'+esc(b)+' · '+esc(p[1])+'</b><small>'+esc(p[2])+'</small></span></'+tag+'>'; }
 /* jenis bayaran: [kunci, emoji, label, kategori, bank, contoh, kategori laci, prefix?] */
 const JB35=[
@@ -4649,6 +4683,7 @@ function mBuka35(m,laci){ S.M=mBaru35(m); const ev=evKini35(); if(m==='bayar'&&e
 function rekodSegar35(R){ return !R||(!R.done&&R.tab==='jualan'&&R.step===1&&!R.program&&!Object.keys(R.items||{}).some(k=>R.items[k]>0)); }
 function mJenis35(){ const M=S.M; return M.m==='terima'?JT35.find(x=>x[0]===M.j):JB35.find(x=>x[0]===M.j); }
 function mudahHtml(){
+  modalSync();
   const M=S.M, own=isOwner(), ev=evKini35();
   let h='<style>'+UX35_CSS+'</style>';
   if(M.done){
@@ -4701,7 +4736,7 @@ function mudahHtml(){
     h+='</div>';
     if(ev) h+=(M.prog?'<div class="note n-n row between" style="font-size:13px;gap:8px"><span>Kos ini untuk event <b>'+esc(ev.nama)+'</b> ✓</span>'+(M.laci?'':'<button class="ux-lnk" data-act="mProg" data-v="">Bukan untuk event</button>')+'</div>'
       :'<button class="ux-lnk" data-act="mProg" data-v="'+esc(ev.id)+'">+ Kira sebagai kos event '+esc(ev.nama)+'</button>');
-  } else h+='<div class="f" style="gap:8px"><b style="font-size:14px">Masuk ke</b>'+pot35('Maybank','',true)+'</div>';
+  } else h+='<div class="f" style="gap:8px"><b style="font-size:14px">Masuk ke</b>'+pot35(mTerimaBank(j),'',true)+'</div>';
   h+='<label class="f">Tarikh<input class="inp" type="date" data-in="mIn" data-k="tarikh" value="'+esc(M.tarikh)+'"></label>'
    +'<label class="f">Catatan <span class="sub" style="font-weight:400">(tidak wajib)</span><input class="inp" data-in="mIn" data-k="ket" value="'+esc(M.ket)+'" placeholder="'+esc(j[5])+'"></label>'
    +(M.laci?'':'<label class="f">'+(M.m==='bayar'?'Snap resit':'Bukti bayaran')+' <span class="sub ket" style="font-weight:400">(tanpa resit, rekod ditanda "perlu semak")</span><input class="inp" type="file" accept="image/*,application/pdf" capture="environment" data-in="mResit" style="padding-top:10px"></label>'+(M.resitName?'<div class="sub">✓ '+esc(M.resitName)+'</div>':''))
@@ -4717,7 +4752,7 @@ async function mSimpan35(){
   const rows=[], cid='C'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   let fn='api_saveTx', args=null, rec=null;
   if(M.m==='bankin'){ rec={jenis:'pindahan',jumlah:jml,bank:'Tunai',bankKe:'Maybank',kategori:'Bank-in tunai',tarikh:M.tarikh,cid}; rows.push(['Jenis','Bank-in tunai'],['Jumlah',rm(jml)],['Dari → Ke','Tunai → Maybank']); }
-  else if(M.m==='terima'){ rec={jenis:'masuk',tarikh:M.tarikh,jumlah:jml,kategori:j[3],bank:'Maybank',keterangan:M.ket||j[2],resit:M.resit,cid}; rows.push(['Jenis',esc(j[2])],['Jumlah',rm(jml)],['Masuk ke','Maybank · Duit stok']); }
+  else if(M.m==='terima'){ rec={jenis:'masuk',tarikh:M.tarikh,jumlah:jml,kategori:j[3],bank:mTerimaBank(j),keterangan:M.ket||j[2],resit:M.resit,cid}; rows.push(['Jenis',esc(j[2])],['Jumlah',rm(jml)],['Masuk ke',esc(mTerimaBank(j))+' · '+esc((POT35[mTerimaBank(j)]||['',''])[1])]); }
   else if(M.laci&&ev&&laciOk35()){ fn='api_belanjaLaci'; const sama=j[6]===j[2]; args=[ev.id,{tarikh:M.tarikh,jumlah:jml,kat:j[6],ket:(sama?'':j[2])+(M.ket?(sama?'':': ')+M.ket:'')},String(M.tarikh).slice(0,7)]; rows.push(['Untuk',esc(j[2])],['Jumlah',rm(jml)],['Dibayar guna','Duit laci event'],['Event',esc(ev.nama)]); }
   else { const bank=M.bank||j[4]; rec={jenis:'keluar',tarikh:M.tarikh,jumlah:jml,kategori:j[3],bank:bank,keterangan:(j[7]?j[2]+(M.ket?' — '+M.ket:''):(M.ket||j[2])),resit:M.resit,cid}; if(M.prog) rec.program=M.prog;
     rows.push(['Untuk',esc(j[2])],['Jumlah',rm(jml)],['Dibayar dari',esc(bank)+' · '+esc((POT35[bank]||['',''])[1])]); if(M.prog&&ev) rows.push(['Event',esc(ev.nama)]); }
@@ -4766,7 +4801,7 @@ function orKad35(){
 function sheet35(){
   const k=S.ux.sheet; if(!k) return '';
   let h='';
-  if(k==='pot') h='<h2>5 akaun duit SAFINAH</h2><div class="sub">HPR guna Profit First: setiap akaun ada satu tugas sahaja.</div>'+['Maybank','Hong Leong','OCBC','Bank Islam','Tunai'].map(b=>pot35(b)).join('')
+  if(k==='pot') h='<h2>'+(modalOn()?6:5)+' akaun duit SAFINAH</h2><div class="sub">HPR guna Profit First: setiap akaun ada satu tugas sahaja.</div>'+['Maybank'].concat(modalOn()?['Muamalat']:[]).concat(['Hong Leong','OCBC','Bank Islam','Tunai']).map(b=>pot35(b)).join('')
     +'<div class="note n-n" style="font-size:13px">Tak pasti guna akaun mana? Tekan <b>Rekod → "Saya bayar sesuatu"</b>. SAFINAH pilih akaun yang betul sendiri.</div>';
   if(k==='sop') h='<h2>SOP tutup kedai malam event</h2><div class="sub">Buat setiap malam sebelum balik. Ikut tertib.</div>'+SOP35.map((s,i)=>'<div class="li" style="gap:12px;align-items:flex-start"><b style="flex:none;width:26px;height:26px;border-radius:50%;background:var(--b);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px">'+(i+1)+'</b><span><b style="font-size:14px">'+esc(s[1])+'</b><span class="sub" style="display:block;font-size:13px">'+esc(s[2])+'</span></span></div>').join('')
     +'<div class="note n-y" style="font-size:13px">Belanja kecil guna duit laci? Rekod segera: <b>Belanja duit laci</b> di kad Mode Event.</div>';
@@ -5450,6 +5485,7 @@ const IN = {
   kq(el){ S.kat.q=el.value; refocus('[data-in="kq"]',el); },
   jumlah(el){ S.R.jumlah=el.value; }, telefon(el){ S.R.telefon=el.value; }, tarikh(el){ S.R.tarikh=el.value; }, keterangan(el){ S.R.keterangan=el.value; }, diskaun(el){ S.R.diskaun=el.value; const w=$('diskWarn'); if(w) w.innerHTML=diskaunWarn(rekodItems(),S.R); },
   agU(el){ S.ag.untung=el.value; S.ag.confirm=false; agRefresh(); },
+  mdF(el){ const F=S.ag.md||(S.ag.md={}); F[el.dataset.k]=el.value; if(F.pasti){ F.pasti=false; const b=document.querySelector('[data-act="mdPindah"]'); if(b) b.textContent='Rekod pindahan modal'; } },
   agB(el){ S.ag.bonus=el.value; S.ag.bConfirm=false; const b=document.querySelector('[data-act="agBonus"]'), x=Number(el.value)||0, p=Number(S.data.ag.ocbc&&S.data.ag.ocbc.profit)||0; if(b){ b.disabled=!(x>0&&x<=p+0.01); b.textContent='Rekod bonus OCBC → Bank Islam'; } },
   plQ(el){ S.pl.q=el.value; S.pl.lim=50; S.pl.pk=null; plList(); },
   pmI(el){ const P=pmState(), g=el.dataset.g; if(g) P[g][el.dataset.k]=el.value; else P[el.dataset.k]=el.value; pmRefresh(); },
