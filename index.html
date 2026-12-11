@@ -445,12 +445,12 @@ const ICON = {
   templat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
   sop:'<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>'
 };
-const PAGES_OWNER = [['modul','Tetapan Modul'],['utama','Utama'],['tunai','Aliran Tunai'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['templat','Jawapan Pantas'],['laporan','Laporan'],['cukai','Laporan Cukai'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['gaji','Gaji & Slip'],['pekerja','Pekerja'],['imp','Import Wasep.me'],['agihan','Agihan'],['opex','Pantau OPEX'],['analisis','Analisis Bulanan'],['padan','Padanan Bank'],['pulang','Pulang Modal'],['katalog','Katalog'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['posting','Posting Medsos'],['diri','Pembangunan Diri']];
+const PAGES_OWNER = [['modul','Tetapan Modul'],['utama','Utama'],['tunai','Aliran Tunai'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['laporan','Laporan'],['cukai','Laporan Cukai'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['gaji','Gaji & Slip'],['pekerja','Pekerja'],['imp','Import Wasep.me'],['agihan','Agihan'],['opex','Pantau OPEX'],['analisis','Analisis Bulanan'],['padan','Padanan Bank'],['pulang','Pulang Modal'],['katalog','Katalog'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['posting','Posting Medsos'],['diri','Pembangunan Diri']];
 const BNAV_OWNER = [['utama'],['tunai'],['rekod'],['laporan'],['lagi']];
-const APP_VERSI='4.0.3';
-const PAGES_STAF = [['utama','Utama'],['rekod','Rekod'],['hajat','Hajat'],['templat','Jawapan Pantas']];
+const APP_VERSI='4.0.4';
+const PAGES_STAF = [['utama','Utama'],['rekod','Rekod'],['hajat','Hajat']];
 const PAGES_KONTEN = [['utama','Utama'],['posting','Posting Medsos']];
-const PAGES_OPS = [['utama','Utama'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['templat','Jawapan Pantas'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['imp','Import Wasep.me'],['katalog','Katalog & Harga'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['posting','Posting Medsos']];
+const PAGES_OPS = [['utama','Utama'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['imp','Import Wasep.me'],['katalog','Katalog & Harga'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['posting','Posting Medsos']];
 const BNAV_OPS = [['utama'],['rekod'],['kalendar'],['lagi']];
 /* ---------- v2.7 CARI PANTAS (Ctrl+K / ikon kanta) & tindakan pantas ---------- */
 const CARI_KATA={modul:'tetapan modul hidup mati sorok menu ringkas',padan:'padanan penyata bank pdf maybank tercicir reconcile bocor ambilan',analisis:'analisis bulanan laporan ai profit first skor cashflow aliran tunai nasihat langkah',tunai:'baki bank transaksi aliran duit masuk keluar maybank hong leong ocbc bank islam semak',agihan:'profit first agihan bahagi 10hb 25hb bonus',opex:'opex belanja bajet bil tetap kos tahunan insurans raya hong leong',pulang:'breakeven pulang modal sasaran event seminar',laporan:'untung rugi p&l laporan graf ringkasan pengasas',cukai:'cukai lhdn borang b tahunan',rekod:'rekod jualan belanja resit',imp:'import wasep salesreport',pelanggan:'pelanggan crm customer whatsapp',blast:'blast whatsapp mesej pukal',posting:'posting medsos media sosial threads facebook konten ai gemini tontonan muqaddimah',invois:'invois hutang sebut harga zakat majlis agama institusi',hajat:'hajat pre-order tempahan',po:'pre-order po kaherah maarad pesta buku pbakl musim tempahan deposit baki refund bagasi kargo senarai beli',templat:'jawapan pantas templat whatsapp',katalog:'katalog harga kos kitab',stok:'stok kitab laris mati',beli:'beli kargo mesir pembelian',kalendar:'kalendar program event pameran kuliah',gaji:'gaji slip payroll',pekerja:'pekerja staf',surat:'surat rasmi',diri:'peribadi diri resume galeri jadual hutang'};
@@ -502,7 +502,7 @@ function crumbTxt(){ const g=groupOf(S.page); if(!g||g.id==='g-utama') return ''
 function navBuka(g,cur){ const v=S.navOpen[g.id]; return v===undefined?!!(cur&&cur.id===g.id):v; }
 function isOwner(){ return S.user&&S.user.role==='pemilik'; }
 /* Menu digabung ikut kumpulan (v1.4): 5 menu utama, sub-feature dalam tab */
-const GROUPS=[{id:'g-utama',nama:'Utama',icon:'utama',subs:['utama']},{id:'g-jual',nama:'Jualan & Pelanggan',short:'Jualan',icon:'pelanggan',subs:['rekod','imp','pelanggan','invois']},{id:'g-wang',nama:'Duit',icon:'tunai',subs:['tunai','agihan','opex','laporan']},{id:'g-kitab',nama:'Kitab & Stok',short:'Kitab',icon:'katalog',subs:['katalog','stok','beli']},{id:'g-pejabat',nama:'Pejabat',icon:'kalendar',subs:['kalendar','gaji','surat']},{id:'g-diri',nama:'Peribadi',icon:'diri',subs:['diri']}];
+const GROUPS=[{id:'g-utama',nama:'Utama',icon:'utama',subs:['utama']},{id:'g-jual',nama:'Jualan & Pelanggan',short:'Jualan',icon:'pelanggan',subs:['rekod','imp','pelanggan','invois']},{id:'g-konten',nama:'Konten & Medsos',short:'Konten',icon:'posting',subs:['posting']},{id:'g-wang',nama:'Duit',icon:'tunai',subs:['tunai','agihan','opex','laporan']},{id:'g-kitab',nama:'Kitab & Stok',short:'Kitab',icon:'katalog',subs:['katalog','stok','beli']},{id:'g-pejabat',nama:'Pejabat',icon:'kalendar',subs:['kalendar','gaji','surat']},{id:'g-diri',nama:'Peribadi',icon:'diri',subs:['diri']}];
 const SUBNAMA={utama:'Utama',rekod:'Rekod Baru',imp:'Import Wasep.me',tunai:'Aliran Tunai',agihan:'Bahagi Duit',opex:'Belanja Bisnes',analisis:'Analisis Bulanan',padan:'Padanan Bank',modul:'Tetapan Modul',pulang:'Pulang Modal',laporan:'Laporan',cukai:'Laporan Cukai',pelanggan:'Pelanggan',katalog:'Katalog & Harga',stok:'Stok Kitab',blast:'Blast WhatsApp',posting:'Posting Medsos',diri:'Peribadi (Diri)',beli:'Pembelian & Kargo',templat:'Jawapan Pantas',hajat:'Senarai Hajat',po:'Pre-order Musim',invois:'Invois & Hutang',kalendar:'Kalendar Program',surat:'Surat Rasmi',pekerja:'Pekerja',gaji:'Gaji & Slip'};
 function myGroups(){ const ok=rolePages().map(p=>p[0]); return GROUPS.map(g=>Object.assign({},g,{subs:g.subs.filter(x=>ok.indexOf(x)>-1||(TABS[x]||[]).some(c=>ok.indexOf(c)>-1))})).filter(g=>g.subs.length); }
 function groupOf(pg){ const c=TABPARENT[pg]||pg; return myGroups().find(g=>g.subs.indexOf(c)>-1)||null; }
@@ -521,6 +521,7 @@ function hubStat(g){
   if(g.id==='g-wang'&&d.baki) return 'Baki Maybank '+rm(d.baki.Maybank);
   if(g.id==='g-jual'&&d.hutang) return d.hutang.bil+' invois belum dibayar';
   if(g.id==='g-kitab') return 'Harga, stok & kargo Mesir';
+  if(g.id==='g-konten') return 'Posting Facebook & Threads';
   if(g.id==='g-pejabat'&&d.programSeterusnya) return 'Seterusnya: '+d.programSeterusnya.nama;
   if(g.id==='g-rekod') return 'Rekod jualan & belanja';
   return SUBDESC[g.subs[0]]||'';
@@ -780,7 +781,7 @@ setInterval(()=>{ if(document.visibilityState==='visible'&&S.synced&&(Date.now()
 /* v1.8: selepas masuk, ambil data halaman yang selalu dibuka di belakang tabir */
 async function prefetch(){
   if(!S.user) return;
-  const hb=+(((S.boot&&S.boot.today)||'').slice(8,10)), L=(S.user.role==='pemilik'?['tunai','opex'].concat([9,10,11,24,25,26].indexOf(hb)>-1?['agihan']:[]).concat(['laporan']):(S.user.role==='operasi'?['katalog','kalendar','invois','hajat']:S.user.role==='konten'?[]:['hajat','templat'])).concat(rolePages().some(x=>x[0]==='posting')?['posting']:[]); // v3.7: Agihan hanya sekitar 10hb & 25hb
+  const hb=+(((S.boot&&S.boot.today)||'').slice(8,10)), L=(S.user.role==='pemilik'?['tunai','opex'].concat([9,10,11,24,25,26].indexOf(hb)>-1?['agihan']:[]).concat(['laporan']):(S.user.role==='operasi'?['katalog','kalendar','invois','hajat']:S.user.role==='konten'?[]:['hajat'])).concat(rolePages().some(x=>x[0]==='posting')?['posting']:[]); // v3.7: Agihan hanya sekitar 10hb & 25hb
   for(const p of L){ if(!S.user||S.page===p) continue; PREF_=true; try{ await loadPage(p); }catch(e){ PREF_=false; return; } PREF_=false; }
 }
 async function go(p){
@@ -1825,10 +1826,10 @@ function aliranHtml(d){ const A=d.aliran; if(!A) return ''; const U=d.untung, P=
    +A.keluar.map(x=>'<div><div class="row between" style="font-size:13px;flex-wrap:nowrap"><span>'+(x.bocor?'<b style="color:var(--r)">⚠ '+esc(x.k)+'</b>':esc(x.k))+'</span><b>'+rm(x.v)+'</b></div><div class="bar" style="height:6px"><i style="width:'+(x.v/mx*100)+'%;background:'+(x.bocor?'var(--r)':'#94A3B8')+'"></i></div></div>').join('')+'</div>'
    +'<div class="note '+(A.bocor>0?'n-r':'n-g')+'" style="margin:8px 16px 16px;font-size:13px">'+(A.bocor>0?'<b>Kebocoran '+rm(A.bocor)+'</b> — duit Maybank '+(modalOn()?'yang keluar bukan melalui agihan':'yang sepatutnya modal stok tetapi keluar untuk perkara lain')+'. Inilah sebab jualan ada tetapi akaun rasa kosong.':'<b>✓ Tiada kebocoran.</b> '+(modalOn()?'Maybank hanya digunakan untuk agihan, refund dan caj bank.':'Maybank hanya digunakan untuk stok, pos dan agihan.')+'')+(A.pend&&(A.pend.opex||A.pend.gaji)?' Pendahuluan belum dipotong: '+rm(A.pend.opex+A.pend.gaji)+'.':'')+'</div></section>'; }
 /* ---------- v3.0 SUSUNAN 16 HALAMAN: halaman berkaitan digabung sebagai tab ---------- */
-const TABS={tunai:['tunai','padan'],opex:['opex','pulang'],laporan:['laporan','analisis','cukai'],pelanggan:['pelanggan','blast','posting','templat'],stok:['stok','hajat','po'],gaji:['gaji','pekerja']};
+const TABS={tunai:['tunai','padan'],opex:['opex','pulang'],laporan:['laporan','analisis','cukai'],pelanggan:['pelanggan','blast'],stok:['stok','hajat','po'],gaji:['gaji','pekerja']};
 const TABPARENT=(function(){ const o={}; Object.keys(TABS).forEach(c=>TABS[c].forEach(x=>{ o[x]=c; })); return o; })();
 const NAVNAMA={tunai:'Aliran Tunai',opex:'Belanja Bisnes',laporan:'Laporan',pelanggan:'Pelanggan',stok:'Perlu Dibeli',gaji:'Staf & Gaji',kalendar:'Kalendar & Event',imp:'Import Wasep.me'};
-const NAVDESC={tunai:'Transaksi, baki & padanan penyata bank',opex:'Bajet, bil tetap, kos tahunan & pulang modal',laporan:'Bulan ini, analisis Profit First & cukai tahunan',pelanggan:'Profil, blast WhatsApp, posting medsos & jawapan pantas',stok:'Stok rendah, kitab laris & hajat pelanggan',gaji:'Gaji, slip & profil pekerja',kalendar:'Program, booth, bajet & laporan event'};
+const NAVDESC={tunai:'Transaksi, baki & padanan penyata bank',opex:'Bajet, bil tetap, kos tahunan & pulang modal',laporan:'Bulan ini, analisis Profit First & cukai tahunan',pelanggan:'Profil pelanggan & blast WhatsApp',stok:'Stok rendah, kitab laris & hajat pelanggan',gaji:'Gaji, slip & profil pekerja',kalendar:'Program, booth, bajet & laporan event'};
 const TABNAMA={tunai:'Transaksi & baki',padan:'Padanan penyata',opex:'Bajet & bil',pulang:'Pulang modal',laporan:'Bulan ini',analisis:'Analisis bulanan',cukai:'Tahunan & cukai',pelanggan:'Profil pelanggan',blast:'Blast WhatsApp',posting:'Posting medsos',templat:'Jawapan pantas',stok:'Stok & beli semula',hajat:'Hajat pelanggan',po:'Pre-order musim',gaji:'Gaji & slip',pekerja:'Pekerja'};
 const MODUL=[['diri','Peribadi (Diri)','Kewangan peribadi, gaji Profit First, jadual, galeri & resume pengasas',['diri']],['event','Kalendar & Event','Program, booth, bajet & laporan event',['kalendar']],['blast','Blast WhatsApp','Mesej pukal kepada pelanggan',['blast']],['posting','Posting Medsos','Draf AI dari gambar kitab + prestasi posting',['posting']],['wasep','Import Wasep.me','SalesReport jualan dari Wasep.me',['imp']],['kargo','Pembelian & Kargo','Pesanan luar negara & kargo',['beli']],['po','Pre-order Musim','Tempahan Kaherah / pesta buku, senarai beli, bagasi & kargo',['po']],['surat','Surat Rasmi','Surat berkepala syarikat',['surat']],['pulang','Kalkulator Pulang Modal','Breakeven bulanan, event & seminar',['pulang']]];
 function modulOff(){ const m=(S.boot&&S.boot.modulMati)||[]; return MODUL.filter(x=>m.indexOf(x[0])>-1).reduce((a,x)=>a.concat(x[3]),[]); }
@@ -3827,8 +3828,8 @@ function tugasList(d){
   }
   if(role==='operasi'){
     L.push(['pos','Bungkus & pos pesanan "Baru" sebelum 3 petang','','']);
-    L.push(['track','Hantar no. tracking kepada setiap pelanggan','go','templat']);
-    L.push(['inbox','Jawab inbox & komen dalam 2 jam','go','templat']);
+    L.push(['track','Hantar no. tracking kepada setiap pelanggan','','']);
+    L.push(['inbox','Jawab inbox & komen dalam 2 jam','','']);
     (T.perluTutup||[]).forEach(e=>L.push(['tt'+e.id,'Tutup event: '+e.nama+' — kira stok, tunai & import POS','go','kalendar',1]));
     if(T.kargoSampai) L.push(['kargo',T.kargoSampai+' kargo dalam perjalanan — semak bila sampai','go','beli',1]);
     if(T.hajatSusul) L.push(['hjs',T.hajatSusul+' hajat dah dimaklum lebih 7 hari: susul atau tanda Selesai','hjSusul','hajat',1]);
@@ -5576,12 +5577,50 @@ function postingHtml(){
   if(P.baru) return h+psBaruHtml(d);
   if(P.open){ const r=psRow(P.open); if(r) return h+psBukaHtml(d,r); P.open=null; }
   if(P.panduan) h+=psPanduanHtml(d);
-  const T=[['hari','Hari ini'+(d.tugas?' ('+d.tugas+')':'')],['bank','Bank']].concat(d.owner?[['anal','Analisis']]:[]);
+  const T=[['hari','Hari ini'+(d.tugas?' ('+d.tugas+')':'')],['papan','Papan'],['bank','Bank']].concat(d.owner?[['anal','Analisis']]:[]);
   let tab=P.tab||'hari'; if(!T.some(x=>x[0]===tab)) tab='hari';
   h+='<div role="tablist" style="display:flex;gap:4px;background:#F1F4F8;border-radius:12px;padding:4px">'+T.map(x=>'<button style="flex:1 1 0;border:0;font:inherit;font-size:14px;font-weight:600;padding:10px 6px;border-radius:9px;cursor:pointer;min-height:44px;'+(tab===x[0]?'background:#fff;color:var(--dk);box-shadow:0 1px 3px rgba(15,23,42,.12)':'background:none;color:var(--dm)')+'" data-act="psTab" data-v="'+x[0]+'" role="tab" aria-selected="'+(tab===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
   if(tab==='bank') return h+psBankHtml(d);
   if(tab==='anal') return h+psAnalHtml(d);
+  if(tab==='papan') return h+psPapanHtml(d);
   return h+psHariHtml(d);
+}
+/* v4.0.4 PAPAN POSTING: kiraan posting setiap hari (dikira dari baris Dah posting) */
+function psTgl(T,n){ const x=new Date(T+'T00:00:00Z'); x.setUTCDate(x.getUTCDate()-n); return x.toISOString().slice(0,10); }
+function psPapanHtml(d){
+  const T=d.today, sh=d.sasaranHari||Math.max(1,Math.round((d.sasaran||7)/7)), rows=d.rows||[], R=rows.filter(r=>r.status==='Dah posting');
+  const by={}; R.forEach(r=>{ (by[r.tarikh]||(by[r.tarikh]=[])).push(r); });
+  const H=(by[T]||[]).slice().sort((a,b)=>(b.jam||'').localeCompare(a.jam||'')), n=H.length;
+  const fb=H.filter(r=>r.platform.indexOf('Facebook')>-1).length, th=H.filter(r=>r.platform.indexOf('Threads')>-1).length;
+  const HR=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
+  const D=[]; for(let i=13;i>=0;i--){ const t=psTgl(T,i); D.push({t:t, n:(by[t]||[]).length, h:HR[new Date(t+'T00:00:00Z').getUTCDay()]}); }
+  let st=0; for(let i=(n>=sh?0:1);i<60;i++){ if(((by[psTgl(T,i)]||[]).length)>=sh) st++; else break; }
+  const W=D.slice(7), tot=W.reduce((a,x)=>a+x.n,0), cap=W.filter(x=>x.n>=sh).length, pct=Math.min(100,Math.round(n/sh*100));
+  let h='<section class="card" style="gap:10px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>Hari ini</b><span class="tag '+(n>=sh?'t-g':'t-y')+'">'+(n>=sh?'Sasaran tercapai':'Lagi '+(sh-n)+' posting')+'</span></div>'
+   +'<div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:40px;font-weight:700;line-height:1;color:var(--dk)">'+n+'</span><span class="sub" style="font-size:16px">/ '+sh+' posting</span></div>'
+   +'<div class="bar" style="height:8px"><i style="width:'+pct+'%;'+(n>=sh?'background:var(--g)':'')+'"></i></div>'
+   +'<div class="row" style="gap:6px"><span class="tag t-b">Facebook '+fb+'</span><span class="tag t-n">Threads '+th+'</span></div>'
+   +(n?'<span class="sub" style="font-size:13px">Terakhir: '+esc(H[0].jam||'—')+(H[0].dipos?' · oleh '+esc(H[0].dipos):'')+' · '+esc(H[0].kitab||H[0].jenis)+'</span>':'<span class="sub" style="font-size:13px">Belum ada posting hari ini.</span>')+'</section>';
+  h+='<div class="grid"><div class="card"><span class="lbl">7 hari</span><span class="val">'+tot+' / '+(sh*7)+'</span><span class="sub">posting</span></div>'
+   +'<div class="card"><span class="lbl">Purata sehari</span><span class="val">'+(Math.round(tot/7*10)/10)+'</span><span class="sub">sasaran '+sh+'</span></div>'
+   +'<div class="card"><span class="lbl">Hari capai sasaran</span><span class="val">'+cap+' / 7</span><span class="sub">7 hari lepas</span></div>'
+   +'<div class="card"><span class="lbl">Berturut-turut</span><span class="val">'+st+' hari</span><span class="sub">capai sasaran</span></div></div>';
+  const mx=Math.max(sh,...D.map(x=>x.n)), HT=90, ln=Math.round(sh/mx*HT);
+  h+='<section class="card" style="gap:10px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>14 hari lepas</b><span class="sub" style="font-size:12px">Garis = sasaran '+sh+'</span></div>'
+   +'<div style="position:relative;display:flex;align-items:flex-end;gap:3px;height:'+(HT+20)+'px;padding-bottom:20px">'
+   +'<div style="position:absolute;left:0;right:0;bottom:'+(20+ln)+'px;border-top:2px dashed #B7862B;opacity:.7"></div>'
+   +D.map(x=>'<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative"><span style="font-size:11px;font-weight:600">'+(x.n||'')+'</span><div style="width:100%;max-width:26px;border-radius:4px 4px 0 0;background:'+(x.n>=sh?'var(--g)':x.n?'var(--b)':'#E5E7EB')+';opacity:'+(x.t===T?1:.7)+';height:'+Math.max(3,Math.round(x.n/mx*HT))+'px"></div><span style="position:absolute;bottom:-18px;font-size:10px;color:'+(x.t===T?'var(--dk)':'var(--dm)')+';font-weight:'+(x.t===T?700:400)+'">'+(x.t===T?'Kini':x.t.slice(8))+'</span></div>').join('')
+   +'</div></section>';
+  const d7=psTgl(T,6), R7=R.filter(r=>r.tarikh>=d7&&r.tarikh<=T), O={};
+  R7.forEach(r=>{ const k=r.dipos||r.oleh||'—'; O[k]=(O[k]||0)+1; });
+  const f7=R7.filter(r=>r.platform.indexOf('Facebook')>-1).length, t7=R7.filter(r=>r.platform.indexOf('Threads')>-1).length;
+  h+='<section class="box"><div class="hd"><h2>7 hari lepas</h2></div>'
+   +'<div class="li row between" style="flex-wrap:nowrap;gap:8px"><span>Facebook</span><b>'+f7+'</b></div><div class="li row between" style="flex-wrap:nowrap;gap:8px"><span>Threads</span><b>'+t7+'</b></div>'
+   +Object.keys(O).sort((a,b)=>O[b]-O[a]).map(k=>'<div class="li row between" style="flex-wrap:nowrap;gap:8px"><span>Dipos oleh '+esc(k)+'</span><b>'+O[k]+'</b></div>').join('')+'</section>';
+  const c=s=>rows.filter(r=>r.status===s).length;
+  h+='<section class="box"><div class="hd"><h2>Dalam proses</h2></div><div class="li row between" style="flex-wrap:nowrap;gap:8px"><span>Draf</span><b>'+c('Draf')+'</b></div><div class="li row between" style="flex-wrap:nowrap;gap:8px"><span>Tunggu semakan</span><b>'+c('Semakan')+'</b></div><div class="li row between" style="flex-wrap:nowrap;gap:8px"><span>Sedia untuk pos</span><b>'+c('Sedia')+'</b></div><div class="li"><button class="btn sm" data-act="psTab" data-v="bank">Buka Bank</button></div></section>';
+  if(d.owner) h+='<section class="card" style="gap:8px"><b>Sasaran posting sehari</b><div class="row" style="gap:6px">'+[1,2,3,4,5,6].map(v=>'<button class="chip'+(v===sh?' on':'')+'" data-act="psSasHari" data-v="'+v+'" aria-pressed="'+(v===sh)+'" style="min-width:44px;min-height:44px">'+v+'</button>').join('')+'</div><span class="sub" style="font-size:12px">Sasaran seminggu jadi '+(sh*7)+' posting.</span></section>';
+  return h;
 }
 function psAnalHtml(d){
   let h='';
@@ -5964,6 +6003,7 @@ const ACT_PS={
   psLogoSet(el){ const c=S.ps.logoEd=Object.assign({},S.ps.logoEd||psLogoCfg()); c[el.dataset.k]=el.dataset.k==='on'?el.dataset.v==='1':el.dataset.v; rp(); },
   async psLogoSimpan(){ const c=S.ps.logoEd; if(!c){ toast('Tiada perubahan'); return; } try{ S.data.ps=await run(call('api_postingLogo',S.pin,c)); S.ps.logoEd=null; S.ps.wm={}; toast('Tetapan logo disimpan ✓'); rp(); }catch(e){} },
   psTab(el){ S.ps.tab=el.dataset.v; rp(); window.scrollTo(0,0); },
+  async psSasHari(el){ try{ S.data.ps=await run(call('api_postingSasaranHari',S.pin,+el.dataset.v)); cacheSet('ps',S.data.ps); toast('Sasaran sehari disimpan ✓'); rp(); }catch(e){} },
   psCariSt(el){ S.ps.cariSt=el.dataset.v; rp(); },
   psPlatB(el){ const L=S.ps.platB=(S.ps.platB||['Threads','Facebook']).slice(), v=el.dataset.v, i=L.indexOf(v); if(i>-1) L.splice(i,1); else L.push(v); rp(); },
   async psTandaPos(){ const r=psRow(S.ps.open), L=S.ps.platB||['Threads','Facebook']; if(!r) return; if(!L.length){ toast('Pilih Threads atau Facebook'); return; }
