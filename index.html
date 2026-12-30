@@ -391,7 +391,6 @@ input.inp::-webkit-date-and-time-value{text-align:left;margin:0}
 </style>
 <style id="gaya408">.bnav button,.nav button,.lac button,.gsheet button{position:relative}.lcn{position:absolute;top:4px;left:calc(50% + 6px);min-width:20px;height:20px;padding:0 5px;box-sizing:border-box;border-radius:10px;background:#B91C1C;color:#fff;font:700 12px/20px var(--f,inherit);text-align:center;font-style:normal;pointer-events:none}.lac .lcn,.gsheet .lcn{top:50%;left:auto;right:36px;margin-top:-10px}.nav .lcn{top:1px;left:26px}</style>
 <style id="gaya407">
-/* ---------- A · KACA (gaya Apple) ---------- */
 html[data-gaya=a]{--b:#064C7D;--bs:#E3EDF6;--line:#E3E7EE;--soft:#EDF0F5;--mut:#525B69;--ink:#0C1522;
 --kad:0 1px 2px rgba(12,32,56,.05),0 8px 24px -14px rgba(12,32,56,.18);--f:-apple-system,"SF Pro Text",Inter,Roboto,"Segoe UI",system-ui,sans-serif}
 html[data-gaya=a] body{background:#EFF3F8;font-family:var(--f)}
@@ -520,12 +519,11 @@ sop:'<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0
 };
 const PAGES_OWNER = [['modul','Tetapan Modul'],['utama','Utama'],['tunai','Aliran Tunai'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['laporan','Laporan'],['cukai','Laporan Cukai'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['gaji','Gaji & Slip'],['pekerja','Pekerja'],['imp','Import Wasep.me'],['agihan','Agihan'],['opex','Pantau OPEX'],['analisis','Analisis Bulanan'],['padan','Padanan Bank'],['pulang','Pulang Modal'],['katalog','Katalog'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['posting','Posting Medsos'],['diri','Pembangunan Diri']];
 const BNAV_OWNER = [['utama'],['tunai'],['rekod'],['laporan'],['lagi']];
-const APP_VERSI='4.1';
+const APP_VERSI='4.1.1';
 const PAGES_STAF = [['utama','Utama'],['rekod','Rekod'],['hajat','Hajat']];
 const PAGES_KONTEN = [['utama','Utama'],['posting','Posting Medsos']];
 const PAGES_OPS = [['utama','Utama'],['rekod','Rekod'],['hajat','Senarai Hajat'],['po','Pre-order Musim'],['beli','Pembelian & Kargo'],['kalendar','Kalendar Program'],['invois','Invois & Hutang'],['surat','Surat Rasmi'],['imp','Import Wasep.me'],['katalog','Katalog & Harga'],['stok','Stok & Prestasi'],['pelanggan','Pelanggan'],['blast','Blast WhatsApp'],['posting','Posting Medsos']];
 const BNAV_OPS = [['utama'],['rekod'],['kalendar'],['lagi']];
-/* ---------- v2.7 CARI PANTAS (Ctrl+K / ikon kanta) & tindakan pantas ---------- */
 const CARI_KATA={modul:'tetapan modul hidup mati sorok menu ringkas',padan:'padanan penyata bank pdf maybank tercicir reconcile bocor ambilan',analisis:'analisis bulanan laporan ai profit first skor cashflow aliran tunai nasihat langkah',tunai:'baki bank transaksi aliran duit masuk keluar maybank hong leong ocbc bank islam semak',agihan:'profit first agihan bahagi 10hb 25hb bonus',opex:'opex belanja bajet bil tetap kos tahunan insurans raya hong leong',pulang:'breakeven pulang modal sasaran event seminar',laporan:'untung rugi p&l laporan graf ringkasan pengasas',cukai:'cukai lhdn borang b tahunan',rekod:'rekod jualan belanja resit',imp:'import wasep salesreport',pelanggan:'pelanggan crm customer whatsapp',blast:'blast whatsapp mesej pukal',posting:'posting medsos media sosial threads facebook konten ai gemini tontonan muqaddimah',invois:'invois hutang sebut harga zakat majlis agama institusi',hajat:'hajat pre-order tempahan',po:'pre-order po kaherah maarad pesta buku pbakl musim tempahan deposit baki refund bagasi kargo senarai beli',templat:'jawapan pantas templat whatsapp',katalog:'katalog harga kos kitab',stok:'stok kitab laris mati',beli:'beli kargo mesir pembelian',kalendar:'kalendar program event pameran kuliah',gaji:'gaji slip payroll',pekerja:'pekerja staf',surat:'surat rasmi',diri:'peribadi diri resume galeri jadual hutang'};
 function qaRekod(t){ S.R=newRekod(t); go('rekod'); }
 function cariItems(){
@@ -582,7 +580,7 @@ function gLabel(g,pendek){ if(g.subs.length===1&&g.id!=='g-utama') return pendek
 function gIcon(g){ return g.subs.length===1?g.subs[0]:g.icon; }
 function subTabs(){ const g=groupOf(S.page); if(!g||g.subs.length<2) return ''; return '<div class="subtabs" role="tablist" aria-label="'+esc(g.nama)+'">'+g.subs.map(x=>'<button class="chip '+(S.page===x?'on':'')+'" role="tab" aria-selected="'+(S.page===x)+'" data-act="go" data-p="'+x+'">'+esc(SUBNAMA[x])+'</button>').join('')+'</div>'; }
 const SUBDESC={rekod:'Jualan, duit masuk & duit keluar',imp:'Muat naik SalesReport Wasep.me',tunai:'Semua transaksi & baki bank',agihan:'Profit First 10hb & 25hb',opex:'Bajet bulanan, bil tetap & kos tahunan',analisis:'Skor Profit First, huraian & langkah praktikal',padan:'Penyata PDF Maybank vs SAFINAH',pulang:'Breakeven bulanan, event & seminar',laporan:'Untung rugi & graf bulanan',cukai:'P&L tahunan untuk Borang B',pelanggan:'Profil, sejarah belian & WhatsApp',katalog:'Kos, berat & kalkulator harga',stok:'Beli semula, stok mati & kitab laris',blast:'Mesej ramai pelanggan — percuma',posting:'Gambar kitab → posting Threads & Facebook',diri:'Kewangan, jadual & resume peribadi',beli:'Pesanan Mesir & kargo',templat:'Templat WhatsApp pelanggan',hajat:'Kitab tiada stok & pre-order',po:'Tempahan Kaherah & pesta buku',invois:'Sebut harga, invois & susulan',kalendar:'Program, event & senarai semak',surat:'Surat rasmi berkepala HPR',pekerja:'Profil, bank & dokumen staf',gaji:'Kira gaji & slip PDF'};
-let NAVMODE='B'; // Susunan dipilih: B · Menu bertajuk
+let NAVMODE='B';
 function navBtn(p,sz){ const T=tabsOf(p), on=S.page===p||T.indexOf(S.page)>-1; return '<button class="'+(on?'on':'')+'" data-act="go" data-p="'+(T[0]||p)+'">'+ico(p,sz)+'<span>'+esc(T.length===1&&T[0]!==p?SUBNAMA[T[0]]:(NAVNAMA[p]||SUBNAMA[p]))+'</span></button>'; }
 function menuHtml(){
 return '<div><h1>Menu</h1></div>'+myGroups().filter(g=>g.id!=='g-utama').map(g=>'<section style="display:flex;flex-direction:column;gap:8px"><div class="sectitle">'+esc(g.nama)+'</div><div class="box">'+g.subs.map(x=>'<button class="li menurow" data-act="go" data-p="'+(tabsOf(x)[0]||x)+'"><span class="mic">'+ico(x,22)+'</span><span style="flex:1;min-width:0;display:flex;flex-direction:column"><b>'+(function(){ const T=tabsOf(x); return esc(T.length===1&&T[0]!==x?SUBNAMA[T[0]]:(NAVNAMA[x]||SUBNAMA[x])); })()+'</b><span class="sub" style="font-size:13px">'+(function(){ const T=tabsOf(x); return esc(T.length===1&&T[0]!==x?(SUBDESC[T[0]]||''):(NAVDESC[x]||SUBDESC[x]||'')); })()+'</span></span><span aria-hidden="true" style="color:var(--mut);font-size:20px">›</span></button>').join('')+'</div></section>').join('')
@@ -612,7 +610,6 @@ function cacheSet(k,v){ try{ localStorage.setItem('safinah:c:'+k, JSON.stringify
 function saveOutbox(){ try{ localStorage.setItem('safinah:outbox', JSON.stringify(S.outbox)); return true; }catch(e){ return false; } }
 function isNet(e){ return /sambungan|dihubungi|fetch|network/i.test((e&&e.message)||''); }
 try { S.pin = localStorage.getItem('hpr_pin') || ''; } catch(e) {}
-/* ---------- pembantu ---------- */
 const $ = id => document.getElementById(id);
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function rm(n){ return 'RM ' + Number(n||0).toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2}); }
@@ -634,8 +631,6 @@ function busy(on){ $('load').classList.toggle('on', !!on); }
 let tt; function toast(m){ const t=$('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),3500); }
 async function run(p){ busy(true); try { return await p; } catch(e){ toast(/^KITAB_SAMA::/.test(e.message||'')?'Kitab serupa sudah ada dalam Katalog — semak di bawah judul':(e.message||'Ralat')); throw e; } finally { busy(false); } }
 function dateFmt(s){ if(!s) return ''; const p=s.split('-'); return p[2]+'/'+p[1]; }
-/* ---------- gambar resit: kecilkan sebelum hantar ---------- */
-/* ---------- v2.7 gambar: serasi telefon (HEIC iPhone/Samsung, putaran EXIF, fail tanpa jenis) ---------- */
 function jenisGambar(f){ return !!f&&(/^image\//.test(f.type||'')||/\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name||'')); }
 function isHeic(f){ return /heic|heif/i.test((f.type||'')+' '+(f.name||'')); }
 let HEIC_P=null;
@@ -661,10 +656,8 @@ if(!jenisGambar(file)) return await new Promise((ok,no)=>{ const fr=new FileRead
 const G=await bukaGambar(file);
 try{ const k=kanvas(G,1400); return {name:(file.name||'resit').replace(/\.\w+$/,'')+'.jpg',mime:'image/jpeg',data:k.c.toDataURL('image/jpeg',0.72).split(',')[1]}; } finally{ G.tutup(); }
 }
-/* ---------- baca fail SalesReport Wasepme ---------- */
 function cleanCell(h){ return String(h).replace(/<br\s*\/?>/gi,' ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&#(\d+);/g,(m,n)=>String.fromCharCode(+n)).replace(/\s+/g,' ').trim(); }
 function money(v){ v=String(v||'').trim(); if(!v||v==='-') return 0; const n=parseFloat(v.replace(/RM/i,'').replace(/,/g,'').replace(/\s/g,'')); return isFinite(n)?n:0; }
-/* ---------- v2.7 Import Wasep.me: Excel (.xls/.xlsx), CSV atau HTML ---------- */
 function csvRows(t){
 t=String(t).replace(/^﻿/,''); const l1=t.split(/\r?\n/)[0]||''; const kira=ch=>l1.split(ch).length;
 const d=kira('\t')>kira(',')&&kira('\t')>kira(';')?'\t':(kira(';')>kira(',')?';':',');
@@ -715,15 +708,14 @@ cost:money(g('Jumlah Kos')), items, kupon:(g('Kupon')==='-'?'':g('Kupon')), disk
 });
 return out;
 }
-/* ---------- lukis app ---------- */
 function render(){
 const app=$('app');
 if(!S.user){ app.innerHTML=loginHtml(); return; }
-const gs=myGroups(), cur=groupOf(S.page), M=NAVMODE;
+jkNama(); const gs=myGroups(), cur=groupOf(S.page), M=NAVMODE;
 let nav, bnav;
 if(M==='B'){
 nav=gs.map(g=>{ if(g.id==='g-utama') return navBtn('utama'); if(g.subs.length===1) return navBtn(g.subs[0]); const op=navBuka(g,cur); return '<button class="gh'+(op?' open':'')+(cur&&cur.id===g.id?' cur':'')+'" data-act="navG" data-g="'+g.id+'" aria-expanded="'+op+'">'+ico(g.icon)+'<span>'+esc(g.nama)+'</span><i class="cv" aria-hidden="true">›</i></button>'+(op?'<div class="gsub">'+g.subs.map(x=>navBtn(x)).join('')+'</div>':''); }).join('');
-const can=rolePages().some(p=>p[0]==='rekod'), bg=(S.user.role==='pemilik'?['g-wang','g-jual','g-kitab']:S.user.role==='operasi'?['g-jual','g-kitab','g-pejabat']:S.user.role==='konten'?['g-konten','g-maarad']:['g-kitab','g-maarad']).map(id=>gs.find(g=>g.id===id)).filter(Boolean);
+const can=rolePages().some(p=>p[0]==='rekod'), bg=(S.user.role==='pemilik'?['g-wang','g-jual','g-kitab']:S.user.role==='operasi'?['g-jual','g-kitab','g-pejabat']:S.user.role==='konten'?['g-konten','g-jual','g-maarad']:['g-kitab','g-maarad']).map(id=>gs.find(g=>g.id===id)).filter(Boolean);
 const bgOn=g=>cur&&cur.id===g.id&&S.page!=='rekod';
 const gb=g=>g?'<button class="'+(bgOn(g)?'on':'')+'" data-act="goG" data-g="'+g.id+'">'+ico(gIcon(g),22)+'<span>'+esc(g.id==='g-maarad'?'Maarad':S.user.role==='staf'&&g.id==='g-kitab'?'Hajat':gLabel(g,true))+'</span></button>':'';
 bnav='<button class="'+(S.page==='utama'?'on':'')+'" data-act="go" data-p="utama">'+ico('utama',22)+'<span>Utama</span></button>'+gb(bg[0])
@@ -838,12 +830,12 @@ try{ await loadPage(p); if(S.page===p) rp(); if(!auto) toast('Data terkini dimua
 finally{ syncing=false; const b2=document.querySelector('.syncbar button'); if(b2) b2.textContent='↻ Muat semula'; document.documentElement.classList.remove('syncing'); const b3=document.querySelector('.icob.sync'); if(b3){ b3.title=syncLbl(); b3.setAttribute('aria-label',syncLbl()); } }
 }
 function syncBar(){ if(!S.user||S.page==='menu'||S.page==='rekod'||S.page==='imp') return ''; const t=S.synced?('0'+S.synced.getHours()).slice(-2)+':'+('0'+S.synced.getMinutes()).slice(-2):''; return '<div class="syncbar noprint">'+crumbTxt()+'<span>'+(t?'Dikemas kini '+t:'Memuatkan data terkini…')+'</span><button class="btn sm" data-act="muatSemula">↻ Muat semula</button></div>'; }
-document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&S.synced&&(Date.now()-S.synced.getTime())>180000) muatSemula(true); }); // v3.7: 3 minit (dahulu 30 saat)
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&S.synced&&(Date.now()-S.synced.getTime())>180000) muatSemula(true); });
 window.addEventListener('pageshow',e=>{ if(e.persisted) muatSemula(true); });
 setInterval(()=>{ if(document.visibilityState==='visible'&&S.synced&&(Date.now()-S.synced.getTime())>5*60000) muatSemula(true); },60000);
 async function prefetch(){
 if(!S.user) return;
-const hb=+(((S.boot&&S.boot.today)||'').slice(8,10)), L=(S.user.role==='pemilik'?['tunai','opex'].concat([9,10,11,24,25,26].indexOf(hb)>-1?['agihan']:[]).concat(['laporan']):(S.user.role==='operasi'?['katalog','kalendar','invois','hajat']:S.user.role==='konten'?[]:['hajat'])).concat(rolePages().some(x=>x[0]==='posting')?['posting']:[]); // v3.7: Agihan hanya sekitar 10hb & 25hb
+const hb=+(((S.boot&&S.boot.today)||'').slice(8,10)), L=(S.user.role==='pemilik'?['tunai','opex'].concat([9,10,11,24,25,26].indexOf(hb)>-1?['agihan']:[]).concat(['laporan']):(S.user.role==='operasi'?['katalog','kalendar','invois','hajat']:S.user.role==='konten'?[]:['hajat'])).concat(rolePages().some(x=>x[0]==='posting')?['posting']:[]);
 for(const p of L){ if(!S.user||S.page===p) continue; PREF_=true; try{ await loadPage(p); }catch(e){ PREF_=false; return; } PREF_=false; }
 }
 async function go(p){
@@ -868,7 +860,6 @@ const a=document.activeElement;
 if(S.page===p && !(a && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && $('page') && $('page').contains(a))) repaint();
 }catch(e){ toast(e.message); }
 }
-/* ---------- peti keluar: rekod yang belum dihantar kerana internet ---------- */
 let flushing=false;
 async function flushOutbox(){
 if(flushing||!S.outbox.length||!S.pin) return; flushing=true;
@@ -881,7 +872,6 @@ flushing=false;
 if(sent){ toast(sent+' rekod tertangguh dah dihantar ✓'); if(S.page==='utama') go('utama'); }
 }
 window.addEventListener('online',flushOutbox);
-/* ---------- log masuk ---------- */
 function loginHtml(){
 return '<div class="login"><img src="'+LOGO+'" alt="Logo Hikmah Pendita"><h1 style="letter-spacing:2px">SAFINAH</h1><div class="sub">Sistem Automasi Finansial &amp; Inventori Naskah</div><div class="sub" style="margin-top:8px">Masukkan PIN anda</div>'
 +'<input class="inp" id="pin" type="password" inputmode="numeric" autocomplete="current-password" aria-label="PIN" style="text-align:center;font-size:24px;letter-spacing:6px" value="'+esc(S.pin)+'">'
@@ -897,7 +887,6 @@ S.page='utama'; S.hs=[]; if(!S.R) S.R=newRekod('jualan'); S.synced=new Date(); r
 flushOutbox(); setTimeout(prefetch,1200);
 }catch(e){ S.user=null; }
 }
-/* ---------- UTAMA ---------- */
 function outboxBanner(){ return S.outbox.length?'<div class="note n-y row between"><span><b>'+S.outbox.length+' rekod belum dihantar</b> (tiada internet tadi)</span><button class="btn sm" data-act="flush">Hantar sekarang</button></div>':''; }
 function kpi(lbl,val,sub,act,p){ const inner='<span class="klbl">'+lbl+'</span><span class="val">'+val+'</span>'+(sub?'<span class="sub" style="font-size:12px">'+sub+'</span>':''); return act?'<button class="card kpi kbtn" data-act="'+act+'"'+(p?' data-p="'+p+'"':'')+'>'+inner+'</button>':'<div class="card kpi">'+inner+'</div>'; }
 function arow(act,p,teks,meta,warna){ return '<button class="li arow" data-act="'+act+'"'+(p?' data-p="'+p+'"':'')+'><span class="dot" style="background:'+warna+'"></span><span style="flex:1;min-width:0">'+teks+'</span><span class="sub" style="font-size:13px">'+meta+'</span><span aria-hidden="true" style="color:var(--mut)">›</span></button>'; }
@@ -918,7 +907,7 @@ function utamaKonten(){
 const d=S.data.dash||{}, P=d.postHari||{};
 const L=[[P.hari,'posting sedia untuk hari ini'],[P.balas,'posting perlu balas komen (dalam 1 jam)']].filter(r=>r[0]);
 return outboxBanner()+kdCard()
-+'<section class="box"><div class="hd"><h2>Tugas konten</h2></div>'+(L.length?L.map(r=>'<div class="li"><span><b>'+r[0]+'</b> '+r[1]+'</span></div>').join(''):'<div class="li sub">Tiada tugas posting buat masa ini.</div>')
++jkUtamaKonten()+'<section class="box"><div class="hd"><h2>Tugas konten</h2></div>'+(L.length?L.map(r=>'<div class="li"><span><b>'+r[0]+'</b> '+r[1]+'</span></div>').join(''):'<div class="li sub">Tiada tugas posting buat masa ini.</div>')
 +'<div class="li sub" style="font-size:13px">Setiap posting perlu lulus pemilik sebelum dipos.</div></section>'
 +'<button class="btn p" data-act="go" data-p="posting">Buka Posting Medsos</button>';
 }
@@ -939,7 +928,6 @@ return outboxBanner()
 +'<section class="box"><div class="hd"><h2>Rekod saya hari ini</h2></div>'+list+'</section>'
 +'<section class="box"><div class="hd"><h2>Slip gaji</h2></div>'+((d&&d.slip&&d.slip.rows.length)?d.slip.rows.map((g,i)=>'<div class="li" style="justify-content:space-between"><span>'+esc(bulanTxt(g.bulan))+'</span><button class="btn sm" data-act="slipStaf" data-i="'+i+'">Lihat slip</button></div>').join(''):'<div class="li sub">Slip keluar di sini selepas gaji dibayar.</div>')+'</section>';
 }
-/* ---------- REKOD ---------- */
 function newRekod(tab){ return {tab, step:1, program:'', saluran:'Kedai', items:{}, extra:[], q:'', kaedah:'', jumlah:'', kategori:'', bank:'', resit:null, resitName:'', tarikh:(S.boot&&S.boot.today)||'', keterangan:'', diskaun:'', done:null, tried:false}; }
 function rekodItems(){
 const R=S.R; const out=[];
@@ -1032,12 +1020,10 @@ else toast(e.message);
 } finally { busy(false); }
 repaint();
 }
-/* ---------- DISKAUN IKUT SOP (M3) ---------- */
 function hadDiskaun(q,inst){ if(inst||q>=20) return 15; if(q>=10) return 10; if(q>=5) return 5; return 0; }
 function siapaLulus(p){ return p<=0?'tiada diskaun':(p<=5?'semua staf':(p<=10?'Pengurus Operasi':'Pengurus Utama')); }
 function diskaunInfo(items,R){ const q=items.reduce((a,i)=>a+i.q,0), had=hadDiskaun(q,R.saluran==='Institusi'); return '<div class="note n-n" style="font-size:13px">Had diskaun SOP untuk <b>'+q+' naskhah</b>: <b>'+had+'%</b>'+(had?' ('+rm(items.reduce((a,i)=>a+i.q*i.harga,0)*had/100)+') · diluluskan oleh '+siapaLulus(had):'')+'</div>'; }
 function diskaunWarn(items,R){ const sub=items.reduce((a,i)=>a+i.q*i.harga,0), q=items.reduce((a,i)=>a+i.q,0), had=hadDiskaun(q,R.saluran==='Institusi'), p=sub?Number(R.diskaun||0)/sub*100:0; return p>had+0.5?'<div class="note n-r">Diskaun '+Math.round(p)+'% melebihi had SOP '+had+'%. Perlu kelulusan Pengurus Utama. Rekod akan ditanda "perlu semak".</div>':''; }
-/* ---------- ALIRAN TUNAI ---------- */
 function tunaiHtml(){
 const d=S.data.tx;
 let h='<div class="row between"><div><h1>Aliran Tunai</h1></div><div class="row"><input class="inp" type="month" data-in="month" value="'+esc(S.tx.month)+'" aria-label="Bulan" style="width:auto"><div class="bpair" style="width:auto;min-width:260px;flex:1 1 260px"><button class="btn p" data-act="go" data-p="rekod">+ Rekod</button><button class="btn" data-act="go" data-p="imp">Import Wasepme</button></div></div></div>';
@@ -1098,7 +1084,6 @@ h+='<div class="li" style="background:var(--bs);flex-direction:column;align-item
 }
 return h;
 }
-/* ---------- IMPORT WASEPME ---------- */
 function importHtml(){
 const I=S.imp;
 let h='<div><h1>Import jualan dari Wasepme</h1><div class="sub ket">Muat naik fail SalesReport — app baca, semak, kemudian Tuan sahkan.</div></div>';
@@ -1134,7 +1119,6 @@ async function impPreview(){
 const I=S.imp;
 try{ I.preview=await run(call('api_previewImport',S.pin,I.orders,I.includePos)); repaint(); }catch(e){}
 }
-/* ---------- AGIHAN ---------- */
 function modalOn(){ return !!(S.boot&&S.boot.modal&&S.boot.modal.aktif); }
 function bankStokF(){ return modalOn()?'Muamalat':'Maybank'; }
 function mTerimaBank(j){ return j&&j[3]==='Modal pemilik'&&modalOn()?'Muamalat':'Maybank'; }
@@ -1220,7 +1204,6 @@ h+='<label class="f" style="max-width:240px">Jumlah bonus (RM)<input class="inp"
 +'<button class="btn '+(B.waktu?'p':'')+'" data-act="agBonus" '+(x>0&&x<=prof+0.01?'':'disabled')+'>'+(A.bConfirm?'Tekan sekali lagi untuk sahkan':'Rekod bonus OCBC → Bank Islam')+'</button>';
 return h+'</section>';
 }
-/* ---------- PELANGGAN / CRM (v1.9) ---------- */
 function telTxt(t){ t=String(t||''); if(t.indexOf('60')===0) t='0'+t.slice(2); return t.length>=10?t.slice(0,3)+'-'+t.slice(3,6)+' '+t.slice(6):t; }
 function hariLalu(d){ if(!d) return null; return Math.round((new Date((S.boot&&S.boot.today)||Date.now())-new Date(d))/86400000); }
 function plWa(tel,nama){ return 'https://wa.me/'+tel+'?text='+encodeURIComponent('Assalamualaikum'+(nama?' '+nama.split(' ')[0]:'')+'. Saya dari Hikmah Pendita Resources.'); }
@@ -1335,7 +1318,6 @@ return h+'<div class="oxbar"><button class="btn p" style="flex:1" data-act="plIm
 }
 function plImpPilihan(){ const I=S.pl.imp; return I.rows.filter(r=>(r.labels.length?r.labels:['(tiada label)']).some(l=>I.pilih[l]!==false)).map(r=>({nama:r.nama,tel:r.tel,emel:r.emel,negeri:r.negeri,alamat:r.alamat,label:r.label,catatan:r.catatan})); }
 async function plImpSemak(){ const I=S.pl.imp; I.semak=null; rp(); try{ I.semak=await call('api_importPelanggan',S.pin,plImpPilihan(),false); }catch(e){ toast(e.message); } rp(); }
-/* ---------- PANTAU OPEX (v1.7) ---------- */
 function opexWarna(p){ return p===null?'var(--mut)':(p>100?'var(--r)':(p>=80?'#B45309':'var(--g)')); }
 function opexHtml(){
 const d=S.data.ox, O=S.ox;
@@ -1423,7 +1405,6 @@ let h='<section class="box"><div class="hd"><div><h2>Bajet bulanan</h2><div clas
 +'<div class="oxbar"><button class="btn p" style="flex:1" data-act="oxSave">Simpan</button><button class="btn" data-act="oxEdit">Batal</button></div>';
 return h;
 }
-/* ---------- v2.6 KOS TAHUNAN (dana terkumpul) ---------- */
 const TY_ULANG=['Setiap tahun','Ikut tahun Hijrah','Sekali sahaja'];
 const TY_ST={cukup:['Cukup','t-g'],lewat:['Lewat','t-r'],hampir:['Hampir','t-a'],ok:['Kumpul','t-b']};
 const TY_CADANG={ox:[['Insurans & cukai jalan van','Kenderaan & minyak',''],['Bonus Hari Raya staf','Gaji staf','Ikut tahun Hijrah'],['Langganan tahunan (domain, Canva)','Lain-lain (keluar)',''],['Lesen perniagaan / PBT','Lain-lain (keluar)','']],
@@ -1498,7 +1479,6 @@ if(D.ty) h+=tyEditHtml(D.ty,d.kat.keluar,'dr')+'<div class="row" style="gap:8px;
 else h+=(T&&T.list.length?tyList(T,'dr'):'<div class="em">Belum ada. Contoh: takaful kereta, persiapan Hari Raya, yuran sekolah anak, zakat tahunan.</div>');
 return h+'</div>';
 }
-/* ---------- v2.8 ANALISIS BULANAN (Profit First) ---------- */
 async function anLoad(jana){ S.data.an=await call('api_analisis',S.pin,S.an.ym||'',!!jana); S.an.ym=S.data.an.ym; }
 function anWarna(s){ return s>=80?'#15803D':s>=60?'#B45309':'#B91C1C'; }
 function anRing(s){ const r=44,c=2*Math.PI*r,f=Math.max(0,Math.min(100,s))/100*c,w=anWarna(s); return '<svg width="112" height="112" viewBox="0 0 112 112" role="img" aria-label="Skor '+s+' daripada 100"><circle cx="56" cy="56" r="'+r+'" fill="none" stroke="#EEF2F6" stroke-width="10"/><circle cx="56" cy="56" r="'+r+'" fill="none" stroke="'+w+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+f.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 56 56)"/><text x="56" y="60" text-anchor="middle" font-size="28" font-weight="700" fill="'+w+'" font-family="Poppins,system-ui,sans-serif">'+s+'</text><text x="56" y="78" text-anchor="middle" font-size="10" fill="#6B7280" font-family="Poppins,system-ui,sans-serif">/ 100</text></svg>'; }
@@ -1544,7 +1524,6 @@ h+='<section class="box"><div class="hd"><h2>Risiko &amp; perhatian</h2></div><d
 h+='<section class="box noprint"><div class="li" style="justify-content:space-between;gap:10px"><div style="flex:1 1 220px"><b style="font-size:14px">Email automatik setiap 1hb, 8 pagi</b><div class="sub" style="font-size:12px">'+(d.emel?'Hidup':'Mati')+' · ke '+esc(d.kepada||'')+'</div></div><button class="btn sm" data-act="anEmel" data-v="uji">Hantar sekarang</button><button class="btn sm" data-act="anEmel" data-v="'+(d.emel?'mati':'hidup')+'">'+(d.emel?'Matikan':'Hidupkan')+'</button></div></section>';
 return h;
 }
-/* ---------- v2.9 Penyata bank PDF (Maybank) — dibaca dalam peranti, tidak dimuat naik ---------- */
 let PDFJS_P=null;
 function muatPdfJs(){
 if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
@@ -1644,7 +1623,6 @@ const C=d.rows.filter(r=>r.status==='Belum'&&r.cadang); if(f==='belum'&&C.length
 h+='<section class="box">'+(L.length?L.slice(0,S.pb.lim||60).map(r=>pbRowHtml(r,d)).join('')+(L.length>(S.pb.lim||60)?'<button class="tgmore" data-act="pbLagi">Tunjuk lagi ↓</button>':''):'<div class="li sub">'+(f==='belum'?'Tiada duit tercicir. Semua urus niaga bank ada dalam SAFINAH ✓':'Tiada.')+'</div>')+'</section>'; }
 return h;
 }
-/* ---------- v2.9 Semakan baki (disimpan) ---------- */
 function semakBakiHtml(d){
 const banks=Object.keys(d.baki), V=S.tx.sb||(S.tx.sb={}), H=d.semakan||[];
 const bz=b=>V[b]===''||V[b]==null?null:Math.round((Number(V[b])-d.baki[b])*100)/100;
@@ -1655,7 +1633,6 @@ return '<section class="box"><div class="hd"><div><h2>Semakan baki bank</h2><div
 +'<div class="sub ket" style="font-size:12px">Cuba <b>Padanan penyata PDF</b> dahulu untuk cari transaksi tercicir. Laraskan hanya jika masih tak jumpa — setiap pelarasan dilaporkan dalam Analisis Bulanan.</div><button class="btn p" data-act="sbSimpan">Simpan semakan</button></div>'
 +(H.length?'<div class="li" style="flex-direction:column;align-items:stretch;gap:4px"><span class="klbl">Sejarah semakan</span>'+H.map(x=>'<div class="row between" style="font-size:13px;flex-wrap:nowrap"><span>'+esc(tglTxt(x.tarikh))+' · '+esc(x.bank)+(x.tindakan?' · <i>'+esc(x.tindakan)+'</i>':'')+'</span><b style="color:'+(Math.abs(x.beza)<0.01?'var(--g)':'var(--r)')+'">'+(Math.abs(x.beza)<0.01?'Sepadan':rm(x.beza))+'</b></div>').join('')+'</div>':'')+'</section>';
 }
-/* ---------- v2.9 Bajet event ---------- */
 const EV_KOS=[['sewa','Sewa booth / tapak'],['deposit','Deposit (boleh tuntut balik)'],['inap','Penginapan'],['makan','Makan & minum'],['minyak','Minyak, tol & parking'],['cetak','Cetakan (banner, bunting)'],['kurier','Kurier / angkut kitab'],['elaun','Elaun part-timer'],['lain','Lain-lain']];
 function bajetBlock(p){
 const K=S.kal, d=S.data.kal||{}, B=p.bajet||{}, E=K.bj&&K.bj.id===p.id?K.bj:null, mgPelan=Number(d.margin)||40;
@@ -1820,7 +1797,6 @@ return h;
 function bandingHtml(d){ const B=d.banding||[]; if(!B.length) return '';
 return '<section class="box"><div class="hd"><div><h2>Prestasi event (12 bulan)</h2><div class="sub ket">Untung bersih = untung jualan − semua kos event. Ulang yang hijau, runding atau tinggalkan yang merah.</div></div></div><div class="tbl"><table class="antbl"><thead><tr><th>Event</th><th style="text-align:right">Jualan</th><th style="text-align:right">Kos</th><th style="text-align:right">Untung bersih</th><th style="text-align:right">Pulangan</th></tr></thead><tbody>'
 +B.map(x=>'<tr><td><b>'+esc(x.nama)+'</b><br><small class="sub">'+esc(tglTxt(x.mula))+(x.tutup?'':' · belum tutup event')+'</small></td><td style="text-align:right">'+rm(x.jualan)+'</td><td style="text-align:right">'+rm(x.kos)+'</td><td style="text-align:right;color:'+(x.bersih>=0?'var(--g)':'var(--r)')+'"><b>'+rm(x.bersih)+'</b></td><td style="text-align:right">'+(x.roi===null?'—':x.roi+'%')+'</td></tr>').join('')+'</tbody></table></div></section>'; }
-/* ---------- v2.9 PUSAT RUTIN ---------- */
 const RT_ST={tertunggak:['Tertunggak','t-r'],hariini:['Hari ini','t-a'],minggu:['Minggu ini','t-b'],akan:['Akan datang','t-n'],siap:['Siap ✓','t-g']};
 function rutinHtml(d){ const R=rutinSaya(); if(!R.length) return '';
 const aktif=R.filter(r=>r.status!=='siap'), siap=R.filter(r=>r.status==='siap'), lewat=aktif.filter(r=>r.status==='tertunggak').length;
@@ -1836,14 +1812,9 @@ return '<div class="rtbar noprint" role="region" aria-label="Rutin"><div class="
 +'<div class="rtbb">'+(S.rt.i>0?'<button class="btn sm" data-act="rtGo" data-d="-1" aria-label="Langkah sebelum">‹</button>':'')+(!l.done&&l.manual?'<button class="btn sm" data-act="rtTanda">Tandakan siap</button>':'')+'<button class="btn sm p" data-act="rtGo" data-d="1">'+(akhir?'Selesai':'Seterusnya ›')+'</button><button class="btn sm" data-act="rtTutup" aria-label="Keluar rutin">✕</button></div></div>'; }
 function rtPergi(l){ const o=l.opt||{}; if(o.ox) S.ox.tab=o.ox; if(o.txf) S.tx.filter=o.txf; if(o.kal){ S.kal.sel=o.kal; if(S.kal.month!==o.kal.slice(0,7)){ S.kal.month=o.kal.slice(0,7); S.data.kal=null; } } if(o.an){ S.an.ym=o.an; S.data.an=null; } if(l.page==='rekod') S.R=newRekod('jualan'); go(l.page); }
 async function rtSegar(){ try{ S.data.dash=await call('api_dashboard',S.pin); cacheSet('dash',S.data.dash); rp(); }catch(e){} }
-/* ---------- v2.9 Pendahuluan & kebocoran ---------- */
 function bocorHtml(d){ const B=d&&d.bocor; if(!B) return ''; const P=B.pend||{opex:0,gaji:0}, ada=B.jumlah>0;
 return '<div class="note '+(ada?'n-r':'n-g')+'" style="font-size:13px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span style="flex:1 1 240px">'+(ada?'<b>Kebocoran Maybank bulan ini: '+rm(B.jumlah)+'</b> ('+B.bil+' transaksi '+(modalOn()?'bukan untuk agihan':'bukan untuk stok, pos atau agihan')+')':'<b>✓ Tiada kebocoran Maybank bulan ini</b>')
 +(P.opex||P.gaji?'<br>Pendahuluan belum dipotong: '+(P.opex?'OPEX '+rm(P.opex):'')+(P.opex&&P.gaji?' · ':'')+(P.gaji?'gaji '+rm(P.gaji):'')+' — ditolak sendiri pada agihan seterusnya':'')+'</span>'+(ada?'<button class="btn sm" data-act="bocorLihat">Lihat</button>':'')+'</div>'; }
-function pendOpexHtml(d){ const P=d.pend||{opex:0}, F=S.ox.pd;
-let h='<section class="box"><div class="li" style="justify-content:space-between;gap:10px"><div style="flex:1 1 240px"><b style="font-size:14px">Hong Leong tak cukup?</b><div class="sub" style="font-size:12px">Ambil <b>Pendahuluan OPEX</b> dari Maybank — ia dipotong sendiri daripada bahagian OPEX pada agihan seterusnya, jadi duit stok pulih.'+(P.opex?' <b style="color:var(--r)">Belum dipotong: '+rm(P.opex)+'</b>':'')+'</div></div>'+(F?'':'<button class="btn sm" data-act="pdOx">Ambil pendahuluan</button>')+'</div>';
-if(F) h+='<div class="li" style="flex-direction:column;align-items:stretch;gap:8px"><div class="row" style="gap:8px;align-items:flex-end"><label class="f" style="flex:1 1 130px">Jumlah (RM)<input class="inp" type="number" inputmode="decimal" step="0.01" data-in="pdF" data-k="j" value="'+esc(F.j||'')+'"></label><label class="f" style="flex:2 1 200px">Untuk apa<input class="inp" data-in="pdF" data-k="ket" value="'+esc(F.ket||'')+'" placeholder="cth: bayar sewa stor"></label></div><div class="sub" style="font-size:12px">Selepas simpan, buat pindahan Maybank → Hong Leong dalam app bank dengan rujukan <b>PENDAHULUAN</b>.</div><div class="row" style="gap:8px"><button class="btn sm p" data-act="pdOxSimpan">Simpan pendahuluan</button><button class="btn sm" data-act="pdBatal">Batal</button></div></div>';
-return h+'</section>'; }
 function aliranHtml(d){ const A=d.aliran; if(!A) return ''; const U=d.untung, P=d.pf, mx=Math.max(1,A.masuk,...A.keluar.map(x=>x.v));
 const seg=[['Modal stok (kos kitab)',U.kos,'#94A3B8'],['Profit',P.akaun[0].jumlah,'#064C7D'],['Cukai',P.akaun[1].jumlah,'#6B7280'],['Gaji pengasas',P.akaun[2].jumlah,'#15803D'],['OPEX',P.akaun[3].jumlah,'#B45309'],['Untung belum diagih',P.belumAgih,'#FCA5A5']].filter(x=>x[1]>0), tot=seg.reduce((a,x)=>a+x[1],0)||1;
 return '<section class="box"><div class="hd"><div><h2>Ke mana duit jualan pergi?</h2><div class="sub">Jualan '+rm(U.jualan)+' · sepatutnya dibahagi begini, dan beginilah duit sebenar keluar dari Maybank</div></div></div>'
@@ -1851,10 +1822,9 @@ return '<section class="box"><div class="hd"><div><h2>Ke mana duit jualan pergi?
 +'<div class="li" style="flex-direction:column;align-items:stretch;gap:6px"><span class="klbl">Sebenar — duit keluar dari Maybank</span><div class="row between" style="font-size:13px"><span>Duit masuk Maybank</span><b class="amt-in">'+rm(A.masuk)+'</b></div>'
 +A.keluar.map(x=>'<div><div class="row between" style="font-size:13px;flex-wrap:nowrap"><span>'+(x.bocor?'<b style="color:var(--r)">⚠ '+esc(x.k)+'</b>':esc(x.k))+'</span><b>'+rm(x.v)+'</b></div><div class="bar" style="height:6px"><i style="width:'+(x.v/mx*100)+'%;background:'+(x.bocor?'var(--r)':'#94A3B8')+'"></i></div></div>').join('')+'</div>'
 +'<div class="note '+(A.bocor>0?'n-r':'n-g')+'" style="margin:8px 16px 16px;font-size:13px">'+(A.bocor>0?'<b>Kebocoran '+rm(A.bocor)+'</b> — duit Maybank '+(modalOn()?'yang keluar bukan melalui agihan':'yang sepatutnya modal stok tetapi keluar untuk perkara lain')+'. Inilah sebab jualan ada tetapi akaun rasa kosong.':'<b>✓ Tiada kebocoran.</b> '+(modalOn()?'Maybank hanya digunakan untuk agihan, refund dan caj bank.':'Maybank hanya digunakan untuk stok, pos dan agihan.')+'')+(A.pend&&(A.pend.opex||A.pend.gaji)?' Pendahuluan belum dipotong: '+rm(A.pend.opex+A.pend.gaji)+'.':'')+'</div></section>'; }
-/* ---------- v3.0 SUSUNAN 16 HALAMAN: halaman berkaitan digabung sebagai tab ---------- */
 const TABS={tunai:['tunai','padan'],opex:['opex','pulang'],laporan:['laporan','analisis','cukai'],pelanggan:['pelanggan','blast'],stok:['stok','hajat'],gaji:['gaji','pekerja']};
 const TABPARENT=(function(){ const o={}; Object.keys(TABS).forEach(c=>TABS[c].forEach(x=>{ o[x]=c; })); return o; })();
-TABPARENT.po='kalendar'; // v4.0.5: tempahan musim dibuka dari kad program Maarad
+TABPARENT.po='kalendar';
 const NAVNAMA={tunai:'Aliran Tunai',opex:'Belanja Bisnes',laporan:'Laporan',pelanggan:'Pelanggan',stok:'Perlu Dibeli',gaji:'Staf & Gaji',kalendar:'Kalendar & Event',imp:'Import Wasep.me'};
 const NAVDESC={tunai:'Transaksi, baki & padanan penyata bank',opex:'Bajet, bil tetap, kos tahunan & pulang modal',laporan:'Bulan ini, analisis Profit First & cukai tahunan',pelanggan:'Profil pelanggan & blast WhatsApp',stok:'Stok rendah, kitab laris & hajat pelanggan',gaji:'Gaji, slip & profil pekerja',kalendar:'Program, booth, bajet & laporan event'};
 const TABNAMA={tunai:'Transaksi & baki',padan:'Padanan penyata',opex:'Bajet & bil',pulang:'Pulang modal',laporan:'Bulan ini',analisis:'Analisis bulanan',cukai:'Tahunan & cukai',pelanggan:'Profil pelanggan',blast:'Blast WhatsApp',posting:'Posting medsos',templat:'Jawapan pantas',stok:'Stok & beli semula',hajat:'Hajat pelanggan',po:'Pre-order musim',gaji:'Gaji & slip',pekerja:'Pekerja'};
@@ -1879,7 +1849,6 @@ return '<div><h1>Tetapan Modul</h1><div class="sub ket">Matikan bahagian yang bi
 +'<section class="box">'+MODUL.map(x=>{ const on=E.indexOf(x[0])<0; return '<label class="li" style="justify-content:space-between;gap:12px;cursor:pointer"><span style="flex:1;min-width:0"><b style="font-size:14px">'+esc(x[1])+'</b><span class="sub" style="display:block;font-size:12px">'+esc(x[2])+'</span></span><span class="tog '+(on?'on':'')+'"><input type="checkbox" data-in="mdT" data-k="'+x[0]+'" '+(on?'checked':'')+' aria-label="'+esc(x[1])+'"><i></i></span></label>'; }).join('')+'</section>'
 +'<div class="note n-n ket" style="font-size:13px">Teras SAFINAH (Utama, Rekod, Aliran Tunai, Bahagi Duit, Belanja, Laporan, Katalog, Invois, Staf &amp; Gaji) sentiasa hidup.</div><button class="btn p" data-act="mdSimpan" style="align-self:flex-start">Simpan</button>'+amanHtml(); }
 async function oxLoad(){ S.data.ox=await call('api_opex',S.pin,S.ox.month||''); if(!S.ox.month) S.ox.month=S.data.ox.ym; if(S.data.ox.ym===((S.boot&&S.boot.today)||'').slice(0,7)) cacheSet('ox',S.data.ox); }
-/* ---------- RINGKASAN PENGASAS (v1.7) ---------- */
 function pctChg(a,b){ return b?Math.round((a-b)/Math.abs(b)*100):null; }
 function chgTag(a,b,baik){ const c=pctChg(a,b); if(c===null) return '<span class="sub" style="font-size:12px">tiada data '+(S.data.rk?S.data.rk.lepas.label:'')+'</span>'; const up=c>=0, good=baik==='turun'?!up:up; return '<span style="font-size:13px;font-weight:600;color:'+(c===0?'var(--mut)':(good?'var(--g)':'var(--r)'))+'">'+(c===0?'= sama':(up?'▲ ':'▼ ')+Math.abs(c)+'%')+'</span> <span class="sub" style="font-size:12px">vs '+esc(S.data.rk.lepas.label)+'</span>'; }
 function ringkasHtml(){
@@ -1950,7 +1919,6 @@ h+='<div class="row" style="align-items:stretch">'
 return h;
 }
 async function rkLoad(){ S.data.rk=await call('api_ringkasan',S.pin,S.lap.tempoh||'bulan',S.lap.month||''); if(!S.lap.month) S.lap.month=S.data.rk.ym; if((S.lap.tempoh||'bulan')==='bulan') cacheSet('rk',S.data.rk); }
-/* ---------- LAPORAN CUKAI TAHUNAN (v1.7) ---------- */
 function ckRow(label,v,o){ o=o||{}; const neg=v<0; return '<div class="li" style="justify-content:space-between;flex-wrap:nowrap;gap:10px;'+(o.b?'font-weight:700;background:var(--soft)':'')+(o.ind?';padding-left:28px':'')+'"><span style="flex:1;min-width:0">'+label+(o.nota?'<div class="sub" style="font-size:12px;font-weight:400">'+o.nota+'</div>':'')+'</span><span class="'+(o.out?'amt-out':'')+'" style="white-space:nowrap">'+(v===null||v===undefined?'<span class="tag t-a">belum diisi</span>':(o.out&&v?'− ':'')+(neg?'− ':'')+rm(Math.abs(v)))+'</span></div>'; }
 function ckNum(k,label,v,help){ return '<label class="f" style="flex:1 1 200px">'+label+'<input class="inp" type="number" inputmode="decimal" step="0.01" data-in="ckF" data-k="'+k+'" value="'+esc(v===null||v===undefined?'':v)+'">'+(help?'<span class="sub ket" style="font-size:12px;font-weight:400">'+help+'</span>':'')+'</label>'; }
 function cukaiHtml(){
@@ -2025,7 +1993,6 @@ if(hi<0) throw new Error('Tak jumpa lajur nama produk dan kuantiti dalam fail in
 const H=rows[hi], iN=H.findIndex(c=>/nama|produk|judul|product|name|tajuk/i.test(c)), iQ=H.findIndex(c=>/stok|stock|kuantiti|quantity|qty|baki|jumlah unit/i.test(c));
 return rows.slice(hi+1).map(r=>({judul:r[iN]||'',q:Number(String(r[iQ]||'').replace(/[^0-9.\-]/g,''))||0})).filter(x=>x.judul&&x.q>0);
 }
-/* ---------- v2.2 PEMBANGUNAN DIRI (Pengurus Utama sahaja) ---------- */
 const DR_TABS=[['ringkas','Ringkasan'],['wang','Kewangan'],['hutang','Hutang'],['jadual','Jadual'],['galeri','Galeri'],['resume','Resume']];
 const PF_LIST={
 pengalaman:{t:'Pengalaman',f:[['jawatan','Jawatan'],['organisasi','Organisasi'],['mula','Mula','cth 2023'],['tamat','Tamat','kosong = Kini'],['butiran','Tugas & pencapaian (satu baris satu)','ta']]},
@@ -2302,7 +2269,6 @@ async function drGLoad(){ S.data.drg=await call('api_diriGaleri',S.pin); }
 async function drGFull(id){ if(S.dr.full[id]) return; try{ S.dr.full[id]=await call('api_diriGambar',S.pin,id); if(S.dr.lihat===id) rp(); }catch(e){ toast(e.message); } }
 function drAsal(file){ return new Promise((ok,no)=>{ if(file.size>20*1024*1024) return no(new Error(file.name+' melebihi 20 MB')); const fr=new FileReader(); fr.onerror=()=>no(new Error('Gagal baca '+file.name)); fr.onload=()=>ok(String(fr.result).split(',')[1]); fr.readAsDataURL(file); }); }
 async function drKecil(file,max,q){ const G=await bukaGambar(file); try{ const b=kanvas(G,max), t=kanvas(G,240); return {data:b.c.toDataURL('image/jpeg',q).split(',')[1], w:b.w, h:b.h, ow:G.w, oh:G.h, thumb:t.c.toDataURL('image/jpeg',0.6).split(',')[1]}; } finally{ G.tutup(); } }
-/* ---------- v2.5 KALKULATOR PULANG MODAL ---------- */
 const PM_CSS='.pm{display:flex;flex-direction:column;gap:16px;--dk:#0B2A47;--dm:#64748B;--dl:#E8ECF1}'
 +'.pm .seg{display:flex;gap:4px;background:#F1F4F8;border-radius:12px;padding:4px;overflow-x:auto;scrollbar-width:none}.pm .seg::-webkit-scrollbar{display:none}'
 +'.pm .seg button{flex:1 0 auto;border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--dm);padding:9px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}.pm .seg button.on{background:#fff;color:var(--dk);box-shadow:0 1px 3px rgba(15,23,42,.12)}'
@@ -2407,7 +2373,6 @@ if(jg) h+='<div class="cd"><h3>Cadangan harga tiket untuk '+jg+' peserta</h3><ta
 if(!tiket&&!jg) h+='<div class="cd"><div class="sub">Isi harga tiket, atau jangkaan peserta untuk cadangan harga.</div></div>';
 return h; }
 async function pmLoad(){ S.data.pm=await call('api_pulangModal',S.pin); }
-/* ---------- v2.1 BLAST WHATSAPP · MOD PANTAS ---------- */
 const WB_SALAM=['Assalamualaikum','Assalamualaikum wbt','Assalamualaikum warahmatullah'];
 const WB_KAKI='Balas BERHENTI jika tak mahu terima info kitab.';
 const WB_TPL=[
@@ -2485,7 +2450,6 @@ h+='<details class="box"><summary class="hd" style="cursor:pointer"><h2>Belum ('
 return h;
 }
 async function wbLoad(){ S.data.bs=await call('api_blast',S.pin,S.bs.open||''); if(S.bs.open&&!S.data.bs.buka) S.bs.open=null; }
-/* ---------- v2.0 BACA FAIL JADUAL (xlsx / xls-html / csv) tanpa pustaka luar ---------- */
 async function bacaJadual(f){
 const buf=new Uint8Array(await f.arrayBuffer());
 if(buf[0]===0x50&&buf[1]===0x4B) return await xlsxRows(buf);
@@ -2523,7 +2487,6 @@ return rows.slice(hi+1).map(r=>{ const st=String(r[I.stok]==null?'':r[I.stok]).t
 return {nama:String(r[I.nama]||'').trim(),label:I.label>-1?String(r[I.label]||'').trim():'',harga:I.harga>-1?nb(r[I.harga]):0,berat:I.berat>-1?nb(r[I.berat]):0,
 stok:(st===''||st==='-')?null:nb(st),terjual:I.terjual>-1?nb(r[I.terjual]):0,jumlah:I.jumlah>-1?nb(r[I.jumlah]):0}; }).filter(x=>x.nama);
 }
-/* ---------- v2.0 STOK & PRESTASI KITAB ---------- */
 function stKira(d){
 const T=S.st, hari90=Math.max(7,Math.min(90,d.sejak?Math.round((new Date(d.today)-new Date(d.sejak))/864e5):90)), mg=hari90/7;
 return d.rows.map(r=>{ const rate=r.q90/mg, habis=r.s<=0, minggu=(!habis&&rate>0)?r.s/rate:null;
@@ -2630,7 +2593,6 @@ const d=S.data.st, L=stKira(d).filter(r=>r.beli).sort((a,b)=>(b.q180-a.q180)||(b
 return 'Senarai beli semula — Hikmah Pendita Resources ('+tglTxt(d.today)+')\n\n'+L.map((r,i)=>(i+1)+'. '+(r.j||r.n)+' — '+(r.cad?r.cad+' naskhah':'(tentukan)')).join('\n');
 }
 async function stLoad(){ S.data.st=await call('api_stok',S.pin); }
-/* ---------- KATALOG ---------- */
 async function katReload(msg){ S.data.kat=await call('api_katalog',S.pin); cacheSet('kat',S.data.kat); S.boot.katalog=S.data.kat.rows.map(k=>({judul:k.judul,harga:k.hargaJual})); toast(msg); repaint(); }
 const BERAT_CEPAT=[250,500,800,1000,1500,2000,3000,5000,10000,15000,20000];
 function kgVal(g){ g=Number(g); return g?String(Math.round(g)/1000):''; }
@@ -2650,7 +2612,6 @@ let h='<section class="card" style="gap:10px;'+(lewat?'border-color:#FDBA74;back
 if(isOwner()) h+='<div class="row"><label class="f" style="flex:0 1 160px">Kadar baru (LE)<input class="inp" type="number" inputmode="decimal" step="0.1" id="kadarIn" value="'+esc(d.rate)+'"></label><button class="btn p" style="align-self:flex-end" data-act="kadarSave">Simpan &amp; tanda disemak</button></div>';
 return h+'</section>';
 }
-/* ---------- v3.7 TAPIS KITAB BERGANDA (Lapis 1, sama seperti Code.gs) ---------- */
 const KS_BUANG = ['AL', 'EL', 'WA', 'WAL', 'LI', 'BI', 'FI', 'SET', 'JILID', 'JUZ', 'JUZUK'];
 const KS_TETAP = { SYARAH: 'SRH', SYARH: 'SRH', SHARH: 'SRH', SHARAH: 'SRH', SYAREH: 'SRH', SYARHU: 'SRH', SHARHU: 'SRH' };
 function kRangka(t) {
@@ -2799,7 +2760,6 @@ let h='<section class="box"><div class="hd"><div><h2>Kadar pos dari Mesir</h2><d
 +'<div class="li"><button class="btn p sm" data-act="posSave">Simpan kadar pos</button></div></section>';
 return h;
 }
-/* ---------- LAPORAN ---------- */
 function barChart(vals, target){
 const n=vals.length, W=Math.max(320,n*22+40), H=200, pad=28, max=Math.max(1,...vals,target||0)*1.1;
 const bw=(W-pad-8)/n;
@@ -2809,7 +2769,6 @@ vals.forEach((v,i)=>{ const h=(H-10)*v/max, x=pad+i*bw+2; g+='<rect x="'+x+'" y=
 if(target){ const y=H-(H-10)*target/max; g+='<line x1="'+pad+'" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="var(--a)" stroke-dasharray="5 4"/><text x="'+W+'" y="'+(y-4)+'" font-size="10" text-anchor="end" fill="var(--a)">sasaran sehari</text>'; }
 return g+'</svg>';
 }
-/* ---------- PEKERJA ---------- */
 const JENIS=['Tetap','Part-time','Part-timer event'];
 function maskKp(k){ k=String(k||''); return k.length>=4?'******-**-'+k.slice(-4):k; }
 function initials(n){ return String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase(); }
@@ -2848,7 +2807,6 @@ if(e.id&&(e.sejarah||[]).length) h+='<h3>Sejarah gaji</h3><div class="box">'+e.s
 h+='<div class="row"><button class="btn p" style="flex:1" data-act="pkSave">Simpan</button><button class="btn" data-act="pkCancel">Batal</button></div></section>';
 return h;
 }
-/* ---------- GAJI ---------- */
 function setGaji(d){ S.data.gj=d; S.gj.month=d.bulan; S.gj.rows=JSON.parse(JSON.stringify(d.rows)); }
 function r2(n){ return Math.round((Number(n)||0)*100)/100; }
 function calcG(r,rt){
@@ -2890,7 +2848,6 @@ if(st==='Disahkan') h+='<section class="card" style="gap:12px"><h2>Bayar gaji</h
 if(st==='Dibayar') h+='<div class="note n-g">Gaji '+esc(d.label)+' dibayar ✓ Rekod duit keluar dah masuk Aliran Tunai. Tekan "Lihat slip" untuk cetak atau hantar ke WhatsApp.</div>';
 return h;
 }
-/* ---------- SLIP GAJI ---------- */
 function slipHtml(g,co){
 const c=calcG(g,{kwspP:0,kwspM:0,perkesoP:0,perkesoM:0,sipP:0,sipM:0});
 const earn=[[g.unit==='bulan'?'Gaji asas':'Upah ('+(g.hari||0)+' hari × '+rm(g.kadar)+')',g.unit==='bulan'?g.gajiAsas:r2((+g.hari||0)*(+g.kadar||0))],['Elaun',g.elaun],['Komisen / insentif',g.komisen]].filter(x=>+x[1]);
@@ -2950,11 +2907,9 @@ v.innerHTML='<div class="slipwrap"><div class="row slipbar" style="justify-conte
 v.style.display='block'; v.scrollTop=0;
 try{ suratNota(v); }catch(e){}
 }
-/* ---------- KALENDAR PROGRAM (v1.3) ---------- */
 const HARI=['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'];
 const BLN=['Jan','Feb','Mac','Apr','Mei','Jun','Jul','Ogo','Sep','Okt','Nov','Dis'];
 function tglTxt(d){ if(!d) return ''; const p=String(d).split('-'); return (+p[2])+' '+BLN[(+p[1]||1)-1]+' '+p[0]; }
-/* ---------- v2.3 COUNTDOWN PROGRAM ---------- */
 const CD_CSS='.cdc{display:flex;gap:16px;align-items:center;width:100%;background:#fff;border:1px solid #E5E7EB;border-radius:16px;padding:14px 16px;text-align:left;font:inherit;color:inherit;cursor:pointer}'
 +'.cdc .cdn{width:74px;height:74px;border-radius:14px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;line-height:1}'
 +'.cdc .cdn b{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums}.cdc .cdn small{font-size:9.5px;font-weight:700;letter-spacing:.6px;margin-top:4px;text-transform:uppercase}'
@@ -2967,12 +2922,6 @@ function cdPill(mula,akhir,masa){ if(!mula) return ''; const c=cdHari(mula,akhir
 const t=c.on?'Sedang berlangsung':c.n===0?'Hari ini'+(masa?' · '+masa:''):c.n===1?'Esok':c.n===2?'Lusa':'Dalam '+c.n+' hari';
 return '<span class="cdp" style="background:'+g[1]+';color:'+g[2]+'">'+esc(t)+'</span>'; }
 function cdTunjuk(p){ if(!p) return false; const c=cdHari(p.mula,p.akhir); return c.on||(c.n>=0&&c.n<=30); }
-function cdCard(p){ if(!cdTunjuk(p)) return '';
-const c=cdHari(p.mula,p.akhir), g=cdGaya(c), pct=p.jum?Math.round(p.siap/p.jum*100):null;
-const t=(S.boot&&S.boot.today)||'', hk=c.on?Math.round((new Date(t+'T00:00:00')-new Date(p.mula+'T00:00:00'))/864e5)+1:0, hj=c.on?Math.round((new Date((p.akhir||p.mula)+'T00:00:00')-new Date(p.mula+'T00:00:00'))/864e5)+1:0;
-const big=c.on?'H'+hk:String(c.n), lbl=c.on?'dari '+hj+' hari':c.n===0?'Hari ini':'Hari lagi';
-return '<style>'+CD_CSS+'</style><button class="cdc" data-act="go" data-p="kalendar"><div class="cdn" style="background:'+g[0]+'"><b>'+big+'</b><small>'+lbl+'</small></div><div class="cdm"><span class="cdl">'+(c.on?'Sedang berlangsung':'Program seterusnya')+'</span><b>'+esc(p.nama)+'</b><span class="sub" style="font-size:13px">'+esc(tarikhJulat(p.mula,p.akhir))+(p.masa?' · '+esc(p.masa):'')+(p.lokasi?' · '+esc(p.lokasi):'')+'</span>'
-+(pct!==null?'<div class="cdb"><i style="width:'+pct+'%;background:'+(pct>=100?'#15803D':pct>=60?'#0B3B60':'#B45309')+'"></i></div><span class="sub" style="font-size:12px">Persediaan <b style="color:'+(pct>=100?'#15803D':'inherit')+'">'+pct+'%</b> · '+p.siap+'/'+p.jum+' senarai semak'+(pct<100&&c.n<=3&&!c.on?' · <b style="color:#B91C1C">perlu disegerakan</b>':'')+'</span>':'')+'</div></button>'; }
 function tarikhJulat(a,b){ if(!a) return ''; if(!b||a===b) return tglTxt(a); const pa=a.split('-'), pb=b.split('-'); if(pa[0]===pb[0]&&pa[1]===pb[1]) return (+pa[2])+'–'+tglTxt(b); return tglTxt(a)+' – '+tglTxt(b); }
 function addDaysC(ymd,n){ const p=String(ymd).split('-'); const d=new Date(+p[0],+p[1]-1,+p[2]+n); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2); }
 function tyCls(j){ return 'ty-'+String(j||'Lain-lain').split(/[ \/]/)[0]; }
@@ -3072,7 +3021,6 @@ if(navigator.clipboard&&navigator.clipboard.writeText) return navigator.clipboar
 return Promise.resolve(fallbackCopy(t));
 }
 function fallbackCopy(t){ const a=document.createElement('textarea'); a.value=t; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); let ok=false; try{ ok=document.execCommand('copy'); }catch(e){} a.remove(); return ok; }
-/* ---------- INVOIS & HUTANG (v1.3) ---------- */
 const SUSULAN=[[14,'Susulan pertama · WhatsApp pegawai'],[30,'Susulan kedua · tanya status bayaran']];
 function invStage(x){
 if(x.status==='Batal') return {t:'Batal',c:'t-n'};
@@ -3250,7 +3198,6 @@ async ivHantar(el){ try{ const r=await run(call('api_hantarInvois',S.pin,el.data
 async ivLulus(el){ try{ const r=await run(call('api_lulusDok',S.pin,'invois',el.dataset.id)); S.data.iv=r; S.iv.open=r.savedId; toast('Diluluskan ✓'); rp(); }catch(er){} },
 ivPrint(el){ const x=S.data.iv.rows.find(r=>r.id===el.dataset.id); openView(invDoc(x), x.telefon&&x.status!=='Batal'?invWa(x,0):''); }
 };
-/* ---------- SURAT RASMI (v1.3) ---------- */
 const BLN_PENUH=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
 function tglPenuh(d){ if(!d) return ''; const p=String(d).split('-'); return (+p[2])+' '+BLN_PENUH[(+p[1]||1)-1]+' '+p[0]; }
 function julatPenuh(a,b){ if(!a) return ''; if(!b||a===b) return tglPenuh(a); return tglPenuh(a)+' hingga '+tglPenuh(b); }
@@ -3461,7 +3408,6 @@ S.data.sr=r; S.sr.edit=null; S.sr.open=r.savedId; S.sr.f='Semua'; S.sr.q=''; rep
 const s=r.rows.find(x=>x.id===r.savedId); if(s) openView(suratDoc(srFromRow(s)),''); }catch(er){}
 }
 };
-/* ---------- RESIT JUALAN (v1.3.2) ---------- */
 function resitNo(t){ const d=String(t.tarikh||'').replace(/-/g,''); return 'R'+d+'-'+String(t.id||'').slice(-4).toUpperCase(); }
 function progNama(id){ if(!id) return ''; const l=(S.boot&&S.boot.program)||[]; const p=l.find(x=>x.id===id); if(p) return p.nama; const k=S.data.kal&&S.data.kal.rows.find(x=>x.id===id); return k?k.nama:''; }
 function resitData(t){
@@ -3502,7 +3448,6 @@ baucar(el){ const t=S.data.tx.rows.find(x=>x.id===el.dataset.id); if(t) openView
 resitTx(el){ const t=S.data.tx.rows.find(x=>x.id===el.dataset.id); if(t) openResit(t); },
 resitMine(el){ const t=(S.data.dash.mine||[]).find(x=>x.id===el.dataset.id); if(t) openResit(t); }
 };
-/* ---------- SENARAI HAJAT (v1.4 · SOP Borang 1) ---------- */
 const HJ_ST=['Belum beli','Dah order','Pre-order','Dah maklum','Selesai','Batal'];
 const HJ_TAG={'Belum beli':'t-a','Dah order':'t-b','Pre-order':'t-y','Dah maklum':'t-g','Selesai':'t-n','Batal':'t-n','Dipindah':'t-n'};
 function hjMusimChips(d){ const M=(d&&d.musims)||['Kaherah 2027'], v=S.hj.musim&&M.indexOf(S.hj.musim)>-1?S.hj.musim:M[0]; return M.length<2?'<span class="sub" style="font-size:12px">Musim: <b>'+esc(v)+'</b></span>':'<div class="row" style="gap:6px">'+M.slice(0,4).map(m=>'<button class="chip'+(m===v?' on':'')+'" data-act="hjMusim" data-v="'+esc(m)+'">'+esc(m)+'</button>').join('')+'</div>'; }
@@ -3587,7 +3532,6 @@ async hjSt(el){ try{ S.data.hj=await run(call('api_saveHajat',S.pin,{id:el.datas
 async hjSave(el){ const E=S.hj.edit; if(E.status==='Pre-order'&&E.deposit!==''&&!(Number(E.deposit)>0)) return toast('Deposit tidak sah');
 try{ const r=await run(call('api_saveHajat',S.pin,{id:el.dataset.id,status:E.status,deposit:E.deposit,harga:E.harga})); S.data.hj=r; S.hj.edit=null; toast('Disimpan ✓'); rp(); }catch(e){} }
 };
-/* ---------- PEMBELIAN & KARGO (v1.5 · SOP Borang 2, M1, M2) ---------- */
 const BL_TAG={'Dah bayar':'t-b','Dalam kargo':'t-y','Dah sampai':'t-g','Dalam perjalanan':'t-y'};
 function blQ(items){ return items.reduce((a,i)=>a+(Number(i.q)||0),0); }
 function beliHtml(){
@@ -3613,7 +3557,6 @@ return '<button class="li arow" data-act="blOpen" data-id="'+esc(k.id)+'" style=
 }
 return h;
 }
-/* ---------- v4.0.6 deposit / bayar penuh pembawa ---------- */
 function isOps(){ return !!(S.user&&S.user.role==='operasi'); }
 function bolehByr(j,dah){ if(isOwner()) return true; const h=S.data.bl&&S.data.bl.hadOps; return isOps()&&h>0&&(Number(dah)||0)+Number(j)<h-0.001; }
 function hadTxt(){ return 'RM'+Number((S.data.bl&&S.data.bl.hadOps)||1000).toLocaleString('en-MY')+' ke atas: Pengurus Utama bayar'; }
@@ -3682,7 +3625,6 @@ return '<section class="card" style="border:2px solid var(--b);gap:14px"><h2>'+(
 +(isOwner()&&!e.dibayar?'<label class="chk"><input type="checkbox" data-in="blBy" '+(e.rekodBayar?'checked':'')+'><span>Rekod bayaran ejen sebagai Duit Keluar dari '+bankStokF()+'</span></label>':'')
 +'<div class="row"><button class="btn p" style="flex:1" data-act="blSave">Simpan pesanan</button><button class="btn" data-act="blCancel">Batal</button></div></section>';
 }
-/* ---------- v3.9.2 ubah kargo + harga pukal ---------- */
 function kargoBaru(e){ const b=Number(e.berat)||0, pb=e.cara==='pukal'?(Number(e.pukal)||0):Math.round(b*(Number(e.kosKg)||0)*100)/100; return {pembawa:pb, lalamove:Number(e.lalamove)||0, jt:Number(e.jt)||0, kg:b?pb/b:0}; }
 function kargoInfo(e){ const n=kargoBaru(e); if(!(n.pembawa>0)) return ''; return e.cara==='pukal'?'Kos sekilo: <b>'+rm(n.kg)+'</b> ('+esc(e.berat||0)+' kg)':'Bayar pembawa: <b>'+rm(n.pembawa)+'</b>'; }
 function kargoBezaHtml(e){ const dah=e.bayar||{}, n=kargoBaru(e), NM={pembawa:'Pembawa',lalamove:'Lalamove',jt:'J&amp;T'};
@@ -3755,7 +3697,6 @@ async blKBayar(el){ const k=S.data.bl.kargo.find(x=>x.id===el.dataset.id), a=el.
 async blSampai(el){ const s2=S.bl.sampai; try{ const r=await run(call('api_sampaiKargo',S.pin,el.dataset.id,{tarikh:s2.tarikh,semak:s2.semak,rosak:s2.rosak,katalog:s2.katalog})); S.data.bl=r; S.bl.res=r.sampai; S.bl.sampai=null; toast('Kitab dah sampai ✓'); repaint(); window.scrollTo(0,0); try{ const b=await call('api_login',S.pin); S.boot.katalog=b.katalog; }catch(e){} }catch(er){} },
 blResX(){ S.bl.res=null; repaint(); }
 };
-/* ---------- TUTUP EVENT & LAPORAN EVENT (v1.5 · SOP M7 langkah 6) ---------- */
 function kosEvent(t){ return t?(Number(t.sewa)||0)+(Number(t.minyak)||0)+(Number(t.elaun)||0)+(Number(t.lain)||0):0; }
 function tutupBlock(p){
 const t=p.tutup, K=S.kal;
@@ -3813,7 +3754,6 @@ async kalTSave(){ const T=S.kal.tutup; try{ const r=await run(call('api_tutupEve
 async kalSemakEv(el){ try{ const r=await run(call('api_semakEvent',S.pin,el.dataset.id,S.kal.month)); setKal(r); toast('Ditanda disemak'); rp(); }catch(er){} },
 kalLap(el){ const p=S.data.kal.rows.find(x=>x.id===el.dataset.id); openView(laporanDoc(p),''); }
 };
-/* ---------- NOTA HANTARAN / DO (v1.5 · SOP M8) ---------- */
 function doDoc(x){
 const co=S.data.iv.syarikat, no=String(x.no).replace(/^INV/,'DO');
 const L='text-align:left';
@@ -3824,7 +3764,6 @@ return '<article class="slip"><div style="display:flex;flex-wrap:wrap;justify-co
 +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;font-size:12px;margin-top:8px"><div style="line-height:2.1"><b>Dihantar oleh</b><br>Nama: ____________________<br>Tarikh: ____________________</div><div style="line-height:2.1"><b>Diterima dalam keadaan baik oleh</b><br>Tandatangan: ________________<br>Nama: ____________________<br>Jawatan: ____________________<br>Tarikh: ____________________<br><span style="display:inline-block;margin-top:6px;border:1px dashed #9CA3AF;width:150px;height:70px;text-align:center;line-height:70px;color:#9CA3AF">Cop rasmi</span></div></div>'
 +'<div style="padding-top:12px;border-top:1px solid #E5E7EB;font-size:11px;color:#4B5563;text-align:center">Sila tandatangan &amp; cop, kemudian kembalikan satu salinan kepada '+esc(co.nama)+'.</div></article>';
 }
-/* ---------- KALENDAR TUGAS (v1.5 · SOP Lampiran) ---------- */
 function tugasKey(){ return 'safinah:tugas:'+(S.user?S.user.name:'')+':'+((S.boot&&S.boot.today)||''); }
 function tugasDone(){ const d=S.data.dash; if(d&&d._lama) return {}; if(d&&d.tugasSelesai) return d.tugasSelesai; try{ return JSON.parse(localStorage.getItem(tugasKey())||'{}'); }catch(e){ return {}; } }
 function tugasList(d){
@@ -3871,7 +3810,6 @@ return '<section class="box"><div class="hd"><h2>'+(d&&d.rutin&&d.rutin.length?'
 +(urut.length>MAX+1?'<button class="tgmore" data-act="tgAll">'+(S.tgAll?'Ringkaskan ↑':'Tunjuk semua '+urut.length+' tugas ↓')+'</button>':'')
 +(t.soon.length||adaAuto?'<div class="li sub" style="font-size:12px;flex-direction:column;align-items:flex-start;gap:2px">'+(t.soon.length?'<b style="color:var(--ink);font-size:13px">Akan datang</b>'+t.soon.map(s=>'<span style="font-size:13px">'+s+'</span>').join(''):'')+(adaAuto?'<span style="margin-top:4px"><i class="tgauto">auto</i> = hilang sendiri bila kerja itu selesai dalam SAFINAH</span>':'')+'</div>':'')+'</section>';
 }
-/* ---------- JAWAPAN PANTAS (v1.5 · SOP M10) ---------- */
 function templatHtml(){
 const d=S.data.tp, E=S.tp.edit, boleh=S.user.role!=='staf';
 let h='<div class="row between"><div><h1>Jawapan Pantas</h1><div class="sub ket">Templat WhatsApp Business · waktu operasi 9 pagi – 6 petang · jawab dalam 2 jam</div></div>'+(boleh&&!E?'<button class="btn p" data-act="tpNew">+ Templat baru</button>':'')+'</div>';
@@ -3892,14 +3830,12 @@ async tpDel(el){ const id=el.dataset.id; if(S.tp.del!==id){ S.tp.del=id; rp(); r
 async tpCopy(el){ const t=S.data.tp.rows.find(x=>x.id===el.dataset.id); const ok=await copyText(t.jawapan); toast(ok?'Disalin — tampal dalam WhatsApp':'Tak dapat salin di peranti ini'); },
 ivDO(el){ const x=S.data.iv.rows.find(r=>r.id===el.dataset.id); openView(doDoc(x),''); }
 };
-/* ---------- LAGI (menu telefon) ---------- */
 function lagiHtml(){
 const items=[['po','Pre-order Musim','Tempahan Kaherah, senarai beli & bawa pulang'],['hajat','Senarai Hajat','Kitab tiada stok & pre-order'],['kalendar','Kalendar Program','Pameran, kuliah, target & kitab terjual'],['invois','Invois & Hutang','Pusat Zakat, Majlis Agama, sekolah & pondok'],['surat','Surat Rasmi','Permohonan booth, lantikan & lain-lain'],['gaji','Gaji & Slip Gaji','Kira gaji, bayar & slip PDF'],['pekerja','Data Pekerja','Profil, bank, caruman & dokumen'],['imp','Import Wasep.me','Muat naik SalesReport'],['agihan','Agihan Profit First','Rentak 10hb & 25hb'],['katalog','Katalog Kitab','Kos, berat & harga jual']];
 const ok=rolePages().map(p=>p[0]);
 return '<h1>Lagi</h1><div class="tiles" style="grid-template-columns:1fr">'+items.filter(x=>ok.indexOf(x[0])>-1).map(x=>'<button class="tile" style="flex-direction:row;justify-content:flex-start;align-items:center;text-align:left;gap:14px;min-height:72px" data-act="go" data-p="'+x[0]+'">'+ico(x[0],26)+'<span style="display:flex;flex-direction:column;align-items:flex-start;text-align:left;flex:1;min-width:0"><b>'+x[1]+'</b><small>'+x[2]+'</small></span></button>').join('')+'</div>'
 +'<button class="btn" data-act="logout">Log keluar</button><div class="sub" style="text-align:center;font-size:12px">SAFINAH v'+APP_VERSI+' · by Hikmah Pendita Resources · 2026</div>';
 }
-/* ---------- tindakan ---------- */
 const ACT = {
 login, logout(){ S.user=null; S.pin=''; S.data={}; S.hs=[]; S.gsOpen=false; S.mnOpen=false; try{localStorage.removeItem('hpr_pin'); Object.keys(localStorage).filter(k=>k.indexOf('safinah:c:')===0).forEach(k=>localStorage.removeItem(k)); }catch(e){} render(); },
 go(el){ go(el.dataset.p); },
@@ -4168,7 +4104,6 @@ pmTab(el){ pmState().tab=el.dataset.v; pmSimpanLocal(); rp(); },
 pmSumber(el){ pmState().sumber=el.dataset.v; pmSimpanLocal(); rp(); },
 async pmSasaran(el){ const s=$('pmProg'); if(!s) return; try{ S.data.pm=await run(call('api_pmSasaran',S.pin,s.value,+el.dataset.v)); toast('Sasaran program ditetapkan ✓'); rp(); }catch(e){} }
 };
-/* ---------- v3.3 NOTA KERJA di Utama (pesanan antara Pengurus Utama, Pengurus Operasi & staf) ---------- */
 const NT_UNTUK=[['Semua','Semua'],['Pengurus Operasi','Pengurus Operasi'],['Pengurus Utama','Pengurus Utama'],['Staf','Staf']];
 const NT_CSS='.ntk{display:flex;flex-direction:column;gap:8px;padding:12px 18px;border-top:1px solid #F3F4F6}.ntk:first-child{border-top:0}'
 +'.ntk.pt{box-shadow:inset 4px 0 0 #B45309}.ntk .ntt{font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}.ntk .ntm{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mut)}'
@@ -4234,7 +4169,6 @@ async ntAksi(el){ try{ const r=await run(call('api_notaTanda',S.pin,el.dataset.i
 async ntPadam(el){ if(S.nt.sure!==el.dataset.id){ S.nt.sure=el.dataset.id; rp(); return; }
 try{ const r=await run(call('api_notaTanda',S.pin,el.dataset.id,'padam')); S.data.dash.nota=r; S.nt.sure=null; toast('Nota dipadam'); rp(); }catch(e){} }
 };
-/* ---------- v3.3 PRE-ORDER MUSIM (Kaherah / pesta buku) ---------- */
 const POK_ST=['Ditempah','Dah beli','Tiada stok','Sampai','Dihantar'];
 const PO_TAG={'Ditempah':'t-n','Dah beli':'t-b','Tiada stok':'t-r','Sampai':'t-y','Dihantar':'t-g'};
 function poHarga(k){ const x=((S.boot&&S.boot.katalog)||[]).find(z=>String(z.judul).toUpperCase()===String(k||'').trim().toUpperCase()); return x&&x.harga?x.harga:''; }
@@ -4429,7 +4363,6 @@ poQ(el){ S.po.q=el.value; refocus('[data-in="poQ"]',el); },
 poMB(el){ S.po.mbaru=el.value; },
 ntF(el){ S.nt.form[el.dataset.k]=el.value; }
 };
-/* ---------- v4.0.5 MAARAD: trip, asing, tukar kitab, kad Maarad ---------- */
 function poTukarHtml(p,i,n,lock){
 if(lock||i.st!=='Tiada stok') return '';
 const T=S.po.tk;
@@ -4526,14 +4459,12 @@ poTk(el){ if(S.po.tk) S.po.tk[el.dataset.k]=el.value; },
 mrdF(el){ if(S.kal.mrd) S.kal.mrd[el.dataset.k]=el.value; }
 });
 Object.assign(CH_PO,{ mrdMusim(el){ if(S.kal.mrd) S.kal.mrd.musim=el.value; } });
-/* ---------- v4.0.5 PAPAN MAARAD (semua tim) ---------- */
 const MAARAD_LOGO='data:image/webp;base64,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';
 function mrLogo(px){ return '<img src="'+MAARAD_LOGO+'" alt="Logo Maarad Kutub Kaherah" style="width:'+px+'px;height:auto;border-radius:8px;flex:0 0 auto">'; }
 S.mr={q:'', rf:null, dk:null, dv:'', lb:false, lr:false, sure:null, bf:null};
 ['PAGES_OWNER','PAGES_OPS','PAGES_STAF','PAGES_KONTEN'].forEach(n=>{ const L={PAGES_OWNER,PAGES_OPS,PAGES_STAF,PAGES_KONTEN}[n]; if(!L.some(p=>p[0]==='maarad')) L.splice(1,0,['maarad','Papan Maarad']); });
 GROUPS.splice(1,0,{id:'g-maarad',nama:'Maarad',icon:'kalendar',subs:['maarad']});
 SUBNAMA.maarad='Papan Maarad'; SHORT.maarad='Maarad';
-/* v4.1 cari reruai: rumi atau Arab, tanpa perlu ejaan tepat */
 let RR_L=null, RR_V='', RR_SIAP=false, RR_ERR=false;
 const RR_AR={'ب':'b','پ':'b','ت':'t','ط':'t','ث':'s','س':'s','ص':'s','ج':'j','ح':'h','ه':'h','خ':'K','د':'d','ذ':'d','ض':'d','ظ':'d','ز':'d','ر':'r','ش':'S','غ':'G','ف':'f','ق':'k','ك':'k','ل':'l','م':'m','ن':'n'};
 const RR_UMUM=['dar','daar','maktabah','maktabat','maktaba','muassasah','muasasah','muassasat','syarikat','syarikah','markaz','al','el','ar','as','asy','ash','ad','an','at','az','lil','wa','دار','الدار','مكتبة','المكتبة','مكتبه','مؤسسة','المؤسسة','شركة','مركز','للنشر','والنشر','والتوزيع','للطباعة','للطبع','و'];
@@ -4619,7 +4550,7 @@ const d=S.data.mr, V=S.mr;
 let h='<style>'+NT_CSS+'</style>';
 if(!d) return h+'<h1>Papan Maarad</h1><div class="sub">Memuatkan…</div>';
 if(d.tiada) return h+'<h1>Papan Maarad</h1><section class="card"><div class="sub">Belum ada program Maarad.'+(d.role==='pemilik'?' Buka Kalendar → program trip → <b>Sambung tempahan musim</b>.':' Pengurus Utama perlu sambung tempahan musim dahulu.')+'</div></section>';
-const P=d.prog, t=d.today, hari=t<P.mula?'Bermula dalam '+mrHari(t,P.mula)+' hari':t>P.akhir?'Maarad sudah tamat':'Hari '+(mrHari(P.mula,t)+1)+' / '+(mrHari(P.mula,P.akhir)+1);
+const P=d.prog, t=d.today, hari=t<P.mula?(mrHari(t,P.mula)>7?'Bermula dalam '+mrHari(t,P.mula)+' hari':'Bermula '+(mrHari(t,P.mula)===1?'esok, ':'')+kdJulat({mula:P.mula})):t>P.akhir?'Maarad sudah tamat':'Hari '+(mrHari(P.mula,t)+1)+' / '+(mrHari(P.mula,P.akhir)+1);
 h+='<div style="display:flex;align-items:center;gap:12px">'+mrLogo(64)+'<div style="min-width:0"><h1>'+esc(P.nama)+'</h1><div class="sub">Papan Maarad · '+hari+'</div></div></div>';
 h+=rrCariHtml();
 const R=d.ringkas;
@@ -4689,7 +4620,6 @@ const _lp=loadPage; loadPage=async function(p){ if(p==='maarad'){ rrMuat(); S.da
 const _pb=pageBody; pageBody=function(){ return S.page==='maarad'?mrPapanHtml():_pb(); };
 const _ao=autoOk; autoOk=function(p){ if(p==='maarad'){ const a=document.activeElement; return !S.mr.rf&&!S.mr.dk&&!S.mr.bf&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)); } return _ao(p); };
 })();
-/* ---------- v4.0.8 RAKAN JUALAN ---------- */
 S.rj={ym:null,f:'semua',form:null,serah:null,cari:'',hasil:null,sure:null,lagi:false};
 [[PAGES_OWNER,'pelanggan'],[PAGES_OPS,'pelanggan']].forEach(x=>{ if(!x[0].some(p=>p[0]==='rakan')) x[0].splice(x[0].findIndex(p=>p[0]===x[1])+1,0,['rakan','Rakan Jualan']); });
 GROUPS.find(g=>g.id==='g-jual').subs.push('rakan'); SUBNAMA.rakan='Rakan Jualan'; NAVNAMA.rakan='Rakan Jualan'; SHORT.rakan='Rakan';
@@ -4768,7 +4698,6 @@ const _lp=loadPage; loadPage=async function(p){ if(p==='rakan'){ S.data.rj=await
 const _pb=pageBody; pageBody=function(){ return S.page==='rakan'?rakanHtml():_pb(); };
 const _ao=autoOk; autoOk=function(p){ if(p==='rakan'){ const a=document.activeElement; return !S.rj.form&&!S.rj.serah&&!S.rj.hasil&&!S.rj.gb&&!S.rj.tolak&&!S.rj.posF&&!S.rj.posU&&!S.rj.posM&&!S.rj.sure&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)); } return _ao(p); };
 })();
-/* ---------- v4.0.8 PINTU RAKAN (skrin untuk rakan jualan) ---------- */
 S.rs={tab:'pilih',step:'senarai',q:'',bid:'',had:30,c:{},f:{nama:'',telefon:'',alamat:'',kawasan:'',catatan:''},g:null,pilih:{},gk:null,siap:null,muat:false,sure:null};
 const RKN_CSS='.rs{max-width:680px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:0 16px 130px;display:flex;flex-direction:column;gap:16px;box-sizing:border-box}'
 +'.rs-h{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 2px}.rs-h img{width:44px;height:44px;object-fit:contain;flex:none;mix-blend-mode:multiply}.rs-h>span{flex:1;min-width:0}.rs-h b,.rs-h small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rs-h small{color:var(--mut);font-size:12px}'
@@ -4780,12 +4709,12 @@ const RKN_CSS='.rs{max-width:680px;margin:0 auto;min-height:100vh;min-height:100
 +'.rs-net{font-size:34px;line-height:1.1;letter-spacing:-1px;white-space:nowrap}.rs .card,.rs .box{flex:none}.rs h1{margin:0}.rs .btn{min-height:44px}.rs textarea.inp{padding:12px 14px;min-height:96px}.rs-l{font-weight:600;font-size:14px;margin-bottom:8px}';
 const RKN_ST={'Belum resit':['Belum hantar resit','t-a'],Semakan:['Resit sedang disemak','t-y'],Diterima:['Diterima, tunggu pos','t-b'],Dipos:['Sudah dipos','t-g'],Batal:['Dibatalkan','t-n']};
 const isRakan=()=>!!(S.user&&S.user.role==='rakan');
-function rsKunci(){ return 'safinah:troli'; }
+function rsKunci(){ return 'safinah:troli'+(isRakan()?'':':k'); }
 function rsSimpan(){ try{ localStorage.setItem(rsKunci(),JSON.stringify({c:S.rs.c,f:S.rs.f,cid:S.rs.cid})); }catch(e){} }
 function rsAmbil(){ try{ const o=JSON.parse(localStorage.getItem(rsKunci())||'null'); if(o){ S.rs.c=o.c||{}; S.rs.f=Object.assign(S.rs.f,o.f||{}); S.rs.cid=o.cid; } }catch(e){} }
 function rsKosong(){ S.rs.c={}; S.rs.f={nama:'',telefon:'',alamat:'',kawasan:'',catatan:''}; S.rs.g=null; S.rs.cid=null; rsSimpan(); }
 function rsPos(z,kg){ const d=S.data.rs, m=d.pos.mod; return z.n===d.zon[2].n||m==='percuma'?0:m==='tetap'?d.pos.tetap:rjR(z.h*kg); }
-function rsTroli(){ const d=S.data.rs, L=d.kitab.filter(k=>S.rs.c[k.j]>0).map(k=>({j:k.j,h:k.h,g:k.g,q:S.rs.c[k.j],habis:k.habis})), z=d.zon.find(x=>x.n===S.rs.f.kawasan), j=rjR(L.reduce((a,x)=>a+x.q*x.h,0)), kg=Math.max(1,Math.ceil(L.reduce((a,x)=>a+x.q*(x.g||d.gram),0)/1000-1e-9)), p=z?rsPos(z,kg):0, k=rjR(j*d.kadar/100); return {L,kg,n:L.reduce((a,x)=>a+x.q,0),j,p,k,net:rjR(j+p-k)}; }
+function rsTroli(){ const d=S.data.rs, L=d.kitab.filter(k=>S.rs.c[k.j]>0).map(k=>({j:k.j,h:k.h,g:k.g,q:S.rs.c[k.j],habis:k.habis})), z=d.zon.find(x=>x.n===S.rs.f.kawasan), j=rjR(L.reduce((a,x)=>a+x.q*x.h,0)), kg=Math.max(1,Math.ceil(L.reduce((a,x)=>a+x.q*(x.g||d.gram),0)/1000-1e-9)), p=z?rsPos(z,kg):0, k=rjR(j*d.kadar/100); return {L,kg,n:L.reduce((a,x)=>a+x.q,0),j,p,k,net:rjR(j+p-(d.terus?0:k))}; }
 function rsQty(j){ const q=S.rs.c[j]||0; return q?'<span class="rs-q"><button data-act="rsQ" data-k="'+esc(j)+'" data-v="-1" aria-label="Kurang satu">−</button><b>'+q+'</b><button data-act="rsQ" data-k="'+esc(j)+'" data-v="1" aria-label="Tambah satu">+</button></span>':'<button class="btn sm" data-act="rsQ" data-k="'+esc(j)+'" data-v="1" style="flex:none">Pilih</button>'; }
 function rsSenarai(){ const d=S.data.rs, V=S.rs, w=V.q.toLowerCase().replace(/['`’‘-]/g,' ').split(/\s+/).filter(Boolean), L=d.kitab.filter(k=>(!V.bid||k.b===V.bid)&&w.every(x=>(k.j+' '+(k.l||'')).toLowerCase().replace(/['`’‘-]/g,' ').indexOf(x)>-1)), X=L.slice(0,V.had);
 if(!X.length) return '<div class="rs-k"><span>Tiada kitab dijumpai. Cuba perkataan lain.</span></div>';
@@ -4802,10 +4731,10 @@ return '<button class="ntlk" data-act="rsStep" data-v="senarai" style="align-sel
 function rsUp(g,id){ return '<label class="rs-up"><input type="file" accept="image/*,application/pdf" data-in="'+id+'">'+(g?(g.mime==='application/pdf'?'<span>'+esc(g.name||'Resit PDF')+' ✓</span>':'<img src="data:'+g.mime+';base64,'+g.data+'" alt="Resit yang dipilih">')+'<small>Tekan untuk tukar</small>':'<span>Pilih gambar resit</span><small>Gambar atau PDF</small>')+'</label>'; }
 function rsBank(d){ return d.bank?'<div class="row between" style="gap:10px;flex-wrap:nowrap;background:var(--soft);border-radius:14px;padding:12px"><span style="min-width:0;overflow-wrap:anywhere;font-weight:600;font-size:14px">'+esc(d.bank)+'</span><button class="btn sm" data-act="rsSalin" style="flex:none">Salin</button></div>':''; }
 function rsBayarHtml(){ const d=S.data.rs, T=rsTroli();
-return '<button class="ntlk" data-act="rsStep" data-v="borang" style="align-self:flex-start">← Maklumat pelanggan</button><h1>Bayaran</h1><section class="card" style="gap:12px"><span class="sub">Pindahkan kepada Hikmah Pendita</span><b class="rs-net">'+rm(T.net)+'</b><div style="display:flex;flex-direction:column;gap:6px">'+rjBar('Harga kitab ('+T.n+' naskhah)',rm(T.j))+(T.p?rjBar('Caj pos'+(d.pos.mod==='kilo'?' ('+T.kg+' kg)':''),rm(T.p)):S.rs.f.kawasan===d.zon[2].n?'':rjBar('Caj pos','Percuma'))+rjBar('Tolak komisen anda '+d.kadar+'%','− '+rm(T.k))+'</div>'+rsBank(d)+'</section>'
-+'<section class="card" style="gap:12px"><b>Resit pindahan</b>'+rsUp(S.rs.g,'rsG')+'<button class="btn p" data-act="rsHantar"'+(S.rs.g?'':' disabled')+'>Hantar pesanan</button><button class="btn" data-act="rsHantar" data-v="nanti">Simpan dahulu, resit kemudian</button></section>'; }
+return '<button class="ntlk" data-act="rsStep" data-v="borang" style="align-self:flex-start">← Maklumat pelanggan</button><h1>Bayaran</h1><section class="card" style="gap:12px"><span class="sub">'+(d.terus?'Pelanggan bayar terus kepada Hikmah Pendita':'Pindahkan kepada Hikmah Pendita')+'</span><b class="rs-net">'+rm(T.net)+'</b><div style="display:flex;flex-direction:column;gap:6px">'+rjBar('Harga kitab ('+T.n+' naskhah)',rm(T.j))+(T.p?rjBar('Caj pos'+(d.pos.mod==='kilo'?' ('+T.kg+' kg)':''),rm(T.p)):S.rs.f.kawasan===d.zon[2].n?'':rjBar('Caj pos','Percuma'))+rjBar((d.terus?'Komisen anda ':'Tolak komisen anda ')+d.kadar+'%',(d.terus?'':'− ')+rm(T.k))+'</div>'+rsBank(d)+'</section>'
++'<section class="card" style="gap:12px"><b>Resit '+(d.terus?'pelanggan':'pindahan')+'</b>'+rsUp(S.rs.g,'rsG')+'<button class="btn p" data-act="rsHantar"'+(S.rs.g?'':' disabled')+'>Hantar pesanan</button><button class="btn" data-act="rsHantar" data-v="nanti">Simpan dahulu, resit kemudian</button></section>'; }
 function rsSiapHtml(){ const o=S.data.rs.pesanan.find(x=>x.id===S.rs.siap)||{}, ada=o.st==='Semakan';
-return '<section class="card" style="gap:14px;margin-top:8px"><h1>'+(ada?'Pesanan dihantar':'Pesanan disimpan')+' ✓</h1><span class="sub">'+esc(o.id||'')+' · '+esc(o.nama||'')+' · '+rm(o.bersih||0)+'</span><span>'+(ada?'Kami semak resit, kemudian pos kitab. Nombor tracking akan keluar di Pesanan saya.':'Hantar resit di Pesanan saya selepas anda pindahkan duit.')+'</span><button class="btn p" data-act="rsBaru">Pesanan baharu</button>'+(S.data.rs.telefon?'<button class="btn" data-act="rsWa">Maklumkan melalui WhatsApp</button>':'')+'<button class="btn" data-act="rsTab" data-v="saya">Lihat Pesanan saya</button></section>'; }
+return '<section class="card" style="gap:14px;margin-top:8px"><h1>'+(ada?'Pesanan dihantar':'Pesanan disimpan')+' ✓</h1><span class="sub">'+esc(o.id||'')+' · '+esc(o.nama||'')+' · '+rm(o.bersih||o.jumlah||0)+'</span><span>'+(ada?'Kami semak resit, kemudian pos kitab. Nombor tracking akan keluar di Pesanan saya.':'Hantar resit di Pesanan saya selepas '+(S.data.rs.terus?'pelanggan bayar':'anda pindahkan duit')+'.')+'</span><button class="btn p" data-act="rsBaru">Pesanan baharu</button>'+(S.data.rs.telefon&&isRakan()?'<button class="btn" data-act="rsWa">Maklumkan melalui WhatsApp</button>':'')+'<button class="btn" data-act="rsTab" data-v="saya">Lihat Pesanan saya</button></section>'; }
 function rsSayaHtml(){ const d=S.data.rs, V=S.rs, P=d.pesanan, B=P.filter(x=>x.st==='Belum resit'), ym=d.today.slice(0,7), M=P.filter(x=>x.tarikh.slice(0,7)===ym&&(x.st==='Diterima'||x.st==='Dipos')), T=B.filter(x=>V.pilih[x.id]), net=rjS(T,'bersih'); let h='<h1>Pesanan saya</h1>';
 h+='<section class="card" style="gap:8px"><span class="sub">Komisen '+BLN[+ym.slice(5)-1]+' '+ym.slice(0,4)+'</span><b class="rs-net">'+rm(rjS(M,'komisen'))+'</b><div style="display:flex;flex-direction:column;gap:6px">'+rjBar('Jualan diterima',rm(rjS(M,'jualan')))+rjBar('Pesanan',M.length)+'</div></section>';
 if(B.length) h+='<section class="card" style="gap:12px"><b>Belum hantar resit</b><span class="sub" style="font-size:13px">Tanda pesanan yang dibayar dalam satu pindahan.</span><div style="border:1px solid var(--line);border-radius:14px;overflow:hidden">'
@@ -4818,8 +4747,8 @@ const h='<style>'+NT_CSS+RKN_CSS+BP_CSS+'</style><header class="rs-h"><img src="
 if(!d) return '<div class="rs">'+h+(V.gagal?'<section class="card"><b>'+(/tidak aktif/.test(V.gagal)?'Link tidak aktif':'Tidak dapat memuatkan')+'</b><span class="sub">'+esc(V.gagal)+'</span><button class="btn p" data-act="rsMuat">Cuba lagi</button></section>':skelPasang('<div class="sub">Memuatkan…</div>'))+'</div>';
 return '<div class="rs">'+h+'<div class="rs-t" role="tablist">'+[['pilih','Pesan'],['promo','Promosi'+(bpBelum().length?' ('+bpBelum().length+')':'')],['saya','Pesanan'+(n?' ('+n+')':'')]].map(t=>'<button role="tab" aria-selected="'+(V.tab===t[0])+'" class="'+(V.tab===t[0]?'on':'')+'" data-act="rsTab" data-v="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'
 +(V.tab==='promo'?bpHtml():V.tab==='saya'?rsSayaHtml():V.step==='siap'?rsSiapHtml():V.step==='borang'?rsBorangHtml():V.step==='bayar'?rsBayarHtml():rsPilihHtml())+'<div id="rsBar">'+(V.tab==='pilih'?rsBarHtml():'')+'</div></div>'; }
-function rsLukis(atas){ const y=window.scrollY; $('app').innerHTML=rsApp(); window.scrollTo(0,atas?0:y); }
-async function rsLoad(senyap){ if(S.rs.muat) return; S.rs.muat=true; S.rs.gagal=''; try{ const c=call('api_rakanSaya',S.pin); S.data.rs=await (senyap?c:run(c)); S.user.name=S.data.rs.nama; S.data.ps={logo:S.data.rs.logo}; }catch(e){ if(!S.data.rs) S.rs.gagal=e.message||'Tiada internet'; } finally{ S.rs.muat=false; } const a=document.activeElement; if(isRakan()&&!(senyap&&a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))) rsLukis(); }
+function rsLukis(atas){ if(!isRakan()){ rp(); if(atas) window.scrollTo(0,0); return; } const y=window.scrollY; $('app').innerHTML=rsApp(); window.scrollTo(0,atas?0:y); }
+async function rsLoad(senyap){ if(!isRakan()){ await loadPage('jk'); return rp(); } if(S.rs.muat) return; S.rs.muat=true; S.rs.gagal=''; try{ const c=call('api_rakanSaya',S.pin); S.data.rs=await (senyap?c:run(c)); S.user.name=S.data.rs.nama; S.data.ps={logo:S.data.rs.logo}; }catch(e){ if(!S.data.rs) S.rs.gagal=e.message||'Tiada internet'; } finally{ S.rs.muat=false; } const a=document.activeElement; if(isRakan()&&!(senyap&&a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))) rsLukis(); }
 async function rsFail(el,k){ const f=el.files&&el.files[0]; if(!f) return; busy(true); try{ if(!jenisGambar(f)&&!/pdf$/i.test(f.type||f.name||'')) throw new Error('Pilih gambar atau PDF.'); if(!jenisGambar(f)&&f.size>6e6) throw new Error('PDF terlalu besar. Had 6 MB.'); S.rs[k]=await readReceipt(f); }catch(e){ toast(e.message||'Gambar tidak dapat dibaca'); } finally{ busy(false); } rsLukis(); }
 Object.assign(ACT_PO,{
 rsMuat(){ rsLoad(); },
@@ -4829,13 +4758,12 @@ rsLagi(){ S.rs.had+=40; $('rsList').innerHTML=rsSenarai(); },
 rsZon(el){ S.rs.f.kawasan=el.dataset.v; rsSimpan(); rsLukis(); },
 rsStep(el){ const v=el.dataset.v, F=S.rs.f; if(v==='bayar'){ const z=S.data.rs.zon; if(F.nama.trim().length<2) return toast('Isi nama pelanggan.'); if(waNo(F.telefon).length<9) return toast('Isi nombor telefon pelanggan.'); if(!F.kawasan) return toast('Pilih penghantaran.'); if(F.kawasan!==z[2].n&&F.alamat.trim().length<10) return toast('Isi alamat penuh pelanggan.'); } S.rs.step=v; rsLukis(1); if(v!=='senarai') armBack(); },
 async rsHantar(el){ const V=S.rs, nanti=el.dataset.v==='nanti', T=rsTroli(); if(!nanti&&!V.g) return toast('Muat naik resit dahulu.'); if(!V.cid){ V.cid=Date.now().toString(36)+Math.random().toString(36).slice(2,8); rsSimpan(); }
-try{ const r=await run(call('api_rakanPesan',S.pin,Object.assign({net:T.net,cid:V.cid,items:T.L.map(x=>({j:x.j,q:x.q}))},V.f),nanti?null:V.g)); S.data.rs=r; rsKosong(); V.siap=r.savedId; V.step='siap'; rsLukis(1); }catch(e){ if(/dikemas kini|tiada dalam senarai/.test(e.message||'')) rsLoad(true); } },
+try{ const r=await run(call(isRakan()?'api_rakanPesan':'api_jkPesan',S.pin,Object.assign({net:T.net,cid:V.cid,items:T.L.map(x=>({j:x.j,q:x.q}))},V.f),nanti?null:V.g)); S.data.rs=r; rsKosong(); V.siap=r.savedId; V.step='siap'; rsLukis(1); }catch(e){ if(/dikemas kini|tiada dalam senarai/.test(e.message||'')) rsLoad(true); } },
 rsBaru(){ S.rs.step='senarai'; S.rs.siap=null; S.rs.q=''; rsLukis(1); },
 async rsResit(){ const V=S.rs, ids=S.data.rs.pesanan.filter(x=>x.st==='Belum resit'&&V.pilih[x.id]).map(x=>x.id); try{ S.data.rs=await run(call('api_rakanResit',S.pin,ids,V.gk,rjS(S.data.rs.pesanan.filter(x=>ids.indexOf(x.id)>-1),'bersih'))); V.gk=null; V.pilih={}; toast('Resit dihantar ✓'); rsLukis(1); }catch(e){ if(/dikemas kini|tidak menunggu/.test(e.message||'')) rsLoad(true); } },
 async rsBatal(el){ const k=el.dataset.k; if(S.rs.sure!==k){ S.rs.sure=k; return rsLukis(); } S.rs.sure=null; try{ S.data.rs=await run(call('api_rakanBatalPesan',S.pin,k)); delete S.rs.pilih[k]; toast('Pesanan dibatalkan'); rsLukis(); }catch(e){} },
 rsSalin(){ copyText(S.data.rs.bank).then(()=>toast('Disalin ✓')); }, rsTrack(el){ copyText(el.dataset.v).then(()=>toast('Disalin ✓')); },
 rsWa(){ const o=S.data.rs.pesanan.find(x=>x.id===S.rs.siap); if(!o) return; window.open('https://wa.me/'+waNo(S.data.rs.telefon)+'?text='+encodeURIComponent('Assalamualaikum. Pesanan baharu '+o.id+'\nPelanggan: '+o.nama+'\n'+o.items.map(i=>i.q+'x '+i.judul).join('\n')+'\nJumlah selepas komisen: '+rm(o.bersih).replace(/\u00a0/g,' ')+(o.st==='Semakan'?'\nResit sudah dimuat naik di SAFINAH.':'\nResit menyusul.')),'_blank'); },
-/* ----- sisi HPR ----- */
 async prResit(el){ try{ S.rj.gb=await run(call('api_prResit',S.pin,el.dataset.k)); S.rj.gbk=el.dataset.k; if(S.rj.gb.mime==='application/pdf'){ const b=atob(S.rj.gb.data), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); S.rj.gbu=URL.createObjectURL(new Blob([u],{type:'application/pdf'})); } rp(); }catch(e){} },
 prTutup(){ S.rj.gb=null; S.rj.gbk=null; rp(); },
 async prTerima(el){ const k=el.dataset.k; if(!rjSure('t'+k)) return; try{ const r=await run(call('api_prTerima',S.pin,k,Number(el.dataset.v))); S.rj.gb=null; S.rj.gbk=null; rjSet(r,'Jualan direkod ✓ Sedia untuk dipos'); }catch(e){ S.rj.sure=null; rp(); } },
@@ -4857,6 +4785,73 @@ async rjLinkBaru(el){ const v=el.dataset.v; if(S.data.rj.cfg.pin&&!rjSure('l'+v)
 });
 Object.assign(IN_PO,{ rsCari(el){ S.rs.q=el.value; S.rs.had=30; const l=$('rsList'); if(l) l.innerHTML=rsSenarai(); }, rsF(el){ S.rs.f[el.dataset.k]=el.value; rsSimpan(); }, prU(el){ if(S.rj.posU) S.rj.posU.j=el.value; }, rjPosT(el){ S.rj.posT=el.value; }, prS(el){ if(S.rj.tolak) S.rj.tolak.s=el.value; }, prF(el){ if(S.rj.posF) S.rj.posF[el.dataset.k]=el.value; } });
 Object.assign(CH_PO,{ rsBid(el){ S.rs.bid=el.value; S.rs.had=30; rsLukis(); }, rsG(el){ rsFail(el,'g'); }, rsGk(el){ rsFail(el,'gk'); }, rsP(el){ if(el.checked) S.rs.pilih[el.dataset.k]=1; else delete S.rs.pilih[el.dataset.k]; rsLukis(); } });
+S.jk={sure:null,gb:null,tolak:null,posF:null,sama:null,kadar:null,lagi:false,ym:null};
+[[PAGES_OWNER,'rakan','Jualan Tim'],[PAGES_OPS,'rakan','Jualan Tim'],[PAGES_KONTEN,'posting','Jualan Saya']].forEach(x=>x[0].splice(x[0].findIndex(p=>p[0]===x[1])+1,0,['jk',x[2]]));
+GROUPS.find(g=>g.id==='g-jual').subs.push('jk'); SHORT.jk='Jualan'; ICON.jk=ICON.rakan;
+const JK_CSS='.jk{display:flex;flex-direction:column;gap:16px}.jk .rs-t{margin:0}.jk #rsBar{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:5}.jk #rsBar:empty{display:none}.jk .rs-b{position:static;border:1px solid #D8E0EA;border-radius:16px;box-shadow:0 6px 20px rgba(12,32,56,.14);padding:10px 14px}@media(min-width:900px){.jk #rsBar{bottom:16px}}';
+const isKonten=()=>!!(S.user&&S.user.role==='konten');
+function jkNama(){ SUBNAMA.jk=NAVNAMA.jk=isKonten()?'Jualan Saya':'Jualan Tim'; }
+function jkSet(r,m){ if(isKonten()) S.data.rs=r; else S.data.jk=r; S.jk.sure=null; if(m) toast(m); rp(); }
+function jkSure(k){ if(S.jk.sure===k) return true; S.jk.sure=k; rp(); return false; }
+const jkSiap=x=>x.st==='Diterima'||x.st==='Dipos';
+function jkKitab(x){ return '<div class="sub" style="font-size:13px;margin:6px 0;overflow-wrap:anywhere">'+x.items.map(i=>i.q+'× '+esc(i.judul)).join(', ')+'</div>'; }
+function jkSayaHtml(d){ const V=S.rs, P=d.pesanan, ym=d.today.slice(0,7), M=P.filter(x=>jkSiap(x)&&x.tSah.slice(0,7)===ym), B=P.filter(x=>jkSiap(x)&&!x.kBayar);
+return '<section class="card" style="gap:8px"><span class="sub">Komisen '+BLN[+ym.slice(5)-1]+' '+ym.slice(0,4)+'</span><b class="rs-net">'+rm(rjS(M,'komisen'))+'</b><div style="display:flex;flex-direction:column;gap:6px">'+rjBar('Jualan disahkan',rm(rjS(M,'jualan')))+rjBar('Pesanan',M.length)+rjBar('Komisen belum dibayar',rm(rjS(B,'komisen')))+'</div></section>'
++(P.length?'<section class="box"><div class="hd"><h2>Semua pesanan</h2></div>'+P.map(x=>'<div class="li" style="display:block"><div class="row between" style="gap:10px;flex-wrap:nowrap;align-items:flex-start"><span style="min-width:0"><b style="font-size:15px;overflow-wrap:anywhere">'+esc(x.nama)+'</b><span class="sub" style="display:block;font-size:12px">'+esc(tglTxt(x.tarikh))+' · '+esc(x.id)+'</span></span><b style="white-space:nowrap">'+rm(x.jumlah)+'</b></div>'+jkKitab(x)
++(x.st==='Belum resit'&&x.sebab?'<div style="font-size:13px;color:#991B1B;font-weight:600;margin-bottom:6px;overflow-wrap:anywhere">Resit ditolak: '+esc(x.sebab)+'</div>':'')
++'<div class="row between" style="gap:8px"><span class="tag '+RKN_ST[x.st][1]+'">'+RKN_ST[x.st][0]+'</span>'+(x.st==='Batal'?'':'<span class="sub" style="font-size:13px;white-space:nowrap">komisen '+rm(x.komisen)+(x.kBayar?' · dibayar':'')+'</span>')+'</div>'
++(x.st==='Belum resit'?(V.pilih[x.id]?'<div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">'+rsBank(d)+rsUp(V.gk,'rsGk')+'<div style="'+rjGrid+'"><button class="btn p" data-act="jkResit" data-k="'+esc(x.id)+'"'+(V.gk?'':' disabled')+'>Hantar resit</button><button class="btn" data-act="jkPilih">Tutup</button></div></div>'
+:'<div style="'+rjGrid+';margin-top:10px"><button class="btn sm p" data-act="jkPilih" data-k="'+esc(x.id)+'">Hantar resit</button><button class="btn sm" data-act="jkBatal" data-k="'+esc(x.id)+'">'+(S.jk.sure==='b'+x.id?'Pasti? Tekan lagi':'Batal pesanan')+'</button></div>'):'')
++(x.tracking?'<div class="row between" style="gap:8px;margin-top:8px;flex-wrap:nowrap"><span style="font-size:14px;min-width:0;overflow-wrap:anywhere">'+esc(x.kurier?x.kurier+' ':'')+'<b>'+esc(x.tracking)+'</b></span><button class="btn sm" data-act="rsTrack" data-v="'+esc(x.tracking)+'" style="flex:none">Salin</button></div>':'')+'</div>').join('')+'</section>':'<section class="card"><b>Belum ada pesanan.</b><span class="sub">Pilih kitab untuk mula.</span></section>'); }
+function jkKontenHtml(){ const d=S.data.rs, V=S.rs; if(!d||!d.terus) return '<h1>Jualan Saya</h1><div class="sub">Memuatkan…</div>'; if(V.tab==='promo') V.tab='pilih'; const n=d.pesanan.filter(x=>x.st==='Belum resit').length;
+return '<style>'+NT_CSS+RKN_CSS+JK_CSS+'</style><div class="jk"><div class="rs-t" role="tablist">'+[['pilih','Pesan'],['saya','Pesanan'+(n?' ('+n+')':'')]].map(t=>'<button role="tab" aria-selected="'+(V.tab===t[0])+'" class="'+(V.tab===t[0]?'on':'')+'" data-act="rsTab" data-v="'+t[0]+'">'+t[1]+'</button>').join('')+'</div>'
++(V.tab==='saya'?jkSayaHtml(d):V.step==='siap'?rsSiapHtml():V.step==='borang'?rsBorangHtml():V.step==='bayar'?rsBayarHtml():rsPilihHtml())+'<div id="rsBar">'+(V.tab==='pilih'?rsBarHtml():'')+'</div></div>'; }
+function jkKad(x,isi){ return prKad(x,'<div class="sub" style="font-size:13px;margin-top:6px">Dibawa oleh <b>'+esc(x.oleh)+'</b> · komisen '+x.kadar+'% = '+rm(x.komisen)+'</div>'+isi); }
+function jkHtml(){ if(isKonten()) return jkKontenHtml(); const d=S.data.jk, V=S.jk, own=isOwner(); let h='<style>'+NT_CSS+'</style><div class="row between" style="gap:10px;flex-wrap:nowrap"><h1 style="min-width:0">Jualan Tim</h1>'+(own&&d&&V.kadar==null?'<button class="btn sm" data-act="jkKadarBuka" style="flex:none">Komisen '+d.kadar+'%</button>':'')+'</div>';
+if(!d) return h+'<div class="sub">Memuatkan…</div>'; const P=d.pesanan, Q=P.filter(x=>x.st==='Semakan').reverse(), R=P.filter(x=>x.st==='Diterima').reverse(), B={};
+if(V.kadar!=null) h+='<section class="card" style="gap:12px"><label class="f">Komisen pesanan baharu (%)<input class="inp" type="number" inputmode="decimal" data-in="jkK" value="'+esc(V.kadar)+'"></label><span class="sub" style="font-size:13px">Pesanan lama kekal pada kadar asal.</span><div style="'+rjGrid+'"><button class="btn p" data-act="jkKadar">Simpan</button><button class="btn" data-act="jkTutup">Batal</button></div></section>';
+if(!P.length) return h+'<section class="card"><b>Belum ada jualan.</b><span class="sub">Pesanan keluar di sini selepas ahli konten hantar.</span></section>';
+if(Q.length) h+='<section class="box"><div class="hd"><h2>Semak resit</h2><span class="tag t-y">'+Q.length+'</span></div>'+Q.map(x=>{ const g=V.gb&&V.gb.id===x.id?V.gb:null, s=V.sama&&V.sama.id===x.id?V.sama:null; return jkKad(x,'<div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">'+rjBar('Patut masuk Maybank',rm(x.jumlah),1)+(x.pos?'<span class="sub" style="font-size:13px">'+rm(x.jualan)+' kitab + '+rm(x.pos)+' pos</span>':'')
++(g?(g.url?'<a class="btn" href="'+g.url+'" target="_blank" rel="noopener">Buka resit PDF</a>':'<img src="data:'+g.mime+';base64,'+g.data+'" alt="Resit pelanggan" style="width:100%;max-height:520px;object-fit:contain;border-radius:14px;background:var(--soft)">')+'<button class="ntlk" data-act="jkTutup" style="align-self:flex-start">Tutup resit</button>':'<button class="btn" data-act="jkGambar" data-k="'+esc(x.id)+'">Lihat resit</button>')
++(s?'<div class="note n-y"><b>Mungkin sudah direkod.</b> Wasep.me #'+esc(s.no)+' · '+esc(tglTxt(s.tarikh))+' · '+rm(s.jumlah)+' ada telefon dan jumlah yang sama.</div><button class="btn p" data-act="jkSah" data-k="'+esc(x.id)+'" data-v="'+x.jumlah+'" data-m="sama">Jualan yang sama</button><button class="btn" data-act="jkSah" data-k="'+esc(x.id)+'" data-v="'+x.jumlah+'" data-m="lain">Jualan lain, rekod baharu</button>'
+:V.tolak&&V.tolak.id===x.id?'<label class="f">Sebab ditolak<input class="inp" data-in="jkS" value="'+esc(V.tolak.s)+'" placeholder="Contoh: jumlah kurang RM10"></label><div style="'+rjGrid+'"><button class="btn r" data-act="jkTolak">Tolak resit</button><button class="btn" data-act="jkTutup">Batal</button></div>'
+:'<button class="btn '+(V.sure==='t'+x.id?'g':'p')+'" data-act="jkSah" data-k="'+esc(x.id)+'" data-v="'+x.jumlah+'">'+(V.sure==='t'+x.id?'Pasti sudah masuk? Tekan lagi':'Duit sudah masuk Maybank')+'</button><button class="ntlk" data-act="jkTolakBuka" data-k="'+esc(x.id)+'" style="align-self:center">Resit tidak betul</button>')+'</div>'); }).join('')+'</section>';
+if(R.length) h+='<section class="box"><div class="hd"><h2>Perlu dipos</h2><span class="tag t-b">'+R.length+'</span></div>'+R.map(x=>{ const F=V.posF&&V.posF.id===x.id?V.posF:null, amb=x.kawasan==='Ambil sendiri'; return jkKad(x,(amb?'<div style="margin-top:8px"><span class="tag t-n">Ambil sendiri</span></div>':'<div style="background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px;white-space:pre-line;overflow-wrap:anywhere">'+esc(x.alamat)+'</div>')
++(F?'<div class="row" style="gap:10px;margin-top:10px"><label class="f" style="flex:1 1 130px">Kurier<input class="inp" data-in="jkF" data-k="kurier" value="'+esc(F.kurier)+'" placeholder="J&T"></label><label class="f" style="flex:1 1 130px">No. tracking<input class="inp" data-in="jkF" data-k="tracking" value="'+esc(F.tracking)+'" autocapitalize="characters"></label></div><div style="'+rjGrid+';margin-top:10px"><button class="btn p" data-act="jkPos">Simpan</button><button class="btn" data-act="jkTutup">Batal</button></div>'
+:amb?'<button class="btn sm" data-act="jkAmbil" data-k="'+esc(x.id)+'" style="margin-top:10px">'+(V.sure==='a'+x.id?'Pasti? Tekan lagi':'Sudah diambil')+'</button>':'<div style="'+rjGrid+';margin-top:10px"><button class="btn sm p" data-act="jkPosBuka" data-k="'+esc(x.id)+'">Isi tracking</button><button class="btn sm" data-act="jkSalin" data-k="'+esc(x.id)+'">Salin alamat</button></div>')); }).join('')+'</section>';
+P.filter(x=>jkSiap(x)&&!x.kBayar).forEach(x=>(B[x.oleh]=B[x.oleh]||[]).push(x));
+Object.keys(B).forEach(k=>{ const j=rjS(B[k],'komisen'); h+='<section class="card" style="gap:10px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b style="min-width:0;overflow-wrap:anywhere">Komisen '+esc(k)+'</b><b style="white-space:nowrap;font-size:18px">'+rm(j)+'</b></div><span class="sub" style="font-size:13px">'+B[k].length+' pesanan · belum dibayar. Pindahkan dari Maybank dahulu, kemudian tekan.</span>'+(isOps()&&j>=1000?'<span class="sub">RM1,000 ke atas: Pengurus Utama bayar.</span>':'<button class="btn '+(V.sure==='k'+k?'g':'p')+'" data-act="jkBayar" data-k="'+esc(k)+'" data-v="'+j+'">'+(V.sure==='k'+k?'Pasti sudah bayar? Tekan lagi':'Rekod komisen dibayar')+'</button>')+'</section>'; });
+const ini=d.today.slice(0,7), bl=[...new Set([ini].concat(P.map(x=>(x.tSah||x.tarikh).slice(0,7))))].sort().reverse(); if(V.ym==null) V.ym=ini; const L=P.filter(x=>(x.tSah||x.tarikh).slice(0,7)===V.ym), K=L.filter(jkSiap), X=V.lagi?L:L.slice(0,15), dah={};
+h+='<select class="inp" data-in="jkYm" aria-label="Bulan" style="max-width:240px">'+bl.map(b=>'<option value="'+b+'"'+(V.ym===b?' selected':'')+'>'+BLN[+b.slice(5)-1]+' '+b.slice(0,4)+'</option>').join('')+'</select><section class="card" style="gap:10px"><span class="sub">Jualan disahkan</span><b style="font-size:32px;line-height:1.1;letter-spacing:-.8px">'+rm(rjS(K,'jualan'))+'</b><div style="display:flex;flex-direction:column;gap:6px">'+rjBar('Pesanan',K.length)+rjBar('Komisen',rm(rjS(K,'komisen')))+'</div></section>'
++'<section class="box"><div class="hd"><h2>Pesanan</h2></div>'+(X.length?X.map(x=>'<div class="li" style="gap:10px;align-items:flex-start;flex-wrap:nowrap"><span style="flex:1;min-width:0"><b style="font-size:14px;overflow-wrap:anywhere">'+esc(x.nama)+'</b><span class="sub" style="display:block;font-size:12px;overflow-wrap:anywhere">'+esc(tglTxt(x.tSah||x.tarikh))+' · '+esc(x.id)+' · '+esc(x.oleh)+'</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none"><b style="white-space:nowrap">'+rm(x.jualan)+'</b><span class="sub" style="font-size:12px;white-space:nowrap">komisen '+rm(x.komisen)+'</span><span class="tag '+(x.kBayar?'t-g':RKN_ST[x.st][1])+'">'+(x.kBayar?'Komisen dibayar':({'Belum resit':'Tunggu resit',Semakan:'Semak resit',Diterima:'Perlu dipos'}[x.st]||RKN_ST[x.st][0]))+'</span>'+(own&&jkSiap(x)?(x.kBayar?(dah[x.kBayar]?'':(dah[x.kBayar]=1,'<button class="ntlk" data-act="jkUndur" data-o="bayar" data-k="'+esc(x.kBayar)+'">'+(V.sure==='u'+x.kBayar?'Pasti? Tekan lagi':'Batal bayaran')+'</button>')):'<button class="ntlk" data-act="jkUndur" data-o="sah" data-k="'+esc(x.id)+'">'+(V.sure==='u'+x.id?'Pasti? Tekan lagi':'Batal sah')+'</button>'):'')+'</span></div>').join(''):'<div class="li sub">Tiada pesanan bulan ini.</div>')+(L.length>X.length?'<button class="tgmore" data-act="jkLagi">Lihat semua ('+L.length+')</button>':'')+'</section>';
+return h; }
+function jkUtama(){ const j=S.data.dash&&S.data.dash.jk, n=j?(j.semak||0)+(j.pos||0):0; return n&&S.page==='utama'&&ntBoleh()?'<button class="card" data-act="go" data-p="jk" style="width:100%;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:row;align-items:center;gap:12px;padding:14px 16px;margin-bottom:16px;background:#E3EDF6"><span class="mic" style="background:var(--b);color:#fff;flex:none">'+ico('jk',20)+'</span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px;color:var(--b)">Jualan Tim perlu tindakan</b><span class="sub" style="font-size:13px">'+[j.semak?j.semak+' resit untuk disemak':'',j.pos?j.pos+' perlu dipos':''].filter(Boolean).join(' · ')+'</span></span><span aria-hidden="true" style="color:var(--b);font-size:20px">›</span></button>':''; }
+function jkUtamaKonten(){ const j=S.data.dash&&S.data.dash.jk; if(!j) return ''; return '<section class="card" style="gap:8px"><span class="sub">Komisen saya bulan ini ('+j.kadar+'%)</span><b style="font-size:30px;line-height:1.15;letter-spacing:-.8px">'+rm(j.komisen)+'</b>'+rjBar('Jualan disahkan',rm(j.jualan))+(j.tolak?'<div class="note n-r"><b>'+j.tolak+' resit ditolak.</b> Buka Jualan Saya untuk betulkan.</div>':'')+(j.resit?'<div class="note n-y"><b>'+j.resit+' pesanan</b> belum ada resit.</div>':'')+'<button class="btn" data-act="go" data-p="jk">Buka Jualan Saya</button></section>'; }
+function jkBersih(){ Object.assign(S.jk,{sure:null,gb:null,tolak:null,posF:null,sama:null,kadar:null}); }
+async function jkBuat(c,m){ try{ const r=await run(c); jkBersih(); jkSet(r,m); return r; }catch(e){ S.jk.sure=null; rp(); } }
+Object.assign(ACT_PO,{
+jkPilih(el){ S.rs.pilih={}; S.rs.gk=null; if(el.dataset.k) S.rs.pilih[el.dataset.k]=1; rp(); },
+async jkResit(el){ if(!S.rs.gk) return; if(await jkBuat(call('api_jkResit',S.pin,el.dataset.k,S.rs.gk),'Resit dihantar ✓')){ S.rs.gk=null; S.rs.pilih={}; rp(); } },
+jkBatal(el){ if(jkSure('b'+el.dataset.k)) jkBuat(call('api_jkBatal',S.pin,el.dataset.k),'Pesanan dibatalkan'); },
+async jkGambar(el){ try{ const g=await run(call('api_jkGambar',S.pin,el.dataset.k)); g.id=el.dataset.k; if(g.mime==='application/pdf'){ const b=atob(g.data), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); g.url=URL.createObjectURL(new Blob([u],{type:'application/pdf'})); } S.jk.gb=g; rp(); }catch(e){} },
+async jkSah(el){ const k=el.dataset.k, m=el.dataset.m||''; if(!m&&!jkSure('t'+k)) return; try{ const r=await run(call('api_jkSah',S.pin,k,Number(el.dataset.v),m)); if(!r.sama) jkBersih(); S.jk.sama=r.sama||null; jkSet(r,r.sama?'':'Jualan direkod ✓ Sedia untuk dipos'); }catch(e){ S.jk.sure=null; rp(); } },
+jkTolakBuka(el){ S.jk.tolak={id:el.dataset.k,s:''}; rp(); }, jkTutup(){ jkBersih(); rp(); },
+jkTolak(){ const t=S.jk.tolak; if(t.s.trim().length<3) return toast('Tulis sebab dahulu.'); jkBuat(call('api_jkTolak',S.pin,t.id,t.s),'Resit dihantar balik kepada beliau'); },
+jkPosBuka(el){ S.jk.posF={id:el.dataset.k,kurier:S.rj.kurier||'',tracking:''}; rp(); },
+jkPos(){ const p=S.jk.posF; if(p.tracking.trim().length<5) return toast('Isi nombor tracking.'); S.rj.kurier=p.kurier; jkBuat(call('api_jkPos',S.pin,p.id,p),'Pos direkod ✓ Beliau boleh nampak tracking'); },
+jkAmbil(el){ if(jkSure('a'+el.dataset.k)) jkBuat(call('api_jkPos',S.pin,el.dataset.k,{kurier:'Ambil sendiri'}),'Ditanda sudah diambil ✓'); },
+jkSalin(el){ const o=S.data.jk.pesanan.find(x=>x.id===el.dataset.k); copyText(o.nama+'\n'+o.telefon+'\n'+o.alamat).then(()=>toast('Alamat disalin ✓')); },
+jkBayar(el){ if(jkSure('k'+el.dataset.k)) jkBuat(call('api_jkBayar',S.pin,el.dataset.k,Number(el.dataset.v)),'Komisen direkod ✓'); },
+jkUndur(el){ if(jkSure('u'+el.dataset.k)) jkBuat(call('api_jkUndur',S.pin,el.dataset.o,el.dataset.k),'Dibatalkan ✓'); },
+jkKadarBuka(){ S.jk.kadar=S.data.jk.kadar; rp(); }, jkKadar(){ jkBuat(call('api_jkKadar',S.pin,S.jk.kadar),'Komisen disimpan ✓'); }, jkLagi(){ S.jk.lagi=true; rp(); }
+});
+Object.assign(IN_PO,{ jkS(el){ if(S.jk.tolak) S.jk.tolak.s=el.value; }, jkF(el){ if(S.jk.posF) S.jk.posF[el.dataset.k]=el.value; }, jkK(el){ S.jk.kadar=el.value; } });
+Object.assign(CH_PO,{ jkYm(el){ S.jk.ym=el.value; S.jk.lagi=false; rp(); } });
+(function(){
+const _lp=loadPage; loadPage=async function(p){ if(p==='jk'){ const r=await call('api_jk',S.pin); if(isKonten()){ if(!S.data.rs) rsAmbil(); S.data.rs=r; } else S.data.jk=r; S.synced=new Date(); return; } return _lp(p); };
+const _pb=pageBody; pageBody=function(){ return S.page==='jk'?jkHtml():_pb(); };
+const _ao=autoOk; autoOk=function(p){ if(p==='jk'){ const a=document.activeElement, V=S.jk; return !V.gb&&!V.tolak&&!V.posF&&!V.sama&&V.kadar==null&&!V.sure&&!(isKonten()&&(S.rs.step!=='senarai'||S.rs.gk))&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName)); } return _ao(p); };
+})();
 function rjLink(c){ return (/\.github\.io$/.test(location.hostname)?location.origin+location.pathname:'https://hikmahpendita.github.io/safinah/')+'#r='+c.pin; }
 function rjLinkHtml(c){ const V=S.rj; return '<section class="card" style="gap:12px"><h2>Link beliau</h2>'+(c.pin?'<span class="sub">Beliau tekan link dan terus pilih kitab. Tidak perlu PIN.</span><div style="'+rjGrid+'"><button class="btn p" data-act="rjJemput">Hantar WhatsApp</button><button class="btn" data-act="rjLinkSalin">Salin link</button></div><span class="sub" style="font-size:13px">Sesiapa yang ada link ini boleh masuk. Jika link terkongsi, buat link baharu. Link lama terus mati.</span><div class="row" style="gap:18px"><button class="ntlk" data-act="rjLinkBaru" data-v="baru">'+(V.sure==='lbaru'?'Pasti? Tekan lagi':'Buat link baharu')+'</button><button class="ntlk" data-act="rjLinkBaru" data-v="tutup">'+(V.sure==='ltutup'?'Pasti? Tekan lagi':'Tutup link')+'</button></div>':'<span class="sub">Link ditutup. Beliau tidak boleh masuk.</span><button class="btn p" data-act="rjLinkBaru" data-v="baru" style="align-self:flex-start">Buat link</button>')+'</section>'; }
 function rsMasuk(kod){ S.link=true; S.pin=kod; S.user={role:'rakan',name:''}; S.boot={}; S.data={}; S.hs=[]; S.page='utama'; Object.assign(S.rs,{tab:'pilih',step:'senarai',gagal:'',g:null,gk:null,pilih:{}}); render(); }
@@ -4870,7 +4865,7 @@ function ntLencana(){ const n=ntN(); document.querySelectorAll('.bnav [data-g="g
 const ntBoleh=()=>!!(S.user&&!S.link&&(S.user.role==='pemilik'||S.user.role==='operasi'));
 let NT8_=false; async function ntSemak(){ if(!ntBoleh()||NT8_||document.hidden) return; NT8_=true; PREF_=true; try{ const p=call('api_rakanBaru',S.pin); PREF_=false; const o=await p; const ub=ntBoleh()&&ntSet(o); const a=document.activeElement; if(ub&&!(a&&/INPUT|SELECT|TEXTAREA/.test(a.tagName))){ if(S.page==='utama') rp(); else if(S.page==='rakan'&&autoOk('rakan')){ await loadPage('rakan'); rp(); } } }catch(e){} finally{ PREF_=false; NT8_=false; } }
 function ntMasa(m){ if(!m) return ''; const h=+m.slice(11,13); return tglTxt(m.slice(0,10))+', '+(h%12||12)+':'+m.slice(14,16)+(h<12?' pagi':h<14?' tengah hari':h<19?' petang':' malam'); }
-function ntUtama(){ const n=ntN(); return n&&S.page==='utama'&&ntBoleh()?'<button class="card" data-act="go" data-p="rakan" style="width:100%;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:row;align-items:center;gap:12px;padding:14px 16px;margin-bottom:16px;background:#E3EDF6"><span class="mic" style="background:var(--b);color:#fff;flex:none">'+ico('rakan',20)+'</span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px;color:var(--b)">'+n+' pesanan baharu daripada rakan</b><span class="sub" style="font-size:13px;overflow-wrap:anywhere">'+esc(S.nt8.L.slice(0,2).map(x=>x.nama).join(', '))+(n>2?' dan '+(n-2)+' lagi':'')+'</span></span><span aria-hidden="true" style="color:var(--b);font-size:20px">›</span></button>':''; }
+function ntUtama(){ const n=ntN(); return jkUtama()+(n&&S.page==='utama'&&ntBoleh()?'<button class="card" data-act="go" data-p="rakan" style="width:100%;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:row;align-items:center;gap:12px;padding:14px 16px;margin-bottom:16px;background:#E3EDF6"><span class="mic" style="background:var(--b);color:#fff;flex:none">'+ico('rakan',20)+'</span><span style="flex:1;min-width:0"><b style="display:block;font-size:15px;color:var(--b)">'+n+' pesanan baharu daripada rakan</b><span class="sub" style="font-size:13px;overflow-wrap:anywhere">'+esc(S.nt8.L.slice(0,2).map(x=>x.nama).join(', '))+(n>2?' dan '+(n-2)+' lagi':'')+'</span></span><span aria-hidden="true" style="color:var(--b);font-size:20px">›</span></button>':''); }
 function ntKad(d){ const L=(d.pr||[]).filter(x=>!x.urus&&x.st!=='Batal'&&x.st!=='Dipos'); if(!L.length) return ''; const ST={'Belum resit':['Belum ada resit','t-a'],Semakan:['Semak resit','t-y'],Diterima:['Perlu dipos','t-b']};
 return '<section class="box" style="outline:2px solid var(--b);outline-offset:-2px"><div class="hd"><h2>Pesanan baharu</h2><span class="tag t-b">'+L.length+'</span></div>'+L.map(x=>'<div class="li" style="display:flex;flex-direction:column;align-items:stretch;gap:10px;flex-wrap:nowrap"><div class="row between" style="gap:10px;flex-wrap:nowrap;align-items:flex-start"><span style="min-width:0"><b style="font-size:15px;overflow-wrap:anywhere">'+esc(x.nama)+'</b><span class="sub" style="display:block;font-size:12px">'+esc(x.id)+' · '+ntMasa(x.masa)+'</span></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;flex:none"><b style="white-space:nowrap">'+rm(x.jualan+x.pos)+'</b><span class="tag '+ST[x.st][1]+'">'+ST[x.st][0]+'</span></span></div><button class="btn sm" data-act="prUrus" data-k="'+esc(x.id)+'">Sudah diuruskan</button></div>').join('')+'</section>'; }
 function prUrusTxt(x){ return x.urus?'<div class="row between" style="gap:8px;margin-top:8px"><span style="font-size:13px;color:#14532D;font-weight:600">✓ Diuruskan oleh '+esc(x.urus)+', '+ntMasa(x.masaUrus)+'</span><button class="ntlk" data-act="prUrusBatal" data-k="'+esc(x.id)+'">Batal tanda</button></div>':''; }
@@ -4955,7 +4950,6 @@ try{ const r=await run(call('api_postingSimpan',S.pin,{kitab:F.kitab.trim(),jeni
 Object.assign(IN_PO,{ bpI(el){ if(S.ps.bp) S.ps.bp[el.dataset.k]=el.value; } });
 Object.assign(CH_PO,{ async bpGam(el){ const F=S.ps.bp, L=[...(el.files||[])].filter(jenisGambar).slice(0,4-F.gam.length); if(!L.length) return; busy(true); try{ for(const f of L) F.gam.push(await psGambar(f)); }catch(e){ toast(e.message||'Gagal baca gambar'); }finally{ busy(false); } rp(); } });
 (function(){ const _l=rsLukis; rsLukis=function(a){ _l(a); bpPantau(); }; const _a=autoOk; autoOk=function(p){ return p==='posting'&&S.ps&&S.ps.bp?false:_a(p); }; })();
-/* ---------- v3.4 KATALOG TERSUSUN ---------- */
 const KT_CSS='.kt3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kt3>span{background:#F8FAFC;border:1px solid #EEF2F6;border-radius:8px;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;min-width:0}'
 +'.kt3 small{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kt3 b{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
 +'.ktsj{display:grid;grid-template-columns:1fr auto auto;gap:4px 12px;font-size:13px}.ktsj b{text-align:right;white-space:nowrap}.ktsj span{white-space:nowrap}@media (max-width:359px){.kt3>span{padding:6px 5px}.kt3 small{white-space:normal;overflow:visible;line-height:1.25}.kt3 b{font-size:12px}}';
@@ -4997,7 +4991,6 @@ return '<style>'+KT_CSS+'</style><div style="border-top:1px solid var(--line);pa
 +sj.map(x=>'<span>'+esc(tglTxt(x.t))+'</span><b>'+Number(x.le).toLocaleString('en-MY')+' LE</b><b>'+(x.kos?rm(x.kos):'—')+'</b>').join('')+'</div><div class="sub ket" style="font-size:12px;margin-top:4px">Disimpan sendiri setiap kali harga LE ditukar — nampak beza harga biasa &amp; harga maarad.</div></div>':'')
 +'</div>';
 }
-/* ---------- v3.4 PADANAN BANK: fail Maybank2u (CSV / Excel) & ingat penerima ---------- */
 function m2uTarikh(v){
 if(v==null||v==='') return '';
 if(typeof v==='number'&&v>20000&&v<80000){ const d=new Date(Math.round((v-25569)*864e5)); return d.toISOString().slice(0,10); }
@@ -5071,7 +5064,6 @@ h+='<div class="li" style="flex-direction:column;align-items:stretch;gap:8px"><d
 return h+'</section>';
 }
 const IN_34={ amP(el){ S.am=S.am||{}; S.am[el.dataset.k]=el.value; } };
-/* ---------- v3.4 PAPAN 7 ANGKA ---------- */
 const C7_CSS='.c7{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media (min-width:900px){.c7{grid-template-columns:repeat(3,minmax(0,1fr))}}'
 +'.c7t{display:flex;flex-direction:column;gap:3px;min-width:0;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font:inherit;color:inherit;cursor:pointer}.c7t:hover{border-color:#C7D7E6}'
 +'.c7t .n{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
@@ -5090,7 +5082,6 @@ W.forEach((x,i)=>{ const top=Math.min(y(x.baki),y0), h=Math.max(2,Math.abs(y(x.b
 if(i%2===0) s+='<text x="'+(X(i)+bw/2)+'" y="'+(H+30)+'" text-anchor="middle" font-size="10" fill="#6B7280">M'+x.w+'</text>'; });
 return s+'</svg>';
 }
-/* ---------- v3.4 SUSUNAN UTAMA IKUT KEUTAMAAN PENGURUS ---------- */
 const UK_CSS='.ukt{border:1px solid var(--line);border-left:5px solid var(--g);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;background:#fff}'
 +'.ukt.ketat{border-left-color:#B45309}.ukt.merah{border-left-color:var(--r)}.ukt .big{font-size:clamp(24px,7vw,30px);font-weight:700;line-height:1.15}'
 +'.ukt .ln{display:flex;gap:8px;align-items:flex-start;font-size:13px;line-height:1.45}.ukt .ln i{font-style:normal;flex:none;width:18px;text-align:center}'
@@ -5117,7 +5108,6 @@ const T=(d.ceo&&d.ceo.top)||[]; if(!T.length) return '';
 return '<section class="box"><div class="hd"><div><h2>Fokus untung</h2><div class="sub" style="font-size:12px">Kitab paling menguntungkan · 90 hari</div></div><button class="btn sm" data-act="go" data-p="katalog">Katalog</button></div>'
 +'<div class="li" style="display:block"><div class="uktop">'+T.map((x,i)=>'<span class="no">'+(i+1)+'</span><span style="min-width:0;overflow-wrap:anywhere"><b style="font-size:13.5px">'+esc(x.judul)+'</b><span class="sub" style="display:block;font-size:12px">'+x.q+' naskhah terjual</span></span><b class="r" style="color:var(--g)">'+rm(x.untung)+'</b>').join('')+'</div></div></section>';
 }
-/* ---------- v3.5 REKOD MUDAH · MODE EVENT · ORIENTASI STAF · MODE LATIHAN ---------- */
 const UX35_CSS='.ux-big{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-height:78px;font:inherit;color:inherit;cursor:pointer}'
 +'.ux-big:hover{border-color:var(--b)}.ux-big .em{flex:none;width:48px;height:48px;border-radius:12px;background:var(--bs);display:flex;align-items:center;justify-content:center;font-size:24px}'
 +'.ux-big b{display:block;font-size:16px}.ux-big small{display:block;color:var(--mut);font-size:13px;line-height:1.4}.ux-big .ar{margin-left:auto;color:var(--mut);font-size:22px}'
@@ -5219,9 +5209,9 @@ const JT35=[
 ['pulang','x_pulang','Pulangan duit','Pulangan duit','Refund dari pembekal / kurier','cth: refund EasyParcel'],
 ['lain','x_tambah','Lain-lain','Lain-lain (masuk)','Duit masuk lain','cth: hibah bank']
 ];
-const LATIH_OK35=['api_reruaiRasmi','api_rakan','api_rakanBaru','api_rakanCari','api_prResit','api_mulaGuna','api_posting','api_login','api_dashboard','api_listTx','api_previewImport','api_agihanInfo','api_katalog','api_laporan','api_pekerja','api_gaji','api_prepareGaji','api_kalendar','api_invois','api_surat','api_hajat','api_beli','api_templat','api_cukai','api_stok','api_ringkasan','api_opex','api_pelanggan','api_pelangganDetail','api_analisis','api_padanBank','api_po','api_poLog','api_nota','api_diri','api_diriGaleri','api_diriThumbs','api_diriGambar','api_pulangModal','api_blastSegmen','api_muhasabah'];
+const LATIH_OK35=['api_jk','api_jkGambar','api_reruaiRasmi','api_rakan','api_rakanBaru','api_rakanCari','api_prResit','api_mulaGuna','api_posting','api_login','api_dashboard','api_listTx','api_previewImport','api_agihanInfo','api_katalog','api_laporan','api_pekerja','api_gaji','api_prepareGaji','api_kalendar','api_invois','api_surat','api_hajat','api_beli','api_templat','api_cukai','api_stok','api_ringkasan','api_opex','api_pelanggan','api_pelangganDetail','api_analisis','api_padanBank','api_po','api_poLog','api_nota','api_diri','api_diriGaleri','api_diriThumbs','api_diriGambar','api_pulangModal','api_blastSegmen','api_muhasabah'];
 function ls35(k,v){ try{ if(v===undefined) return JSON.parse(localStorage.getItem('safinah:ux:'+k)||'null'); localStorage.setItem('safinah:ux:'+k,JSON.stringify(v)); }catch(e){ return null; } }
-/* v4.0.6: Mode Latihan sentiasa mati bila app dibuka semula */ S.latih=false; ls35('latih',false); S.ux={sheet:null,fold:{}};
+ S.latih=false; ls35('latih',false); S.ux={sheet:null,fold:{}};
 document.addEventListener('toggle',e=>{ const t=e.target; if(t&&t.dataset&&t.dataset.fold){ S.ux.fold[t.dataset.fold]=t.open; } },true);
 function evKini35(){ const t=(S.boot&&S.boot.today)||'', L=(S.boot&&S.boot.program)||[]; return L.find(p=>p.mula<=t&&p.akhir>=t)||null; }
 function hariKe35(p){ const a=new Date(p.mula+'T00:00:00'), b=new Date(p.akhir+'T00:00:00'), t=new Date(((S.boot&&S.boot.today)||p.mula)+'T00:00:00'); return [Math.round((t-a)/864e5)+1, Math.round((b-a)/864e5)+1]; }
@@ -5374,12 +5364,12 @@ const baki='<section class="box"><div class="hd"><h2>Baki akaun</h2><button clas
 const ps=d.programSeterusnya&&cdTunjuk(d.programSeterusnya)&&!ev&&!kdSama(d.programSeterusnya)?d.programSeterusnya:null;
 return '<style>'+NT_CSS+C7_CSS+UK_CSS+UX35_CSS+SH36_CSS+'</style>'+outboxBanner()
 +hh35()+kdCard()
-/* 1. event berjalan? */ +evKokpit35()
-/* 2. duit bisnes selamat? */ +ukTunai(d)
-/* 3. apa perlu dibuat (maks 3) */ +amaranHtml(d,aksi)
-/* 4. tindakan pantas (bila tiada event) */ +(ev?'':qaHtml())
-/* 5. prestasi bulan ini */ +(d.sihat&&d.sihat.ini?prestasi36(d):'')
-/* 6. lain-lain: dilipat */ +'<div class="ukh"><h2>Lagi</h2></div><div class="ux-folds">'
+ +evKokpit35()
+ +ukTunai(d)
+ +amaranHtml(d,aksi)
+ +(ev?'':qaHtml())
+ +(d.sihat&&d.sihat.ini?prestasi36(d):'')
+ +'<div class="ukh"><h2>Lagi</h2></div><div class="ux-folds">'
 +(d.bayarOps&&d.bayarOps.bil?fold35('bops','x_resit','Dibayar oleh '+esc(d.bayarOps.nama),rm(d.bayarOps.jumlah),bayarOpsHtml(d.bayarOps)):'')
 +fold35('nota','x_nota','Nota kerja',N.length?N.length+' aktif':'Tiada',notaHtml())
 +fold35('rutin','x_rutin','Rutin',R.length?esc(R[0].nama||R[0].tajuk||'')||R.length+' belum siap':'Semua siap ✓',rutinHtml(d))
@@ -5431,7 +5421,6 @@ const _pb=pageBody; pageBody=function(){ const h=_pb(); if(S.page!=='utama') ret
 const _ph=pageHtml; pageHtml=function(){ return (S.latih?'<style>'+UX35_CSS+'</style><div class="ux-latih"><span style="display:flex;align-items:center;gap:8px">'+ic35('x_latih',18)+'MODE LATIHAN · tiada apa disimpan</span><button data-act="latihTog">Keluar</button></div>':'')+_ph()+sheet35(); };
 const _lh=lagiHtml; lagiHtml=function(){ return _lh().replace('<button class="btn" data-act="logout">','<style>'+UX35_CSS+'</style><button class="ux-big" data-act="uxSheet" data-v="'+(isOwner()?'or':'pot')+'"><span class="em">'+ico('x_panduan',24)+'</span><span style="min-width:0"><b>Panduan &amp; Mode Latihan</b><small>'+(isOwner()?'Senarai semak staf baru, 5 akaun duit':'5 akaun duit & SOP')+'</small></span><span class="ar" aria-hidden="true">›</span></button><button class="btn" data-act="logout">'); };
 })();
-/* ---------- v3.5 MUHASABAH EVENT ---------- */
 const MUH_CSS='.mh-st{display:flex;gap:6px}.mh-st button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:#CBD5E1}.mh-st button.on{color:#F59E0B;border-color:#F59E0B;background:#FFFBEB}'
 +'.mh-k{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mh-k div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}.mh-k small{display:block;color:var(--mut);font-size:11.5px}.mh-k b{font-size:15px;white-space:nowrap}'
 +'.mh-q{font-size:13px;line-height:1.5}.mh-q b{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-top:6px}.mh-bt{color:#F59E0B;letter-spacing:1px}';
@@ -5510,7 +5499,6 @@ const _tb=tutupBlock; tutupBlock=function(p){ return _tb(p)+muhBlock(p); };
 const _bb=bajetBlock; bajetBlock=function(p){ if(!S.data.muh) muhMuat(); return muhPelajaran(p)+_bb(p); };
 const _pb2=pageBody; pageBody=function(){ const h=_pb2(); return S.page==='laporan'&&isOwner()?h+muhLaporan():h; };
 })();
-/* ---------- v3.5 KOS EVENT IKUT KATEGORI (susun automatik) + SEMAKAN TUNAI BETUL ---------- */
 const KKAT=[
 ['sewa','Sewa tapak / booth',/sewa|booth|tapak|gerai/i],
 ['inap','Penginapan',/hotel|inap|homestay|bilik|airbnb|resort|chalet/i],
@@ -5575,7 +5563,6 @@ h=h.replace(/<div class="li" style="justify-content:space-between"><span>Tunai d
 return h;
 };
 })();
-/* ---------- v3.5 carian: tindakan baharu ---------- */
 (function(){
 const _ci=cariItems; cariItems=function(){
 const L=_ci(), own=isOwner(), ops=S.user&&S.user.role!=='staf', ev=evKini35();
@@ -5593,7 +5580,6 @@ return L;
 };
 })();
 document.head.insertAdjacentHTML('beforeend','<style>@media (max-width:600px){.kpis>:last-child:nth-child(odd):not(:first-child),.grid>:last-child:nth-child(odd):not(:first-child){grid-column:1/-1}}</style>');
-/* ---------- v3.5 BAJET BOLEH TAMBAH ITEM SENDIRI · JENIS "TRIP BELIAN LUAR NEGARA" ---------- */
 const TRIP='Trip belian luar negara';
 function isTrip(p){ return !!p&&p.jenis===TRIP; }
 function bjJum(B){ B=B||{}; return EV_KOS.filter(x=>x[0]!=='deposit').reduce((a,x)=>a+(Number(B[x[0]])||0),0)+(B.extra||[]).reduce((a,x)=>a+(Number(x.v)||0),0); }
@@ -5706,7 +5692,6 @@ bjXN(el){ const E=S.kal.bj; if(E&&E.f.extra&&E.f.extra[el.dataset.i]) E.f.extra[
 bjXV(el){ const E=S.kal.bj; if(E&&E.f.extra&&E.f.extra[el.dataset.i]) E.f.extra[el.dataset.i].v=el.value; }
 };
 document.head.insertAdjacentHTML('beforeend','<style>.ty-Trip{background:#DCFCE7;color:#166534}</style>');
-/* ---------- v3.5.2 BATAL AGIHAN TERAKHIR ---------- */
 const AG_SEBAB=['Tersilap tekan','Duit belum cukup di Maybank','Jumlah untung salah'];
 function agBatalHtml(id,ringkas){
 const B=S.ag&&S.ag.batal&&S.ag.batal.id===id?S.ag.batal:null;
@@ -5737,7 +5722,6 @@ if(T) bawah='<section class="box"><div class="hd"><div><h2>Agihan terakhir</h2><
 const i=h.indexOf('</div>')+6; return h.slice(0,i)+top+h.slice(i)+bawah;
 };
 })();
-/* ---------- v3.6 KESIHATAN BISNES (Utama pemilik) ---------- */
 const SH36_CSS='.sh36{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;display:flex;flex-direction:column;gap:10px}'
 +'.sh36 .rw{display:flex;flex-direction:column;gap:6px}.sh36 .hd{display:flex;justify-content:space-between;align-items:center;gap:8px}'
 +'.sh36 .v{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.sh36 .v b{font-size:clamp(20px,6vw,24px);line-height:1.15;white-space:nowrap}.sh36 .v span{font-size:13px;color:var(--mut);white-space:nowrap}'
@@ -5795,7 +5779,6 @@ const g=V.g!==undefined?V.g:H.gaji, x={gaji:Number(g)||0,rizab:[0,1,2].map(i=>({
 try{ busy(true); const d=await call('api_saveSihat',S.pin,x); S.data.dash=d; cacheSet('dash',d); S.sh36=false; S.sh36v={}; toast('Sasaran disimpan'); }catch(e){ toast(e.message); }finally{ busy(false); } rp(); }
 };
 const IN_36={ sh36In(el){ S.sh36v=S.sh36v||{}; S.sh36v[el.dataset.k]=el.value; } };
-/* ---------- v3.6.1 Kos tahunan: bayaran direkod + semak tarikh ---------- */
 function tyCari(F){ const T=(F.s==='ox'?S.data.ox:S.data.dr); return T&&T.tahunan?T.tahunan.list.find(x=>x.id===F.id):null; }
 function tyAnjak(tgl,n){ const p=String(tgl).split('-').map(Number); let d=new Date(p[0]+n,p[1]-1,p[2]); if(d.getMonth()!==p[1]-1) d=new Date(p[0]+n,p[1],0); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
 function tyPerlu(t,F){ const Y=+String(t.tarikh).slice(0,4); return (F.th||Y)===Y&&(F.n||1)===1?r2((+t.jumlah||0)-(+t.seb||0)):0; }
@@ -5840,7 +5823,6 @@ tyTh(el){ const F=S.yf; if(!F) return; const t=tyCari(F), Y=t?+String(t.tarikh).
 tyN(el){ const F=S.yf; if(!F) return; const t=tyCari(F); if(t) F.th=+String(t.tarikh).slice(0,4); F.n=+el.dataset.v; if(t) F.j=r2(t.jumlah*F.n-(t.seb||0)); F.ya=false; F.jenis=undefined; rp(); }
 };
 const IN_383={ tcF(el){ if(S.ox.bf) S.ox.bf[el.dataset.k]=el.value; } };
-/* ---------- v3.9 Gilap: penukar halaman, muat semula di atas, rangka muat ---------- */
 function syncOk(){ return !!S.user&&S.page!=='menu'&&S.page!=='rekod'&&S.page!=='imp'; }
 function syncLbl(){ const t=S.synced?('0'+S.synced.getHours()).slice(-2)+':'+('0'+S.synced.getMinutes()).slice(-2):''; return 'Muat semula'+(t?' · dikemas kini '+t:''); }
 function grpKini(){ const g=groupOf(S.page); return g&&S.page!=='utama'&&S.page!=='menu'&&g.subs.length>1?g:null; }
@@ -5890,7 +5872,6 @@ grpTutup(){ S.gsOpen=false; render(); },
 grpPergi(el){ S.gsOpen=false; go(el.dataset.p); }
 };
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&(S.gsOpen||S.mnOpen)){ S.gsOpen=false; S.mnOpen=false; render(); } });
-/* ---------- v3.9 KIRAAN DETIK PROGRAM UTAMA (pin dari Kalendar) ---------- */
 Object.assign(ICON,{x_jam:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9.5 2h5"/>'});
 const KD_CSS='.kd{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;background:#fff;border:1px solid #E7EBF0;border-radius:14px;padding:16px;text-align:left;font:inherit;color:inherit;margin:0}'
 +'button.kd{cursor:pointer}button.kd:active{background:#F8FAFC}'
@@ -5931,14 +5912,15 @@ function kdJulat(p){ const a=kdTgl(p.mula), b=kdTgl(p.akhir||p.mula), h=KD_HARI[
 if(p.akhir===p.mula||!p.akhir) return h+tglTxt(p.mula);
 return h+a.getDate()+(a.getMonth()===b.getMonth()&&a.getFullYear()===b.getFullYear()?'':' '+BLN[a.getMonth()]+(a.getFullYear()===b.getFullYear()?'':' '+a.getFullYear()))+' – '+tglTxt(p.akhir); }
 function kdPil(c){ const g=cdGaya(c); return '<span class="cdp" style="background:'+g[1]+';color:'+g[2]+'">'+(c.n<=0?'Hari ini':c.n===1?'Esok':c.n===2?'Lusa':'Minggu ini')+'</span>'; }
+function ymdKini(){ const d=new Date(); return d.getFullYear()+'-'+kd2(d.getMonth()+1)+'-'+kd2(d.getDate()); }
 function kdCard(){
 const p=kdP(); if(!p||!p.mula) return '';
-const ev=evKini35(); if(ev&&ev.id===p.id) return ''; /* Mode Event dah papar program ini */
+const ev=evKini35(); if(ev&&ev.id===p.id&&!isKonten()) return '';
 const now=Date.now(), t0=kdSasar(p), t1=kdTgl(p.akhir||p.mula).getTime()+864e5; if(now>=t1) return '';
 const buka=!!(S.user&&S.user.role!=='staf'&&S.user.role!=='konten'), tag=buka?'button':'div', at=buka?' data-act="kdBuka"':'';
 const hari=Math.round((kdTgl(p.akhir||p.mula)-kdTgl(p.mula))/864e5)+1, lok=p.lokasi?' · '+esc(p.lokasi):'';
 const ps=p.jum?'<span class="kd-ps'+(p.siap>=p.jum?' ok':'')+'">Persediaan <b>'+p.siap+'/'+p.jum+'</b></span>':'';
-if(now>=t0){
+if(now>=t0||(p.akhir>p.mula&&now>=kdTgl(p.mula).getTime())){
 const hk=Math.min(hari,Math.floor((now-kdTgl(p.mula).getTime())/864e5)+1), baki=hari-hk;
 return '<style>'+KD_CSS+CD_CSS+'</style><'+tag+' class="kd"'+at+' aria-label="'+esc(p.nama)+': hari '+hk+' daripada '+hari+'">'
 +'<span class="kd-hd"><span class="kd-ic">'+ico('x_jam',18)+'</span><span class="kd-t">'+esc(p.nama)+'</span>'+(buka?'<span class="kd-ch" aria-hidden="true">›</span>':'')+'</span>'
@@ -5947,9 +5929,9 @@ return '<style>'+KD_CSS+CD_CSS+'</style><'+tag+' class="kd"'+at+' aria-label="'+
 }
 const v=kdPecah(t0-now), L=['Hari','Jam','Minit','Saat'], c=cdHari(p.mula,p.akhir);
 kdMula();
-if(v[0]>7){ const pc=p.jum?Math.round(p.siap/p.jum*100):0;
-return '<style>'+KD_CSS+'</style><'+tag+' class="kd kd-c"'+at+' data-kd="'+t0+'" aria-label="'+esc(p.nama)+' bermula dalam '+v[0]+' hari">'
-+'<span class="kd-n'+(v[0]>99?' k3':'')+'"><b data-kdu="d">'+v[0]+'</b><small>HARI</small></span>'
+const hb=mrHari((S.boot&&S.boot.today)||ymdKini(),p.mula); if(hb>7){ const pc=p.jum?Math.round(p.siap/p.jum*100):0;
+return '<style>'+KD_CSS+'</style><'+tag+' class="kd kd-c"'+at+' data-kd="'+t0+'" aria-label="'+esc(p.nama)+' bermula dalam '+hb+' hari">'
++'<span class="kd-n'+(hb>99?' k3':'')+'"><b>'+hb+'</b><small>HARI</small></span>'
 +'<span class="kd-m"><span class="kd-t">'+esc(p.nama)+'</span><span class="kd-s">'+esc(kdJulat(p))+lok+'</span>'
 +(p.jum?'<span class="kd-p"><span class="kd-bar"><i style="width:'+pc+'%;background:'+(pc>=100?'#15803D':'var(--b)')+'"></i></span><span>Persediaan <b>'+p.siap+'/'+p.jum+'</b></span></span>':'')+'</span>'
 +(buka?'<span class="kd-ch" aria-hidden="true">›</span>':'')+'</'+tag+'>'; }
@@ -5988,7 +5970,6 @@ try{ const r=await run(call('api_batalTx',S.pin,id,'Bukan bayaran sebenar (dibat
 toast(r&&r.tahunan?'Dibatalkan ✓ Tarikh bayar kini '+tglTxt(r.tahunan.tarikh):'Rekod dibatalkan ✓'); rp(); }catch(e){} }
 };
 Object.assign(ACT, ACT_361, ACT_383, ACT_39, ACT_39K, ACT_36, ACT_35, ACT_MUH, ACT_34, ACT_PO, ACT_NT, ACT13, ACT_SR, ACT_RS, ACT_HJ, ACT_BL, ACT_TT, ACT_TP, ACT_ST, ACT_WA, ACT_DR, ACT_DG, ACT_PM, ACT_TRIP, ACT_AGB);
-/* ---------- v3.9.1 masa muat Utama ---------- */
 function masa39(r,ms){ const d=r&&(r.dash||(r.role?r:null)); S.gagal39=0; S.masa39={rt:ms, srv:d&&d._masa?d._masa:null}; }
 function log392(fn,ms){ (S.log392=S.log392||[]).push(ms); if(S.log392.length>10) S.log392.shift(); }
 ACT.masa39=function(){ const m=S.masa39; if(!m) return; const s=m.srv, f=x=>(x/1000).toFixed(1);
@@ -6096,7 +6077,6 @@ ivD(el){ S.iv.edit[el.dataset.k]=el.value; ivRefresh(); },
 ivq(el){ S.iv.edit.q=el.value; const b=$('ivList'), kat=(S.data.kat&&S.data.kat.rows)||[]; if(b){ b.innerHTML=ivListHtml(S.iv.edit,ivCari(kat,el.value),kat.length); b.scrollTop=0; } else refocus('[data-in="ivq"]',el); },
 rec(el){ const b=el.dataset.b, sys=S.data.tx.baki[b], tag=$('rec-'+b.replace(/\s/g,'_')); if(el.value===''){ tag.className='tag t-n'; tag.textContent='—'; return; } const diff=Math.round((Number(el.value)-sys)*100)/100; if(Math.abs(diff)<0.01){ tag.className='tag t-g'; tag.textContent='Sepadan'; } else { tag.className='tag t-r'; tag.textContent='Beza '+rm(diff); } }
 };
-/* ---------- v4.0 Posting Medsos ---------- */
 const PS_MAX_TH=500;
 function psRow(id){ return ((S.data.ps||{}).rows||[]).find(x=>x.id===id); }
 function psN(v){ return v==null?'—':Number(v).toLocaleString('en-MY'); }
@@ -6114,10 +6094,16 @@ let tab=P.tab||'hari'; if(!T.some(x=>x[0]===tab)) tab='hari';
 h+='<div role="tablist" style="display:flex;gap:4px;background:#F1F4F8;border-radius:12px;padding:4px">'+T.map(x=>'<button style="flex:1 1 0;border:0;font:inherit;font-size:14px;font-weight:600;padding:10px 6px;border-radius:9px;cursor:pointer;min-height:44px;'+(tab===x[0]?'background:#fff;color:var(--dk);box-shadow:0 1px 3px rgba(15,23,42,.12)':'background:none;color:var(--dm)')+'" data-act="psTab" data-v="'+x[0]+'" role="tab" aria-selected="'+(tab===x[0])+'">'+x[1]+'</button>').join('')+'</div>';
 if(tab==='bank') return h+psBankHtml(d);
 if(tab==='anal') return h+psAnalHtml(d);
-if(tab==='papan') return h+psPapanHtml(d);
+if(tab==='papan') return h+psTimHtml(d)+psPapanHtml(d);
 return h+bpButang(d)+psHariHtml(d);
 }
 function psTgl(T,n){ const x=new Date(T+'T00:00:00Z'); x.setUTCDate(x.getUTCDate()-n); return x.toISOString().slice(0,10); }
+function psTimHtml(d){ const K=d.tim; if(!K||!K.L.length||(!K.n&&!d.owner)) return ''; const ST={capai:['Sasaran tercapai','t-g'],ikut:['Ikut jadual','t-b'],tunggu:['Tunggu kelulusan','t-y'],lewat:['Lewat','t-a']}, HR=['Isn','Sel','Rab','Kha','Jum','Sab','Ahd'], sh=Math.max(1,Math.round(K.n/7));
+let h=K.n?K.L.map(x=>'<section class="card" style="gap:12px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b style="min-width:0;overflow-wrap:anywhere">Kerja '+esc(x.k)+' minggu ini</b><span class="tag '+ST[x.st][1]+'">'+(x.st==='lewat'?'Lewat '+x.lewat+' posting':ST[x.st][0])+'</span></div><div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:40px;font-weight:700;line-height:1;color:var(--dk)">'+x.pos+'</span><span class="sub" style="font-size:16px">/ '+x.sasar+' posting</span></div>'
++'<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px">'+x.hari.map((a,i)=>{ const w=a.n===null?['#F1F4F8','var(--mut)']:a.n>=sh?['#DCFCE7','#14532D']:a.n?['#E3EDF6','var(--b)']:a.lalu?['#FEE2E2','#991B1B']:['#F1F4F8','var(--ink)']; return '<div style="background:'+w[0]+';color:'+w[1]+';border-radius:10px;padding:8px 0;text-align:center'+(a.t===d.today?';outline:2px solid var(--b)':'')+'"><span style="display:block;font-size:12px">'+HR[i]+'</span><b style="font-size:17px">'+(a.n===null?'·':a.n)+'</b></div>'; }).join('')+'</div>'
++'<div style="display:flex;flex-direction:column;gap:6px">'+rjBar(d.owner?'Tunggu tuan luluskan':'Tunggu kelulusan',x.semak)+rjBar('Perlu dibetulkan',x.ubah)+rjBar('Sudah lulus, belum dipos',x.sedia)+rjBar('Posting terakhir',x.akhir?esc(tglTxt(x.akhir.slice(0,10))+(x.akhir.slice(11)?', '+x.akhir.slice(11):'')):'Belum ada')+x.mg.map((w,i)=>rjBar((i?(i+1)+' minggu lepas':'Minggu lepas'),w.n+' / '+K.n)).join('')+'</div></section>').join(''):'';
+if(d.owner) h+='<section class="card" style="gap:8px"><b>Sasaran '+esc(K.L.map(x=>x.k).join(', '))+' seminggu</b><div class="row" style="gap:6px">'+[5,7,10,14,21].map(v=>'<button class="chip'+(v===K.n?' on':'')+'" data-act="psSasKonten" data-v="'+v+'" aria-pressed="'+(v===K.n)+'" style="min-width:44px;min-height:44px">'+v+'</button>').join('')+'</div><span class="sub" style="font-size:13px">'+(K.n?'Dikira Isnin hingga Ahad, sejak '+esc(tglTxt(K.mula))+'.':'Pilih sasaran untuk mula pantau.')+'</span></section>';
+return h; }
 function psPapanHtml(d){
 const T=d.today, sh=d.sasaranHari||Math.max(1,Math.round((d.sasaran||7)/7)), rows=d.rows||[], R=rows.filter(r=>r.status==='Dah posting');
 const by={}; R.forEach(r=>{ (by[r.tarikh]||(by[r.tarikh]=[])).push(r); });
@@ -6127,7 +6113,7 @@ const HR=['Ahd','Isn','Sel','Rab','Kha','Jum','Sab'];
 const D=[]; for(let i=13;i>=0;i--){ const t=psTgl(T,i); D.push({t:t, n:(by[t]||[]).length, h:HR[new Date(t+'T00:00:00Z').getUTCDay()]}); }
 let st=0; for(let i=(n>=sh?0:1);i<60;i++){ if(((by[psTgl(T,i)]||[]).length)>=sh) st++; else break; }
 const W=D.slice(7), tot=W.reduce((a,x)=>a+x.n,0), cap=W.filter(x=>x.n>=sh).length, pct=Math.min(100,Math.round(n/sh*100));
-let h='<section class="card" style="gap:10px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>Hari ini</b><span class="tag '+(n>=sh?'t-g':'t-y')+'">'+(n>=sh?'Sasaran tercapai':'Lagi '+(sh-n)+' posting')+'</span></div>'
+let h='<section class="card" style="gap:10px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>Seluruh tim hari ini</b><span class="tag '+(n>=sh?'t-g':'t-y')+'">'+(n>=sh?'Sasaran tercapai':'Lagi '+(sh-n)+' posting')+'</span></div>'
 +'<div style="display:flex;align-items:baseline;gap:6px"><span style="font-size:40px;font-weight:700;line-height:1;color:var(--dk)">'+n+'</span><span class="sub" style="font-size:16px">/ '+sh+' posting</span></div>'
 +'<div class="bar" style="height:8px"><i style="width:'+pct+'%;'+(n>=sh?'background:var(--g)':'')+'"></i></div>'
 +'<div class="row" style="gap:6px"><span class="tag t-b">Facebook '+fb+'</span><span class="tag t-n">Threads '+th+'</span></div>'
@@ -6150,7 +6136,7 @@ h+='<section class="box"><div class="hd"><h2>7 hari lepas</h2></div>'
 +Object.keys(O).sort((a,b)=>O[b]-O[a]).map(k=>'<div class="li row between" style="flex-wrap:nowrap;gap:8px"><span>Dipos oleh '+esc(k)+'</span><b>'+O[k]+'</b></div>').join('')+'</section>';
 const c=s=>rows.filter(r=>r.status===s).length;
 h+='<section class="box"><div class="hd"><h2>Dalam proses</h2></div><div class="li row between" style="flex-wrap:nowrap;gap:8px"><span>Draf</span><b>'+c('Draf')+'</b></div><div class="li row between" style="flex-wrap:nowrap;gap:8px"><span>Tunggu semakan</span><b>'+c('Semakan')+'</b></div><div class="li row between" style="flex-wrap:nowrap;gap:8px"><span>Sedia untuk pos</span><b>'+c('Sedia')+'</b></div><div class="li"><button class="btn sm" data-act="psTab" data-v="bank">Buka Bank</button></div></section>';
-if(d.owner) h+='<section class="card" style="gap:8px"><b>Sasaran posting sehari</b><div class="row" style="gap:6px">'+[1,2,3,4,5,6].map(v=>'<button class="chip'+(v===sh?' on':'')+'" data-act="psSasHari" data-v="'+v+'" aria-pressed="'+(v===sh)+'" style="min-width:44px;min-height:44px">'+v+'</button>').join('')+'</div><span class="sub" style="font-size:12px">Sasaran seminggu jadi '+(sh*7)+' posting.</span></section>';
+if(d.owner) h+='<section class="card" style="gap:8px"><b>Sasaran seluruh tim sehari</b><div class="row" style="gap:6px">'+[1,2,3,4,5,6].map(v=>'<button class="chip'+(v===sh?' on':'')+'" data-act="psSasHari" data-v="'+v+'" aria-pressed="'+(v===sh)+'" style="min-width:44px;min-height:44px">'+v+'</button>').join('')+'</div><span class="sub" style="font-size:12px">Sasaran seminggu jadi '+(sh*7)+' posting.</span></section>';
 return h;
 }
 function psAnalHtml(d){
@@ -6177,8 +6163,8 @@ const siap=!L.length;
 return '<section class="box"><div class="hd" style="gap:10px"><span style="flex:none;width:30px;height:30px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;'+(siap?'background:#DCFCE7;color:#166534':'background:var(--b);color:#fff')+'">'+(siap?'✓':no)+'</span><div style="flex:1;min-width:0"><h2 style="margin:0">'+tajuk+'</h2><span class="sub" style="font-size:12px">'+(siap?kosong:sub)+'</span></div>'+(L.length?'<span class="tag t-b">'+L.length+'</span>':'')+'</div>'+L.join('')+(extra||'')+'</section>';
 }
 function psHariHtml(d){
-const t=d.today, m=d.minggu, pct=Math.min(100,Math.round(m.posting/d.sasaran*100));
-let h='<section class="card" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>Sasaran minggu ini</b><span class="tag '+(m.posting>=d.sasaran?'t-g':'t-y')+'">'+m.posting+' / '+d.sasaran+' posting</span></div><div class="bar" style="height:8px"><i style="width:'+pct+'%"></i></div></section>';
+const t=d.today, my=isKonten()&&d.tim&&d.tim.n?d.tim.L[0]:null, m=my?{posting:my.pos}:d.minggu, ss=my?my.sasar:d.sasaran, pct=Math.min(100,Math.round(m.posting/ss*100));
+let h='<section class="card" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;gap:8px"><b>'+(my?'Sasaran saya minggu ini':'Sasaran tim 7 hari')+'</b><span class="tag '+(m.posting>=ss?'t-g':'t-y')+'">'+m.posting+' / '+ss+' posting</span></div><div class="bar" style="height:8px"><i style="width:'+pct+'%"></i></div></section>';
 let n=0;
 if(d.owner){ const SM=d.semak.map(psRow).filter(Boolean); if(SM.length) h+=psTugasHtml(++n,'Semak posting staf','Lulus atau minta ubah.',SM.map(psLi),''); }
 const U=d.perluUbah.map(psRow).filter(Boolean); if(U.length) h+=psTugasHtml(++n,'Betulkan posting','Pengurus Utama minta ubah.',U.map(psLi),'');
@@ -6232,13 +6218,6 @@ if(G.contoh.length) h+='<div class="f">Contoh tulisan tuan yang AI akan rujuk<di
 }
 h+='<label class="f">Profil Suara HPR'+(G?' <span class="tag t-g" style="font-size:11px">baru dari AI, semak dulu</span>':'')+'<textarea class="inp" rows="8" data-in="psSu" style="font:inherit;font-weight:400;font-size:16px;line-height:1.5;resize:vertical">'+esc(S.ps.suara!=null?S.ps.suara:d.suara)+'</textarea></label>'
 +'<button class="btn'+(G?' p':'')+'" data-act="psSuara">'+(G?'Simpan suara &amp; contoh tulisan':'Simpan suara HPR')+'</button></details>';
-return h;
-}
-function psIngatHtml(d){
-let h='';
-if(d.owner&&d.semak.length) h+='<button class="note n-y" data-act="psTab" data-v="bank" style="font:inherit;font-size:14px;text-align:left;border:0;cursor:pointer;width:100%"><b>'+d.semak.length+' posting tunggu semakan tuan.</b> Tekan untuk semak →</button>';
-const B=d.balas.map(psRow).filter(Boolean);
-if(B.length) h+='<section class="card" style="gap:8px;border-color:#93C5FD"><b>Balas komen dalam 1 jam</b><span class="sub" style="font-size:13px">Balasan pemilik naikkan jangkauan, terutama di Threads.</span>'+B.map(r=>'<div class="row between" style="flex-wrap:nowrap;gap:8px"><span style="flex:1;min-width:0;font-size:14px"><b>'+esc(r.kitab||r.jenis)+'</b><span class="sub" style="display:block;font-size:12px">Dipos '+esc(r.jam||'hari ini')+' · '+esc(r.platform.join(' + '))+'</span></span><button class="btn sm" data-act="psBalas" data-id="'+esc(r.id)+'">Dah balas</button></div>').join('')+'</section>';
 return h;
 }
 function psBankHtml(d){
@@ -6533,6 +6512,7 @@ psLogoSet(el){ const c=S.ps.logoEd=Object.assign({},S.ps.logoEd||psLogoCfg()); c
 async psLogoSimpan(){ const c=S.ps.logoEd; if(!c){ toast('Tiada perubahan'); return; } try{ S.data.ps=await run(call('api_postingLogo',S.pin,c)); S.ps.logoEd=null; S.ps.wm={}; toast('Tetapan logo disimpan ✓'); rp(); }catch(e){} },
 psTab(el){ S.ps.tab=el.dataset.v; rp(); window.scrollTo(0,0); },
 async psSasHari(el){ try{ S.data.ps=await run(call('api_postingSasaranHari',S.pin,+el.dataset.v)); cacheSet('ps',S.data.ps); toast('Sasaran sehari disimpan ✓'); rp(); }catch(e){} },
+async psSasKonten(el){ try{ S.data.ps=await run(call('api_postingSasaranKonten',S.pin,+el.dataset.v)); cacheSet('ps',S.data.ps); toast('Sasaran disimpan ✓'); rp(); }catch(e){} },
 psCariSt(el){ S.ps.cariSt=el.dataset.v; rp(); },
 psPlatB(el){ const L=S.ps.platB=(S.ps.platB||['Threads','Facebook']).slice(), v=el.dataset.v, i=L.indexOf(v); if(i>-1) L.splice(i,1); else L.push(v); rp(); },
 async psTandaPos(){ const r=psRow(S.ps.open), L=S.ps.platB||['Threads','Facebook']; if(!r) return; if(!L.length){ toast('Pilih Threads atau Facebook'); return; }
@@ -6637,7 +6617,6 @@ try{ busy(true); const orders=parseWasepme(await bacaWasep(f)); if(!orders.lengt
 busy(false); impPreview();
 }
 });
-/* ---------- v3.4 BUKA PANTAS: papar data tersimpan serta-merta, kemas kini senyap di belakang ---------- */
 function bootSimpan(b){ const o=Object.assign({},b); delete o.dash; o._t=Date.now(); return o; }
 function halSimpan(p){ try{ localStorage.setItem('safinah:hal',JSON.stringify({p:p,t:Date.now()})); }catch(e){} }
 function halAkhir(){ try{ const o=JSON.parse(localStorage.getItem('safinah:hal')||'null'); if(o&&Date.now()-o.t<6*3600000) return o.p; }catch(e){} return 'utama'; }
@@ -6663,7 +6642,6 @@ if(/PIN|kunci/i.test(e.message||'')){ S.user=null; S.pin=''; try{ localStorage.r
 else { S.gagal39=1; if(S.page==='utama') rp(); toast('Papar data tersimpan — '+(e.message||'tiada sambungan internet')); }
 }
 }
-/* ---------- v3.7 PAPARAN SERAGAM: wang tak terbelah, kad penuh sebaris, tarikh bulan di Safari Mac ---------- */
 const MONTH_OK=(function(){ try{ const i=document.createElement('input'); i.setAttribute('type','month'); return i.type==='month'; }catch(e){ return true; } })();
 function rapiRM(root){ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT), L=[]; let n; while((n=tw.nextNode())) if(n.nodeValue.indexOf('RM ')>-1&&/RM (?=[-\d])/.test(n.nodeValue)) L.push(n); L.forEach(t=>{ t.nodeValue=t.nodeValue.replace(/RM (?=[-\d])/g,'RM '); }); }
 function rapiGrid(root){
@@ -6700,7 +6678,6 @@ let RAPI_=0; function rapiNanti(){ if(RAPI_) return; RAPI_=requestAnimationFrame
 try{ new MutationObserver(rapiNanti).observe(document.getElementById('app'),{childList:true,subtree:true}); }catch(e){}
 let RSZ_; window.addEventListener('resize',()=>{ clearTimeout(RSZ_); RSZ_=setTimeout(rapikan,150); });
 try{ if(document.fonts){ document.fonts.ready.then(rapiNanti); document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',rapiNanti); } }catch(e){}
-/* ---------- v3.4 APP DI SKRIN UTAMA (PWA) — hanya versi GitHub ---------- */
 (function(){ try{
 const h=location.hostname; if(String(API_URL).indexOf('http')!==0||!(location.protocol==='https:'||h==='localhost')||/googleusercontent|script\.google/.test(h)) return;
 if(!document.querySelector('link[rel="manifest"]')){ const l=document.createElement('link'); l.rel='manifest'; l.href='manifest.webmanifest'; document.head.appendChild(l); }
